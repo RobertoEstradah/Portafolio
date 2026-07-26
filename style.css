@@ -956,6 +956,12 @@ nav#main-nav ul {
 .cert-issuer-logo.anthropic    { background: #CC785C; color: #fff; font-weight: 700; font-size: 0.7rem; }
 .cert-issuer-logo.codigofacilito { background: #1D1D2C; padding: 2px; }
 .cert-issuer-logo.platzi       { background: #1a1a2e; }
+.cert-issuer-logo.rpc          { background: #fff; border: 1px solid rgba(0,0,0,0.08); padding: 4px; }
+.cert-issuer-logo.carlosslim   { background: #fff; border: 1px solid rgba(0,0,0,0.08); padding: 4px; }
+.cert-issuer-logo.certiprof    { background: #fff; border: 1px solid rgba(0,0,0,0.08); padding: 4px; }
+.cert-issuer-logo.linkedin     { background: #0A66C2; }
+.cert-issuer-logo.datacamp     { background: #05192D; padding: 4px; }
+.cert-issuer-logo.tecnm        { background: #fff; border: 1px solid rgba(0,0,0,0.08); padding: 3px; }
 
 .cert-list {
   list-style: none;
@@ -1640,6 +1646,16 @@ footer {
   max-height: 300px;
   opacity: 1;
   margin-top: 0;
+}
+.project-card:focus-within .project-overlay {
+  background: rgba(12,12,14,0.3);
+}
+.project-card:focus-within .project-overlay span {
+  opacity: 1;
+  transform: translateY(0);
+}
+[data-theme="light"] .project-card:focus-within .project-overlay {
+  background: rgba(245,245,247,0.25);
 }
 .cert-group:focus-within .cert-list {
   max-height: 500px;
