@@ -1,14 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-  // ===========================
-  //  THEME TOGGLE (DARK / LIGHT)
-  // ===========================
   const themeToggle = document.getElementById("theme-toggle");
   const root = document.documentElement;
-
-  // Load saved theme or default to dark
-  const savedTheme = localStorage.getItem("theme") || "light";
-  root.setAttribute("data-theme", savedTheme);
 
   function toggleTheme() {
     const current = root.getAttribute("data-theme");
@@ -24,28 +17,25 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ===========================
-  //  INTERNACIONALIZACIÓN (i18n)
-  // ===========================
   const translations = {
     es: {
       "nav.home": "Inicio", "nav.about": "Sobre mí", "nav.experience": "Experiencia",
       "nav.skills": "Skills", "nav.certs": "Certificaciones", "nav.projects": "Proyectos", "nav.contact": "Contacto",
-      "hero.badge": "Disponible para proyectos", "hero.greeting": "Hola, soy",
-      "hero.role": "Físico Computacional · Data Engineering & Cloud",
+      "hero.badge": "Busco rol de Data Engineer · Tabasco, presencial o híbrido", "hero.greeting": "Hola, soy",
+      "hero.role": "Data Engineer & MLOps. Físico de formación: construyo pipelines y llevo modelos a producción.",
       "hero.cv": "Descargar CV", "hero.contact": "Contáctame", "hero.projects": "Ver proyectos",
       "about.label": "Conoce más", "about.title.pre": "Sobre", "about.title.em": "mí",
-      "about.lead": "Físico computacional y Data Engineer con experiencia en análisis de datos, machine learning e ingeniería de datos en cloud (Azure, GCP). Actualmente cursando Maestría en Ciencias Computacionales e investigando PINNs para simulaciones ópticas.",
-      "about.body": "Especializado en transformar datos en insights accionables con Python, PyTorch, Spark y SQL. Combino rigor científico con experiencia práctica en cloud, ETL y enseñanza técnica de programación.",
+      "about.lead": "Data Engineer con base en física. Diseño pipelines en PySpark sobre Azure y GCP, y despliego modelos con FastAPI, Docker y CI. Curso la Maestría en Ciencias de la Computación (UJAT) e investigo PINNs para simulación óptica.",
+      "about.body": "Trabajo con Python, PyTorch, Spark y SQL en la nube: ETL, modelos y su despliegue. Dar clases de programación me obliga a poder explicar cada decisión técnica.",
       "about.card1.title": "Competencia en Datos", "about.card1.desc": "Análisis y modelado con enfoques cuantitativos y rigor científico.",
-      "about.card2.title": "Metodología Científica", "about.card2.desc": "Formular hipótesis, experimentar con datos y validar resultados.",
-      "about.card3.title": "Resultados Aplicables", "about.card3.desc": "Transformar modelos en herramientas de negocio concretas y desplegables.",
-      "skills.label": "Habilidades obtenidas", "skills.title.pre": "Hard",
+      "about.card2.title": "Metodología Científica", "about.card2.desc": "Valido un pipeline como un experimento: hipótesis, medición y error reportado. Así trabajé mi tesis de PINNs (error L2 < 5%).",
+      "about.card3.title": "Modelos en producción", "about.card3.desc": "Mis modelos no se quedan en el notebook: el scoring crediticio sobre 307K solicitudes corre en FastAPI + Docker con CI.",
+      "skills.label": "Habilidades obtenidas", "skills.title.pre": "Stack",
       "skills.cat.languages": "Lenguajes de Programación",
       "skills.cat.ml": "Machine Learning & IA",
       "skills.cat.data": "Análisis de Datos",
       "skills.cat.cloud": "Cloud & Big Data",
-      "skills.cat.tools": "Herramientas & Dev",
+      "skills.cat.tools": "MLOps & Dev",
       "skills.soft.title": "Soft Skills",
       "skills.soft.s1": "Responsabilidad", "skills.soft.s2": "Pragmatismo",
       "skills.soft.s3": "Comunicación efectiva", "skills.soft.s4": "Trabajo en equipo",
@@ -53,39 +43,97 @@ document.addEventListener("DOMContentLoaded", () => {
       "skills.soft.s7": "Aprendizaje continuo", "skills.soft.s8": "Pensamiento crítico",
       "skills.soft.s9": "Pensamiento analítico",
       "exp.label": "Trayectoria profesional", "exp.title.pre": "Experiencia", "exp.title.em": "Profesional",
-      "certs.label": "En continuo progreso", "certs.title.pre": "Licencias y", "certs.title.em": "Certificaciones",
+      "certs.label": "En continuo progreso", "certs.title.pre": "Formación y", "certs.title.em": "certificaciones",
       "edu.master": "Maestría en Ciencias Computacionales",
       "edu.master.desc": "Especialización en aprendizaje profundo (Deep Learning), visión artificial y minería de datos de alto rendimiento.",
       "edu.bachelor": "Licenciatura en Física",
       "edu.bachelor.desc": "Formación rigurosa en ciencias teóricas y aplicadas, proveyendo una base robusta para la resolución de problemas cuantitativos complejos en el dominio tecnológico.",
       "projects.label": "Trabajo selecto", "projects.title.pre": "Proyectos", "projects.title.em": "destacados",
-      "projects.lead": "Proyectos de investigación aplicada y desarrollo Full Stack donde combino física computacional, ingeniería de datos e IA para resolver problemas reales.",
+      "projects.lead": "Pipelines de datos, modelos en producción y física computacional aplicada a problemas reales.",
       "contact.label": "¿Hablamos?", "contact.title.pre": "Ponte en", "contact.title.em": "contacto",
-      "contact.lead": "¿Tienes un proyecto de datos o quieres colaborar? Escríbeme, estaré encantado de responder.",
+      "contact.lead": "Busco un rol de Data Engineer o MLOps, presencial o híbrido en Tabasco. Escríbeme aquí o por LinkedIn.",
       "contact.form.name": "Nombre", "contact.form.namePh": "Tu nombre",
       "contact.form.email": "Email", "contact.form.emailPh": "tu@email.com",
-      "contact.form.message": "Mensaje", "contact.form.messagePh": "Cuéntame sobre tu proyecto...",
+      "contact.form.message": "Mensaje", "contact.form.messagePh": "¿Qué rol o vacante tienes en mente?",
       "contact.form.send": "Enviar mensaje", "contact.find": "Encuéntrame en",
-      "contact.cvAsk": "¿Prefieres el CV directo?"
+      "contact.cvAsk": "¿Prefieres el CV directo?",
+      "proj.live": "Ver en vivo →",
+      "proj.gh": "Ver en GitHub →",
+      "proj.view": "Ver proyecto",
+      "proj.code": "Ver código",
+      "proj.scoring.title": "Sistema de Scoring Crediticio con Explicabilidad",
+      "proj.scoring.desc": "Sistema end-to-end de riesgo crediticio (Kaggle Home Credit, 307K solicitudes) con LightGBM, calibración de probabilidades y explicabilidad SHAP; decisión de negocio optimizada por matriz de costos FN/FP. Servido con FastAPI, Docker y CI en GitHub Actions.",
+      "proj.flights.title": "Predicción de Retraso en Aerolíneas",
+      "proj.flights.desc": "Modelo a gran escala con PySpark para predecir retrasos en llegadas de aerolíneas con datos masivos.",
+      "proj.cvagents.title": "Sistema de CVs con Agentes de IA",
+      "proj.cvagents.desc": "Sistema personal de adaptación de CVs a vacantes con Claude Code: agentes personalizados (analista, redactor LaTeX, revisor), scraping propio de LinkedIn/OCC y flujos automatizados.",
+      "proj.pinn.title": "Simulación de Speckle Óptico con PINNs",
+      "proj.pinn.desc": "Tesis de Maestría: red SIREN en PyTorch que resuelve la ecuación de Helmholtz para simular moteado óptico, con error L2 < 5% y pipeline reproducible con optimizador Adam + L-BFGS.",
+      "proj.churn.title": "Predictor de Rotación de Personal",
+      "proj.churn.desc": "App web que estima el riesgo de renuncia de cada empleado en los próximos 90 días con XGBoost y 10,000 simulaciones Monte Carlo por persona. Panel multiempresa con importación desde CSV.",
+      "exp.1.period": "Mayo 2026 – Actualidad",
+      "exp.current": "Actual",
+      "exp.1.company": "Algonova (by Algorithmics) · Remoto · Tiempo parcial",
+      "exp.1.b1": "Diseño e imparto clases de programación (Scratch, Python, Roblox/Lua) y matemáticas para estudiantes jóvenes con metodologías internacionales.",
+      "exp.1.b2": "Desarrollo material didáctico y proyectos prácticos que fomentan lógica computacional, creatividad y pensamiento algorítmico.",
+      "exp.2.period": "Octubre 2025",
+      "exp.2.role": "Apoyo en Investigación · Asistente Académico",
+      "exp.2.company": "Congreso Nacional de Física LXVIII · Sociedad Mexicana de Física · Toluca, Estado de México",
+      "exp.2.b1": "Participación en sesiones plenarias y simposios especializados en óptica computacional y materiales avanzados.",
+      "exp.2.b2": "Actualización académica en tendencias actuales de la física experimental y teórica en México.",
+      "exp.3.period": "Agosto 2022 – Diciembre 2024",
+      "exp.3.role": "Instructor · Asesor Técnico",
+      "exp.3.company": "Tutorías de Ciencias Exactas, Matemáticas y Computacionales · Cunduacán, Tabasco",
+      "exp.3.b1": "Instrucción personalizada en algoritmos y estructuras de datos con Python para resolución de problemas de ingeniería.",
+      "exp.3.b2": "Asesoría en librerías científicas (NumPy, Pandas, Matplotlib) para análisis y visualización de fenómenos físicos.",
+      "exp.4.period": "Octubre 2023",
+      "exp.4.role": "Investigador · Análisis de Datos",
+      "exp.4.company": "Congreso Nacional de Física LXVI · Sociedad Mexicana de Física · Morelia, Michoacán",
+      "exp.4.b1": "Investigación sobre generación de sonido mediante efecto termoacústico empleando sensores de temperatura y sonido.",
+      "exp.4.b2": "Análisis de datos de sensores para predicción de anomalías. Constancia SMF ID LXVI-007129, área estado sólido.",
+      "exp.5.period": "Octubre 2022",
+      "exp.5.role": "Soporte en Análisis y Visualización de Datos",
+      "exp.5.company": "Semana de Divulgación Científica · UJAT · Cunduacán, Tabasco",
+      "exp.5.b1": "Desarrollo de scripts en Python para análisis de datos y generación de reportes automatizados.",
+      "exp.5.b2": "Análisis y comparación de colores mediante visualizaciones con Matplotlib y Seaborn.",
+      "skills.config": "Ver mi perfil como config",
+      "skills.copy": "Copiar",
+      "skills.copied": "Copiado",
+      "skills.title.em": "por etapa del pipeline",
+      "skills.all": "Ver todas las herramientas",
+      "certs.more": "Ver todas las certificaciones",
+      "proj.m.auc": "AUC holdout",
+      "proj.m.threshold": "Umbral por costo",
+      "proj.m.rows": "Solicitudes",
+      "proj.coldstart": "El demo corre en Render: la primera carga tarda cerca de un minuto.",
+      "contact.form.sending": "Enviando…",
+      "contact.form.ok": "Mensaje enviado. Te respondo pronto.",
+      "contact.form.error": "No se pudo enviar. Escríbeme por LinkedIn o intenta de nuevo.",
+      "intro.skip": "Saltar intro",
+      "intro.avail": "Disponible · presencial / híbrido",
+      "signal.s1": "ingesta",
+      "signal.s2": "transformación",
+      "signal.s3": "modelo",
+      "signal.s4": "servicio"
     },
     en: {
       "nav.home": "Home", "nav.about": "About", "nav.experience": "Experience",
       "nav.skills": "Skills", "nav.certs": "Certifications", "nav.projects": "Projects", "nav.contact": "Contact",
-      "hero.badge": "Available for projects", "hero.greeting": "Hi, I'm",
-      "hero.role": "Computational Physicist · Data Engineering & Cloud",
+      "hero.badge": "Open to Data Engineer roles · Tabasco, on-site or hybrid", "hero.greeting": "Hi, I'm",
+      "hero.role": "Data Engineer & MLOps. Physicist by training: I build pipelines and take models to production.",
       "hero.cv": "Download CV", "hero.contact": "Contact me", "hero.projects": "View projects",
       "about.label": "Get to know me", "about.title.pre": "About", "about.title.em": "me",
-      "about.lead": "Computational physicist and Data Engineer with experience in data analysis, machine learning and data engineering in cloud (Azure, GCP). Currently pursuing a Master's in Computational Science and researching PINNs for optical simulations.",
-      "about.body": "Specialized in transforming data into actionable insights using Python, PyTorch, Spark and SQL, combining scientific rigor with practical cloud, ETL and technical teaching experience.",
+      "about.lead": "Data Engineer with a physics background. I design PySpark pipelines on Azure and GCP and deploy models with FastAPI, Docker and CI. Currently pursuing an M.Sc. in Computer Science (UJAT), researching PINNs for optical simulation.",
+      "about.body": "I work with Python, PyTorch, Spark and SQL in the cloud: ETL, models and their deployment. Teaching programming forces me to be able to explain every technical decision.",
       "about.card1.title": "Data Proficiency", "about.card1.desc": "Analysis and modeling with quantitative approaches and scientific rigor.",
-      "about.card2.title": "Scientific Methodology", "about.card2.desc": "Formulate hypotheses, experiment with data and validate results.",
-      "about.card3.title": "Actionable Results", "about.card3.desc": "Transform models into concrete, deployable business tools.",
-      "skills.label": "Acquired skills", "skills.title.pre": "Hard",
+      "about.card2.title": "Scientific Methodology", "about.card2.desc": "I validate a pipeline like an experiment: hypothesis, measurement and reported error. That is how I ran my PINN thesis (L2 error < 5%).",
+      "about.card3.title": "Models in production", "about.card3.desc": "My models don't stay in the notebook: the credit scoring system over 307K applications runs on FastAPI + Docker with CI.",
+      "skills.label": "Acquired skills", "skills.title.pre": "Stack",
       "skills.cat.languages": "Programming Languages",
       "skills.cat.ml": "Machine Learning & AI",
       "skills.cat.data": "Data Analysis",
       "skills.cat.cloud": "Cloud & Big Data",
-      "skills.cat.tools": "Tools & Dev",
+      "skills.cat.tools": "MLOps & Dev",
       "skills.soft.title": "Soft Skills",
       "skills.soft.s1": "Responsibility", "skills.soft.s2": "Pragmatism",
       "skills.soft.s3": "Effective communication", "skills.soft.s4": "Teamwork",
@@ -93,39 +141,97 @@ document.addEventListener("DOMContentLoaded", () => {
       "skills.soft.s7": "Continuous learning", "skills.soft.s8": "Critical thinking",
       "skills.soft.s9": "Analytical thinking",
       "exp.label": "Professional journey", "exp.title.pre": "Professional", "exp.title.em": "Experience",
-      "certs.label": "Continuous progress", "certs.title.pre": "Licenses &", "certs.title.em": "Certifications",
+      "certs.label": "Continuous progress", "certs.title.pre": "Education &", "certs.title.em": "certifications",
       "edu.master": "Master's in Computational Science",
       "edu.master.desc": "Specialization in deep learning, computer vision and high-performance data mining.",
       "edu.bachelor": "Bachelor's in Physics",
       "edu.bachelor.desc": "Rigorous training in theoretical and applied sciences, providing a robust foundation for solving complex quantitative problems in the tech domain.",
       "projects.label": "Selected work", "projects.title.pre": "Featured", "projects.title.em": "projects",
-      "projects.lead": "Applied research and Full Stack development projects where I combine computational physics, data engineering and AI to solve real-world problems.",
+      "projects.lead": "Data pipelines, production models and computational physics applied to real problems.",
       "contact.label": "Let's talk?", "contact.title.pre": "Get in", "contact.title.em": "touch",
-      "contact.lead": "Do you have a data project or want to collaborate? Write to me, I'll be happy to respond.",
+      "contact.lead": "I'm looking for a Data Engineer or MLOps role, on-site or hybrid in Tabasco. Reach me here or on LinkedIn.",
       "contact.form.name": "Name", "contact.form.namePh": "Your name",
       "contact.form.email": "Email", "contact.form.emailPh": "you@email.com",
-      "contact.form.message": "Message", "contact.form.messagePh": "Tell me about your project...",
+      "contact.form.message": "Message", "contact.form.messagePh": "What role or opening do you have in mind?",
       "contact.form.send": "Send message", "contact.find": "Find me on",
-      "contact.cvAsk": "Prefer the CV directly?"
+      "contact.cvAsk": "Prefer the CV directly?",
+      "proj.live": "Live demo →",
+      "proj.gh": "View on GitHub →",
+      "proj.view": "View project",
+      "proj.code": "View code",
+      "proj.scoring.title": "Credit Scoring System with Explainability",
+      "proj.scoring.desc": "End-to-end credit risk system (Kaggle Home Credit, 307K applications) with LightGBM, probability calibration and SHAP explainability; the business decision is optimized with an FN/FP cost matrix. Served with FastAPI, Docker and CI on GitHub Actions.",
+      "proj.flights.title": "Airline Delay Prediction",
+      "proj.flights.desc": "Large-scale PySpark model that predicts airline arrival delays on massive datasets.",
+      "proj.cvagents.title": "AI-Agent CV System",
+      "proj.cvagents.desc": "Personal system that tailors CVs to job postings with Claude Code: custom agents (analyst, LaTeX writer, reviewer), in-house LinkedIn/OCC scraping and automated workflows.",
+      "proj.pinn.title": "Optical Speckle Simulation with PINNs",
+      "proj.pinn.desc": "Master's thesis: a SIREN network in PyTorch that solves the Helmholtz equation to simulate optical speckle, with L2 error < 5% and a reproducible Adam + L-BFGS pipeline.",
+      "proj.churn.title": "Employee Attrition Predictor",
+      "proj.churn.desc": "Web app that estimates each employee's risk of quitting within 90 days with XGBoost and 10,000 Monte Carlo simulations per person. Multi-company dashboard with CSV import.",
+      "exp.1.period": "May 2026 – Present",
+      "exp.current": "Current",
+      "exp.1.company": "Algonova (by Algorithmics) · Remote · Part-time",
+      "exp.1.b1": "I design and teach programming (Scratch, Python, Roblox/Lua) and math classes for young students using international methodologies.",
+      "exp.1.b2": "I build teaching materials and hands-on projects that develop computational logic, creativity and algorithmic thinking.",
+      "exp.2.period": "October 2025",
+      "exp.2.role": "Research Support · Academic Assistant",
+      "exp.2.company": "68th National Physics Congress · Mexican Physical Society · Toluca, State of Mexico",
+      "exp.2.b1": "Took part in plenary sessions and specialized symposia on computational optics and advanced materials.",
+      "exp.2.b2": "Kept up to date with current trends in experimental and theoretical physics in Mexico.",
+      "exp.3.period": "August 2022 – December 2024",
+      "exp.3.role": "Instructor · Technical Advisor",
+      "exp.3.company": "Tutoring in Exact Sciences, Mathematics and Computing · Cunduacán, Tabasco",
+      "exp.3.b1": "One-on-one instruction in algorithms and data structures with Python for solving engineering problems.",
+      "exp.3.b2": "Guidance on scientific libraries (NumPy, Pandas, Matplotlib) for analyzing and visualizing physical phenomena.",
+      "exp.4.period": "October 2023",
+      "exp.4.role": "Researcher · Data Analysis",
+      "exp.4.company": "66th National Physics Congress · Mexican Physical Society · Morelia, Michoacán",
+      "exp.4.b1": "Research on sound generation through the thermoacoustic effect using temperature and sound sensors.",
+      "exp.4.b2": "Sensor data analysis for anomaly prediction. SMF certificate ID LXVI-007129, solid-state area.",
+      "exp.5.period": "October 2022",
+      "exp.5.role": "Data Analysis & Visualization Support",
+      "exp.5.company": "Science Outreach Week · UJAT · Cunduacán, Tabasco",
+      "exp.5.b1": "Built Python scripts for data analysis and automated report generation.",
+      "exp.5.b2": "Color analysis and comparison through Matplotlib and Seaborn visualizations.",
+      "skills.config": "View my profile as config",
+      "skills.copy": "Copy",
+      "skills.copied": "Copied",
+      "skills.title.em": "by pipeline stage",
+      "skills.all": "View all tools",
+      "certs.more": "View all certifications",
+      "proj.m.auc": "Holdout AUC",
+      "proj.m.threshold": "Cost-based threshold",
+      "proj.m.rows": "Applications",
+      "proj.coldstart": "The demo runs on Render: the first load takes about a minute.",
+      "contact.form.sending": "Sending…",
+      "contact.form.ok": "Message sent. I'll reply soon.",
+      "contact.form.error": "Couldn't send. Message me on LinkedIn or try again.",
+      "intro.skip": "Skip intro",
+      "intro.avail": "Available · on-site / hybrid",
+      "signal.s1": "ingest",
+      "signal.s2": "transform",
+      "signal.s3": "model",
+      "signal.s4": "serve"
     },
     de: {
       "nav.home": "Start", "nav.about": "Über mich", "nav.experience": "Erfahrung",
       "nav.skills": "Skills", "nav.certs": "Zertifikate", "nav.projects": "Projekte", "nav.contact": "Kontakt",
-      "hero.badge": "Verfügbar für Projekte", "hero.greeting": "Hallo, ich bin",
-      "hero.role": "Computerphysiker · Data Engineering & Cloud",
+      "hero.badge": "Suche eine Stelle als Data Engineer · Tabasco, vor Ort oder hybrid", "hero.greeting": "Hallo, ich bin",
+      "hero.role": "Data Engineer & MLOps. Physiker von Haus aus: Ich baue Pipelines und bringe Modelle in Produktion.",
       "hero.cv": "Lebenslauf herunterladen", "hero.contact": "Kontakt aufnehmen", "hero.projects": "Projekte ansehen",
       "about.label": "Lerne mich kennen", "about.title.pre": "Über", "about.title.em": "mich",
-      "about.lead": "Computerphysiker und Data Engineer mit Erfahrung in Datenanalyse, maschinellem Lernen und Datentechnik in der Cloud (Azure, GCP). Aktuell im Master Computerwissenschaften und Forschung zu PINNs für optische Simulationen.",
-      "about.body": "Spezialisiert auf die Umwandlung von Daten in verwertbare Erkenntnisse mit Python, PyTorch, Spark und SQL, kombiniert wissenschaftliche Strenge mit Cloud-, ETL- und Lehrpraxis.",
+      "about.lead": "Data Engineer mit physikalischem Hintergrund. Ich entwerfe PySpark-Pipelines auf Azure und GCP und deploye Modelle mit FastAPI, Docker und CI. Derzeit im M.Sc. Informatik (UJAT) mit Forschung zu PINNs für optische Simulation.",
+      "about.body": "Ich arbeite mit Python, PyTorch, Spark und SQL in der Cloud: ETL, Modelle und ihr Deployment. Programmierunterricht zwingt mich, jede technische Entscheidung erklären zu können.",
       "about.card1.title": "Datenkompetenz", "about.card1.desc": "Analyse und Modellierung mit quantitativen Ansätzen und wissenschaftlicher Strenge.",
-      "about.card2.title": "Wissenschaftliche Methodik", "about.card2.desc": "Hypothesen aufstellen, mit Daten experimentieren und Ergebnisse validieren.",
-      "about.card3.title": "Anwendbare Ergebnisse", "about.card3.desc": "Modelle in konkrete, einsetzbare Geschäftswerkzeuge umwandeln.",
-      "skills.label": "Erworbene Fähigkeiten", "skills.title.pre": "Hard",
+      "about.card2.title": "Wissenschaftliche Methodik", "about.card2.desc": "Ich validiere eine Pipeline wie ein Experiment: Hypothese, Messung und ausgewiesener Fehler. So entstand meine PINN-Arbeit (L2-Fehler < 5 %).",
+      "about.card3.title": "Modelle in Produktion", "about.card3.desc": "Meine Modelle bleiben nicht im Notebook: Das Kredit-Scoring über 307K Anträge läuft mit FastAPI + Docker und CI.",
+      "skills.label": "Erworbene Fähigkeiten", "skills.title.pre": "Stack",
       "skills.cat.languages": "Programmiersprachen",
       "skills.cat.ml": "Maschinelles Lernen & KI",
       "skills.cat.data": "Datenanalyse",
       "skills.cat.cloud": "Cloud & Big Data",
-      "skills.cat.tools": "Werkzeuge & Dev",
+      "skills.cat.tools": "MLOps & Dev",
       "skills.soft.title": "Soft Skills",
       "skills.soft.s1": "Verantwortung", "skills.soft.s2": "Pragmatismus",
       "skills.soft.s3": "Effektive Kommunikation", "skills.soft.s4": "Teamarbeit",
@@ -133,39 +239,97 @@ document.addEventListener("DOMContentLoaded", () => {
       "skills.soft.s7": "Kontinuierliches Lernen", "skills.soft.s8": "Kritisches Denken",
       "skills.soft.s9": "Analytisches Denken",
       "exp.label": "Beruflicher Werdegang", "exp.title.pre": "Berufliche", "exp.title.em": "Erfahrung",
-      "certs.label": "Kontinuierlicher Fortschritt", "certs.title.pre": "Lizenzen &", "certs.title.em": "Zertifikate",
+      "certs.label": "Kontinuierlicher Fortschritt", "certs.title.pre": "Ausbildung &", "certs.title.em": "Zertifikate",
       "edu.master": "Master in Computerwissenschaften",
       "edu.master.desc": "Spezialisierung auf Deep Learning, Computer Vision und Hochleistungs-Data-Mining.",
       "edu.bachelor": "Bachelor in Physik",
       "edu.bachelor.desc": "Rigorose Ausbildung in theoretischen und angewandten Wissenschaften als robuste Grundlage für komplexe quantitative Problemlösungen.",
       "projects.label": "Ausgewählte Arbeit", "projects.title.pre": "Ausgewählte", "projects.title.em": "Projekte",
-      "projects.lead": "Projekte aus angewandter Forschung und Full-Stack-Entwicklung, in denen ich Computerphysik, Data Engineering und KI kombiniere, um reale Probleme zu lösen.",
+      "projects.lead": "Datenpipelines, Modelle in Produktion und Computerphysik für reale Probleme.",
       "contact.label": "Reden wir?", "contact.title.pre": "Kontakt", "contact.title.em": "aufnehmen",
-      "contact.lead": "Haben Sie ein Datenprojekt oder möchten Sie zusammenarbeiten? Schreiben Sie mir, ich antworte gerne.",
+      "contact.lead": "Ich suche eine Stelle als Data Engineer oder im MLOps-Bereich, vor Ort oder hybrid in Tabasco. Schreib mir hier oder auf LinkedIn.",
       "contact.form.name": "Name", "contact.form.namePh": "Ihr Name",
       "contact.form.email": "E-Mail", "contact.form.emailPh": "sie@email.de",
-      "contact.form.message": "Nachricht", "contact.form.messagePh": "Erzählen Sie mir von Ihrem Projekt...",
+      "contact.form.message": "Nachricht", "contact.form.messagePh": "An welche Rolle oder Stelle denkst du?",
       "contact.form.send": "Nachricht senden", "contact.find": "Finden Sie mich auf",
-      "contact.cvAsk": "Bevorzugen Sie den Lebenslauf direkt?"
+      "contact.cvAsk": "Bevorzugen Sie den Lebenslauf direkt?",
+      "proj.live": "Live-Demo →",
+      "proj.gh": "Auf GitHub ansehen →",
+      "proj.view": "Projekt ansehen",
+      "proj.code": "Code ansehen",
+      "proj.scoring.title": "Kredit-Scoring-System mit Erklärbarkeit",
+      "proj.scoring.desc": "End-to-End-Kreditrisikosystem (Kaggle Home Credit, 307K Anträge) mit LightGBM, Wahrscheinlichkeitskalibrierung und SHAP-Erklärbarkeit; die Geschäftsentscheidung wird über eine FN/FP-Kostenmatrix optimiert. Bereitgestellt mit FastAPI, Docker und CI in GitHub Actions.",
+      "proj.flights.title": "Vorhersage von Flugverspätungen",
+      "proj.flights.desc": "Skalierbares PySpark-Modell zur Vorhersage von Ankunftsverspätungen auf großen Datenmengen.",
+      "proj.cvagents.title": "CV-System mit KI-Agenten",
+      "proj.cvagents.desc": "Persönliches System, das Lebensläufe mit Claude Code an Stellenanzeigen anpasst: eigene Agenten (Analyst, LaTeX-Redakteur, Prüfer), eigenes Scraping von LinkedIn/OCC und automatisierte Abläufe.",
+      "proj.pinn.title": "Simulation optischer Speckle mit PINNs",
+      "proj.pinn.desc": "Masterarbeit: SIREN-Netz in PyTorch, das die Helmholtz-Gleichung löst, um optische Speckle zu simulieren, mit L2-Fehler < 5 % und reproduzierbarer Pipeline mit Adam + L-BFGS.",
+      "proj.churn.title": "Vorhersage der Mitarbeiterfluktuation",
+      "proj.churn.desc": "Web-App, die das Kündigungsrisiko jedes Mitarbeiters für die nächsten 90 Tage mit XGBoost und 10.000 Monte-Carlo-Simulationen pro Person schätzt. Dashboard für mehrere Unternehmen mit CSV-Import.",
+      "exp.1.period": "Mai 2026 – heute",
+      "exp.current": "Aktuell",
+      "exp.1.company": "Algonova (by Algorithmics) · Remote · Teilzeit",
+      "exp.1.b1": "Ich konzipiere und unterrichte Programmier- (Scratch, Python, Roblox/Lua) und Mathematikkurse für junge Lernende nach internationalen Methoden.",
+      "exp.1.b2": "Ich erstelle Lehrmaterial und Praxisprojekte, die logisches Denken, Kreativität und algorithmisches Denken fördern.",
+      "exp.2.period": "Oktober 2025",
+      "exp.2.role": "Forschungsunterstützung · Akademische Assistenz",
+      "exp.2.company": "68. Nationaler Physikkongress · Mexikanische Physikalische Gesellschaft · Toluca, Bundesstaat Mexiko",
+      "exp.2.b1": "Teilnahme an Plenarsitzungen und Fachsymposien zu computergestützter Optik und fortgeschrittenen Materialien.",
+      "exp.2.b2": "Weiterbildung zu aktuellen Trends der experimentellen und theoretischen Physik in Mexiko.",
+      "exp.3.period": "August 2022 – Dezember 2024",
+      "exp.3.role": "Dozent · Technischer Berater",
+      "exp.3.company": "Nachhilfe in exakten Wissenschaften, Mathematik und Informatik · Cunduacán, Tabasco",
+      "exp.3.b1": "Einzelunterricht in Algorithmen und Datenstrukturen mit Python zur Lösung technischer Probleme.",
+      "exp.3.b2": "Beratung zu wissenschaftlichen Bibliotheken (NumPy, Pandas, Matplotlib) für die Analyse und Visualisierung physikalischer Phänomene.",
+      "exp.4.period": "Oktober 2023",
+      "exp.4.role": "Forscher · Datenanalyse",
+      "exp.4.company": "66. Nationaler Physikkongress · Mexikanische Physikalische Gesellschaft · Morelia, Michoacán",
+      "exp.4.b1": "Forschung zur Schallerzeugung durch den thermoakustischen Effekt mit Temperatur- und Schallsensoren.",
+      "exp.4.b2": "Analyse von Sensordaten zur Anomalievorhersage. SMF-Bescheinigung ID LXVI-007129, Bereich Festkörperphysik.",
+      "exp.5.period": "Oktober 2022",
+      "exp.5.role": "Unterstützung bei Datenanalyse und -visualisierung",
+      "exp.5.company": "Woche der Wissenschaftskommunikation · UJAT · Cunduacán, Tabasco",
+      "exp.5.b1": "Entwicklung von Python-Skripten für Datenanalyse und automatisierte Berichte.",
+      "exp.5.b2": "Analyse und Vergleich von Farben mit Visualisierungen in Matplotlib und Seaborn.",
+      "skills.config": "Mein Profil als Config ansehen",
+      "skills.copy": "Kopieren",
+      "skills.copied": "Kopiert",
+      "skills.title.em": "nach Pipeline-Stufe",
+      "skills.all": "Alle Werkzeuge ansehen",
+      "certs.more": "Alle Zertifikate ansehen",
+      "proj.m.auc": "Holdout-AUC",
+      "proj.m.threshold": "Kostenbasierte Schwelle",
+      "proj.m.rows": "Anträge",
+      "proj.coldstart": "Die Demo läuft auf Render: der erste Aufruf dauert etwa eine Minute.",
+      "contact.form.sending": "Wird gesendet…",
+      "contact.form.ok": "Nachricht gesendet. Ich melde mich bald.",
+      "contact.form.error": "Senden fehlgeschlagen. Schreib mir auf LinkedIn oder versuch es erneut.",
+      "intro.skip": "Intro überspringen",
+      "intro.avail": "Verfügbar · vor Ort / hybrid",
+      "signal.s1": "Ingest",
+      "signal.s2": "Transformation",
+      "signal.s3": "Modell",
+      "signal.s4": "Serving"
     },
     fr: {
       "nav.home": "Accueil", "nav.about": "À propos", "nav.experience": "Expérience",
       "nav.skills": "Compétences", "nav.certs": "Certifications", "nav.projects": "Projets", "nav.contact": "Contact",
-      "hero.badge": "Disponible pour des projets", "hero.greeting": "Bonjour, je suis",
-      "hero.role": "Physicien Computationnel · Data Engineering & Cloud",
+      "hero.badge": "Recherche un poste de Data Engineer · Tabasco, sur site ou hybride", "hero.greeting": "Bonjour, je suis",
+      "hero.role": "Data Engineer & MLOps. Physicien de formation : je construis des pipelines et je mets des modèles en production.",
       "hero.cv": "Télécharger CV", "hero.contact": "Me contacter", "hero.projects": "Voir les projets",
       "about.label": "Apprenez à me connaître", "about.title.pre": "À propos de", "about.title.em": "moi",
-      "about.lead": "Physicien computationnel et Data Engineer avec expérience en analyse de données, apprentissage automatique et ingénierie des données dans le cloud (Azure, GCP). En Master de Sciences Computationnelles, recherche sur les PINNs pour simulations optiques.",
-      "about.body": "Spécialisé dans la transformation des données en insights exploitables avec Python, PyTorch, Spark et SQL, alliant rigueur scientifique, expérience cloud, ETL et enseignement technique.",
+      "about.lead": "Data Engineer avec une formation en physique. Je conçois des pipelines PySpark sur Azure et GCP et je déploie des modèles avec FastAPI, Docker et CI. Actuellement en M.Sc. en informatique (UJAT), avec une recherche sur les PINNs pour la simulation optique.",
+      "about.body": "Je travaille avec Python, PyTorch, Spark et SQL dans le cloud : ETL, modèles et leur déploiement. Enseigner la programmation m'oblige à pouvoir expliquer chaque choix technique.",
       "about.card1.title": "Maîtrise des Données", "about.card1.desc": "Analyse et modélisation avec des approches quantitatives et une rigueur scientifique.",
-      "about.card2.title": "Méthodologie Scientifique", "about.card2.desc": "Formuler des hypothèses, expérimenter avec des données et valider les résultats.",
-      "about.card3.title": "Résultats Concrets", "about.card3.desc": "Transformer les modèles en outils métier concrets et déployables.",
-      "skills.label": "Compétences acquises", "skills.title.pre": "Hard",
+      "about.card2.title": "Méthodologie Scientifique", "about.card2.desc": "Je valide un pipeline comme une expérience : hypothèse, mesure et erreur rapportée. C'est ainsi que j'ai mené ma thèse sur les PINNs (erreur L2 < 5 %).",
+      "about.card3.title": "Modèles en production", "about.card3.desc": "Mes modèles ne restent pas dans le notebook : le scoring de crédit sur 307K demandes tourne sous FastAPI + Docker avec CI.",
+      "skills.label": "Compétences acquises", "skills.title.pre": "Stack",
       "skills.cat.languages": "Langages de Programmation",
       "skills.cat.ml": "Apprentissage Automatique & IA",
       "skills.cat.data": "Analyse de Données",
       "skills.cat.cloud": "Cloud & Big Data",
-      "skills.cat.tools": "Outils & Dev",
+      "skills.cat.tools": "MLOps & Dev",
       "skills.soft.title": "Compétences humaines",
       "skills.soft.s1": "Responsabilité", "skills.soft.s2": "Pragmatisme",
       "skills.soft.s3": "Communication efficace", "skills.soft.s4": "Travail en équipe",
@@ -173,20 +337,78 @@ document.addEventListener("DOMContentLoaded", () => {
       "skills.soft.s7": "Apprentissage continu", "skills.soft.s8": "Pensée critique",
       "skills.soft.s9": "Pensée analytique",
       "exp.label": "Parcours professionnel", "exp.title.pre": "Expérience", "exp.title.em": "Professionnelle",
-      "certs.label": "Progrès continu", "certs.title.pre": "Licences &", "certs.title.em": "Certifications",
+      "certs.label": "Progrès continu", "certs.title.pre": "Formation et", "certs.title.em": "certifications",
       "edu.master": "Master en Sciences Computationnelles",
       "edu.master.desc": "Spécialisation en apprentissage profond, vision artificielle et exploration de données haute performance.",
       "edu.bachelor": "Licence en Physique",
       "edu.bachelor.desc": "Formation rigoureuse en sciences théoriques et appliquées, fournissant une base solide pour résoudre des problèmes quantitatifs complexes dans le domaine technologique.",
       "projects.label": "Travaux sélectionnés", "projects.title.pre": "Projets", "projects.title.em": "en vedette",
-      "projects.lead": "Projets de recherche appliquée et de développement Full Stack où je combine physique computationnelle, ingénierie des données et IA pour résoudre des problèmes concrets.",
+      "projects.lead": "Pipelines de données, modèles en production et physique computationnelle appliqués à des problèmes réels.",
       "contact.label": "On discute?", "contact.title.pre": "Prendre", "contact.title.em": "contact",
-      "contact.lead": "Vous avez un projet de données ou souhaitez collaborer? Écrivez-moi, je serai ravi de répondre.",
+      "contact.lead": "Je cherche un poste de Data Engineer ou MLOps, sur site ou hybride à Tabasco. Écrivez-moi ici ou sur LinkedIn.",
       "contact.form.name": "Nom", "contact.form.namePh": "Votre nom",
       "contact.form.email": "E-mail", "contact.form.emailPh": "vous@email.fr",
-      "contact.form.message": "Message", "contact.form.messagePh": "Parlez-moi de votre projet...",
+      "contact.form.message": "Message", "contact.form.messagePh": "À quel poste pensez-vous ?",
       "contact.form.send": "Envoyer le message", "contact.find": "Retrouvez-moi sur",
-      "contact.cvAsk": "Préférez-vous le CV directement?"
+      "contact.cvAsk": "Préférez-vous le CV directement?",
+      "proj.live": "Démo en ligne →",
+      "proj.gh": "Voir sur GitHub →",
+      "proj.view": "Voir le projet",
+      "proj.code": "Voir le code",
+      "proj.scoring.title": "Système de scoring de crédit explicable",
+      "proj.scoring.desc": "Système de risque de crédit de bout en bout (Kaggle Home Credit, 307K demandes) avec LightGBM, calibration des probabilités et explicabilité SHAP ; décision métier optimisée par une matrice de coûts FN/FP. Servi avec FastAPI, Docker et CI sur GitHub Actions.",
+      "proj.flights.title": "Prédiction des retards aériens",
+      "proj.flights.desc": "Modèle PySpark à grande échelle pour prédire les retards d'arrivée des vols sur des données massives.",
+      "proj.cvagents.title": "Système de CV avec agents IA",
+      "proj.cvagents.desc": "Système personnel qui adapte les CV aux offres avec Claude Code : agents personnalisés (analyste, rédacteur LaTeX, relecteur), scraping maison de LinkedIn/OCC et flux automatisés.",
+      "proj.pinn.title": "Simulation de speckle optique avec PINNs",
+      "proj.pinn.desc": "Mémoire de master : réseau SIREN en PyTorch qui résout l'équation de Helmholtz pour simuler le speckle optique, avec une erreur L2 < 5 % et un pipeline reproductible Adam + L-BFGS.",
+      "proj.churn.title": "Prédicteur de rotation du personnel",
+      "proj.churn.desc": "Application web qui estime le risque de départ de chaque employé sous 90 jours avec XGBoost et 10 000 simulations Monte-Carlo par personne. Tableau de bord multi-entreprise avec import CSV.",
+      "exp.1.period": "Mai 2026 – aujourd'hui",
+      "exp.current": "Actuel",
+      "exp.1.company": "Algonova (by Algorithmics) · À distance · Temps partiel",
+      "exp.1.b1": "Je conçois et donne des cours de programmation (Scratch, Python, Roblox/Lua) et de mathématiques pour de jeunes élèves selon des méthodes internationales.",
+      "exp.1.b2": "Je crée du matériel pédagogique et des projets pratiques qui développent la logique computationnelle, la créativité et la pensée algorithmique.",
+      "exp.2.period": "Octobre 2025",
+      "exp.2.role": "Appui à la recherche · Assistant académique",
+      "exp.2.company": "68e Congrès national de physique · Société mexicaine de physique · Toluca, État de Mexico",
+      "exp.2.b1": "Participation aux séances plénières et aux symposiums spécialisés en optique computationnelle et matériaux avancés.",
+      "exp.2.b2": "Mise à jour sur les tendances actuelles de la physique expérimentale et théorique au Mexique.",
+      "exp.3.period": "Août 2022 – Décembre 2024",
+      "exp.3.role": "Formateur · Conseiller technique",
+      "exp.3.company": "Tutorat en sciences exactes, mathématiques et informatique · Cunduacán, Tabasco",
+      "exp.3.b1": "Enseignement individuel des algorithmes et structures de données en Python pour résoudre des problèmes d'ingénierie.",
+      "exp.3.b2": "Accompagnement sur les bibliothèques scientifiques (NumPy, Pandas, Matplotlib) pour analyser et visualiser des phénomènes physiques.",
+      "exp.4.period": "Octobre 2023",
+      "exp.4.role": "Chercheur · Analyse de données",
+      "exp.4.company": "66e Congrès national de physique · Société mexicaine de physique · Morelia, Michoacán",
+      "exp.4.b1": "Recherche sur la génération de son par effet thermoacoustique à l'aide de capteurs de température et de son.",
+      "exp.4.b2": "Analyse de données de capteurs pour la prédiction d'anomalies. Attestation SMF ID LXVI-007129, domaine état solide.",
+      "exp.5.period": "Octobre 2022",
+      "exp.5.role": "Appui en analyse et visualisation de données",
+      "exp.5.company": "Semaine de vulgarisation scientifique · UJAT · Cunduacán, Tabasco",
+      "exp.5.b1": "Développement de scripts Python pour l'analyse de données et la génération automatisée de rapports.",
+      "exp.5.b2": "Analyse et comparaison de couleurs avec des visualisations Matplotlib et Seaborn.",
+      "skills.config": "Voir mon profil en config",
+      "skills.copy": "Copier",
+      "skills.copied": "Copié",
+      "skills.title.em": "par étape du pipeline",
+      "skills.all": "Voir tous les outils",
+      "certs.more": "Voir toutes les certifications",
+      "proj.m.auc": "AUC holdout",
+      "proj.m.threshold": "Seuil par coût",
+      "proj.m.rows": "Demandes",
+      "proj.coldstart": "La démo tourne sur Render : le premier chargement prend environ une minute.",
+      "contact.form.sending": "Envoi…",
+      "contact.form.ok": "Message envoyé. Je réponds bientôt.",
+      "contact.form.error": "Échec de l'envoi. Écrivez-moi sur LinkedIn ou réessayez.",
+      "intro.skip": "Passer l'intro",
+      "intro.avail": "Disponible · sur site / hybride",
+      "signal.s1": "ingestion",
+      "signal.s2": "transformation",
+      "signal.s3": "modèle",
+      "signal.s4": "service"
     }
   };
 
@@ -241,6 +463,13 @@ document.addEventListener("DOMContentLoaded", () => {
         langBtn.setAttribute("aria-expanded", "false");
       }
     });
+    langSelector.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && langSelector.classList.contains("open")) {
+        langSelector.classList.remove("open");
+        langBtn.setAttribute("aria-expanded", "false");
+        langBtn.focus();
+      }
+    });
   }
 
   // Apply saved or default language
@@ -249,9 +478,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-  // ===========================
-  //  HEADER SCROLL
-  // ===========================
   const header   = document.getElementById("site-header");
   const sections = document.querySelectorAll("section[id]");
   const navLinks = document.querySelectorAll(".nav-link");
@@ -274,9 +500,6 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // ===========================
-  //  MOBILE NAV TOGGLE
-  // ===========================
   const toggleBtn = document.getElementById("menu-toggle");
   const nav       = document.getElementById("main-nav");
 
@@ -307,37 +530,297 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ===========================
-  //  FADE-UP ANIMATIONS
-  // ===========================
-  const fadeEls = document.querySelectorAll(
-    ".project-card, .cert-group, .about-card, .skill-pill, .skill-category, .edu-card, .section-title, .section-label, .about-lead, .about-body"
-  );
 
-  fadeEls.forEach(el => el.classList.add("fade-up"));
-
-  // Assign stagger delay per project card based on its row in the grid
-  const projectsGrid = document.querySelector(".projects-grid");
-  if (projectsGrid) {
-    const cols = getComputedStyle(projectsGrid)
-      .gridTemplateColumns.split(" ")
-      .filter(Boolean).length || 1;
-
-    document.querySelectorAll(".project-card").forEach((card, i) => {
-      const row = Math.floor(i / cols);
-      card.style.setProperty("--card-delay", `${Math.min(row * 70, 210)}ms`);
+  // Formulario: envío sin salir de la página
+  const form = document.querySelector(".contact-form");
+  const formStatus = document.getElementById("form-status");
+  if (form && formStatus) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const t = translations[document.documentElement.lang] || translations.es;
+      const btn = form.querySelector('[type="submit"]');
+      formStatus.dataset.state = "sending"; formStatus.textContent = t["contact.form.sending"];
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+        if (!res.ok) throw new Error(res.status);
+        form.reset(); formStatus.dataset.state = "ok"; formStatus.textContent = t["contact.form.ok"];
+      } catch (err) {
+        formStatus.dataset.state = "error"; formStatus.textContent = t["contact.form.error"];
+      } finally { if (btn) btn.disabled = false; }
     });
   }
 
-  const fadeObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        fadeObserver.unobserve(entry.target);
-      }
+  // Copiar el perfil como config
+  const copyBtn = document.querySelector(".copy-config");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const lang = localStorage.getItem("lang") || "es";
+      const t = translations[lang] || translations.es;
+      try {
+        await navigator.clipboard.writeText(document.querySelector(".profile-config code").innerText);
+        copyBtn.textContent = t["skills.copied"];
+        setTimeout(() => { copyBtn.textContent = t["skills.copy"]; }, 1600);
+      } catch (e) { /* sin permiso de portapapeles: el texto sigue seleccionable */ }
     });
-  }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+  }
 
-  fadeEls.forEach(el => fadeObserver.observe(el));
+  // Señal del hero: entra con ruido, cada etapa del pipeline lo reduce y sale como predicciones.
+  // El puntero (solo ratón) cambia la frecuencia. Se pausa fuera de pantalla; con reduced-motion va más lenta y sin puntero.
+  const sig = document.getElementById("hero-signal");
+  if (sig) {
+    const ctx = sig.getContext("2d");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const stages = [1, 0.55, 0.22, 0.03];
+    const nz = Array.from({ length: 6 }, () => ({ k: 0.06 + Math.random() * 0.2, w: 1 + Math.random() * 3, p: Math.random() * 6.28 }));
+    let W = 0, H = 0, t = 0, f = 1, tf = 1, rv = 0, running = false, visible = true, color = "";
+    const readColor = () => { color = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim(); };
+    const size = () => {
+      const r = sig.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+      W = r.width; H = r.height; sig.width = W * d; sig.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    };
+    const draw = () => {
+      f += (tf - f) * 0.06;
+      ctx.clearRect(0, 0, W, H);
+      const mid = H * 0.55, amp = H * 0.16, end = W * 0.82, k = 0.012 * f;
+      ctx.beginPath();
+      for (let x = 0; x <= end * rv; x += 2) {
+        const u = (x / end) * 3, i = Math.min(3, Math.floor(u)), fr = u - i;
+        const n = i < 3 ? stages[i] + (stages[i + 1] - stages[i]) * Math.min(1, Math.max(0, (fr - 0.7) * 3.3)) : stages[3];
+        let e = 0; nz.forEach(q => { e += Math.sin(q.k * x + q.w * t * 3 + q.p); }); e /= 2.4;
+        const y = mid - amp * (Math.sin(k * x - t * 2) + 0.35 * Math.sin(2.1 * k * x - t * 2.8) + n * e);
+        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = color; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.fillStyle = color;
+      for (let q = 0; q < 8; q++) {
+        const pr = (t * 0.12 + q / 8) % 1, x = end + (W - end) * pr;
+        ctx.globalAlpha = (1 - pr) * Math.max(0, rv * 5 - 4); ctx.beginPath();
+        ctx.arc(x, mid - amp * Math.sin(k * x - t * 2) * (1 - pr), 2.5, 0, 6.28); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      const t2 = translations[document.documentElement.lang] || translations.es;
+      ctx.font = '500 11px "IBM Plex Mono", monospace'; ctx.textAlign = "center";
+      for (let s2 = 0; s2 < 4; s2++) {   // etapas del pipeline
+        ctx.globalAlpha = 0.4; if (s2) ctx.fillRect((end / 3) * s2, mid - amp * 2.2, 1, amp * 4.4);
+        ctx.globalAlpha = 0.85; if (W > 600) ctx.fillText(t2["signal.s" + (s2 + 1)], s2 < 3 ? (end / 3) * (s2 + 0.5) : end + (W - end) / 2, H - 10);
+      }
+      ctx.globalAlpha = 1;
+    };
+    const loop = () => {
+      if (!visible || document.hidden) { running = false; return; }
+      t += reduce ? 0.006 : 0.016; if (!document.documentElement.classList.contains("intro")) rv += (1 - rv) * 0.035; draw(); requestAnimationFrame(loop);
+    };
+    const start = () => { if (!running) { running = true; requestAnimationFrame(loop); } };
+    readColor(); size(); draw();
+    new ResizeObserver(() => { size(); draw(); }).observe(sig);
+    new MutationObserver(() => { readColor(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "lang"] });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(sig);
+    document.addEventListener("visibilitychange", start);
+    const hero = document.getElementById("home");
+    if (hero && matchMedia("(pointer: fine)").matches && !reduce) {
+      hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); tf = 0.5 + ((e.clientX - r.left) / r.width) * 1.5; });
+      hero.addEventListener("pointerleave", () => { tf = 1; });
+    }
+    start();
+  }
+
+
+  // Métricas del caso destacado: cuentan hasta su valor real al entrar en pantalla (una vez).
+  const dds = document.querySelectorAll(".proj-metrics dd");
+  if (dds.length) {   // cambia el número, no mueve nada: también con reduced-motion
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const el = e.target, txt = el.textContent.trim(), num = parseFloat(txt.replace(/,/g, ""));
+      const dec = (txt.split(".")[1] || "").length, comma = txt.includes(","), t0 = performance.now();
+      const fmt = (v) => comma ? Math.round(v).toLocaleString("en-US") : v.toFixed(dec);
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / 1400), v = num * (1 - Math.pow(2, -10 * k));
+        el.textContent = k < 1 ? fmt(v) : txt;
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }), { threshold: 0.6 });
+    dds.forEach((d) => io.observe(d));
+  }
+
+
+  // Intro: reel de ~4 s en cuatro cortes (datos → stack → física → título) dibujado en canvas.
+  // Se activa desde el <head> (1ª visita de la sesión, sin hash). Con reduced-motion las bandas casi no se desplazan.
+  // Cualquier clic o tecla la salta.
+  const intro = document.getElementById("intro");
+  if (intro && document.documentElement.classList.contains("intro")) {
+    try { sessionStorage.setItem("introSeen", "1"); } catch (e) {}
+    const cv = intro.querySelector("canvas"), c = cv.getContext("2d");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const T = translations[localStorage.getItem("lang") || "es"] || translations.es;
+    const BG = "#1F1E1C", BG2 = "#262523", FG = "#F8F7F4", MU = "#A3A19F", AC = "#3FB6CF", LN = "#3B3A38";
+    const CUTS = [0, 800, 1600, 2500, 3900];   // inicio de cada escena y fin del reel (ms)
+    const rnd = Array.from({ length: 512 }, () => Math.random());
+    const eo = (k) => 1 - Math.pow(2, -10 * Math.min(1, Math.max(0, k)));   // ease-out expo
+    const mono = (s) => `500 ${s}px "IBM Plex Mono", ui-monospace, monospace`;
+    const sans = (s) => `700 ${s}px "Schibsted Grotesk", system-ui, sans-serif`;
+    let W = 0, H = 0, t0 = 0, ended = false;
+    const size = () => {
+      const d = Math.min(devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0);
+    };
+    size(); addEventListener("resize", size);
+    document.fonts && document.fonts.load(sans(40)) && document.fonts.load(mono(12));
+
+    const hud = (scene, ms) => {
+      const m = Math.max(18, Math.min(W, H) * 0.045), L = 14, p = m * 0.45, sh = Math.max(72, m * 2.2);
+      c.fillStyle = BG; c.fillRect(0, 0, W, sh); c.fillRect(0, H - sh, W, sh);   // marco tipo letterbox
+      c.fillStyle = LN; c.fillRect(0, sh, W, 1); c.fillRect(0, H - sh, W, 1);
+      c.font = mono(11); c.fillStyle = MU; c.textBaseline = "alphabetic";
+      c.textAlign = "left"; c.fillText(W > 520 ? "ROBERTO ESTRADA · SHOWREEL 2026" : "R.E. · 2026", m, m + 6);
+      c.textAlign = "right"; c.fillText(`0${scene} / 04`, W - m, m + 6);
+      c.textAlign = "left"; c.fillText(`FRAME ${String(Math.floor(ms / 16.67)).padStart(3, "0")}`, m, H - m);
+      c.strokeStyle = LN; c.lineWidth = 1;
+      [[p, p, 1, 1], [W - p, p, -1, 1], [p, H - p, 1, -1], [W - p, H - p, -1, -1]].forEach(([x, y, sx, sy]) => {
+        c.beginPath(); c.moveTo(x + sx * L, y); c.lineTo(x, y); c.lineTo(x, y + sy * L); c.stroke();
+      });
+    };
+
+    // 1 · Datos: cuadrícula que se enciende desde el centro; las celdas cian cambian como un flujo
+    const scene1 = (k) => {
+      const cell = Math.max(24, Math.min(W, H) / 14), cols = Math.ceil(W / cell) + 1, rows = Math.ceil(H / cell) + 1;
+      const ox = (W - cols * cell) / 2, oy = (H - rows * cell) / 2, cx = cols / 2, cy = rows / 2, md = Math.hypot(cx, cy);
+      const tick = Math.floor(k * 14);
+      for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+        const a = eo((k * 1.7 - (Math.hypot(i - cx, j - cy) / md) * 0.9) * 2.5);
+        if (a <= 0) continue;
+        const q = rnd[(i * 37 + j * 101 + tick * 13) % 512], s = cell * 0.62 * (0.5 + 0.5 * a);
+        c.globalAlpha = a;
+        c.fillStyle = q > 0.9 ? AC : q > 0.85 ? FG : "#34332F";
+        c.beginPath(); c.roundRect(ox + i * cell + (cell - s) / 2, oy + j * cell + (cell - s) / 2, s, s, s * 0.22); c.fill();
+      }
+      c.globalAlpha = 1;
+    };
+
+    // 2 · Stack: bandas de texto en direcciones alternas; la central lleva el rol
+    const STACK = "PYTHON · PYSPARK · SQL · FASTAPI · DOCKER · MLFLOW · AZURE · GCP · ";
+    const scene2 = (k) => {
+      const n = 7, bh = H / n, fs = Math.min(bh * 0.6, 90);
+      c.font = sans(fs); c.textBaseline = "middle"; c.textAlign = "left";
+      for (let j = 0; j < n; j++) {
+        const mid = j === 3, y = j * bh, txt = mid ? "DATA ENGINEER & MLOPS · " : STACK;
+        const grow = mid ? eo(k * 3) : 1, hh = bh * grow;
+        c.fillStyle = mid ? AC : j % 2 ? BG2 : BG; c.fillRect(0, y + (bh - hh) / 2, W, hh);
+        if (mid && grow < 0.6) continue;
+        const w = c.measureText(txt).width, dir = j % 2 ? 1 : -1;
+        let x = (((dir * k * W * (calm ? 0.06 : 0.5) + j * 173) % w) + w) % w - w;
+        c.save(); c.beginPath(); c.rect(0, y, W, bh); c.clip();
+        for (; x < W; x += w) {
+          if (mid) { c.fillStyle = BG; c.fillText(txt, x, y + bh / 2); }
+          else if (j % 2) { c.strokeStyle = MU; c.lineWidth = 1.2; c.strokeText(txt, x, y + bh / 2); }
+          else { c.fillStyle = FG; c.fillText(txt, x, y + bh / 2); }
+        }
+        c.restore();
+      }
+    };
+
+    // 3 · Física: tiro con rebote (g = 9.81, e = 0.72) integrado paso a paso, con su traza y lecturas
+    const scene3 = (k) => {
+      const g = 9.81, e = 0.72, vx = 1.5, ts = k * 1.7, dt = 1 / 240;
+      const x0 = W * 0.1, fy = H * 0.74, sx = (W * 0.78) / (vx * 1.7), sy = (H * 0.46) / 2.2;
+      c.strokeStyle = LN; c.lineWidth = 1;
+      for (let i = 0; i <= 8; i++) { const gx = x0 + (W * 0.78) * (i / 8); c.beginPath(); c.moveTo(gx, fy - H * 0.5); c.lineTo(gx, fy); c.stroke(); }
+      c.strokeStyle = MU; c.beginPath(); c.moveTo(x0 - 10, fy); c.lineTo(W * 0.9, fy); c.stroke();
+      let x = 0, y = 2.2, vy = 0;
+      c.strokeStyle = AC; c.lineWidth = 1.6; c.beginPath(); c.moveTo(x0, fy - y * sy);
+      for (let s = 0; s < ts; s += dt) {
+        vy -= g * dt; y += vy * dt; x += vx * dt;
+        if (y < 0) { y = 0; vy = -vy * e; }
+        c.lineTo(x0 + x * sx, fy - y * sy);
+      }
+      c.stroke();
+      const bx = x0 + x * sx, by = fy - y * sy;
+      c.fillStyle = AC; c.beginPath(); c.arc(bx, by, Math.max(7, H * 0.014), 0, 6.283); c.fill();
+      c.font = mono(Math.max(11, Math.min(14, W * 0.018))); c.fillStyle = FG; c.textAlign = "left"; c.textBaseline = "alphabetic";
+      const ly = fy + Math.max(28, H * 0.06);
+      c.fillText(`t = ${ts.toFixed(2)} s`, x0, ly);
+      c.fillStyle = MU;
+      c.fillText(`y = ${y.toFixed(2)} m   v = ${vy.toFixed(2)} m/s`, x0, ly + 20);
+      c.fillText("g = 9.81 m/s²   e = 0.72", x0, ly + 40);
+    };
+
+    // 4 · Título: el nombre sube detrás de una máscara; regla y etiquetas entran después
+    // 4 · Título: el nombre es un clon del <h1> del hero (ver startFly); aquí solo regla y etiquetas bajo él
+    const scene4 = (k) => {
+      if (!flyRect) return;
+      const x0 = flyRect.x, rw = flyRect.w, ry = flyRect.y + flyRect.h + Math.max(12, H * 0.025);
+      c.fillStyle = LN; c.fillRect(x0, ry, rw * eo((k - 0.2) * 2.5), 1);
+      const a = eo((k - 0.3) * 3), fsm = Math.max(11, Math.min(14, W * 0.016));
+      c.globalAlpha = a; c.font = mono(fsm); c.textBaseline = "top";
+      c.fillStyle = FG; c.textAlign = "left"; c.fillText("DATA ENGINEER & MLOPS", x0, ry + 14);
+      if (rw >= 420) { c.fillStyle = MU; c.textAlign = "right"; c.fillText("TABASCO, MX · 2026", x0 + rw, ry + 14); }
+      c.textAlign = "left"; c.fillStyle = AC; c.beginPath(); c.arc(x0 + 4, ry + 24 + fsm * 1.6, 4, 0, 6.283); c.fill();
+      c.fillStyle = MU; c.fillText(T["intro.avail"], x0 + 16, ry + 18 + fsm * 1.6);
+      c.globalAlpha = 1;
+    };
+
+    // Transición compartida: un clon del nombre del hero se muestra grande en la intro y al terminar
+    // vuela (FLIP) a la posición exacta del <h1>, mientras la intro se desvanece detrás.
+    const name = document.querySelector(".hero-name");
+    let fly = null, flyRect = null;
+    const startFly = () => {
+      if (!name) return;
+      scrollTo(0, 0);   // el navegador puede restaurar el scroll; el nombre debe aterrizar en pantalla
+      const e = name.getBoundingClientRect(), rg = document.createRange();
+      rg.selectNodeContents(name);
+      const w = rg.getBoundingClientRect().width, h = e.height;
+      const s = Math.min((W * 0.84) / w, (H * 0.42) / h);
+      const tx = (W - w * s) / 2 - e.left, ty = H * 0.44 - (h * s) / 2 - e.top;
+      fly = name.cloneNode(true);
+      fly.setAttribute("aria-hidden", "true");
+      fly.querySelectorAll("em").forEach((x) => { x.style.color = "inherit"; });   // .hero-name em fija var(--text)
+      Object.assign(fly.style, {
+        position: "fixed", left: e.left + "px", top: e.top + "px", width: w + 1 + "px", margin: "0",
+        zIndex: "10001", color: FG, pointerEvents: "none", transformOrigin: "0 0",
+        transform: `translate(${tx}px, ${ty}px) scale(${s})`,
+      });
+      document.body.appendChild(fly);
+      fly.animate([{ clipPath: "inset(0 0 100% 0)", opacity: 0 }, { clipPath: "inset(0 0 0 0)", opacity: 1 }],
+        { duration: calm ? 300 : 700, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+      flyRect = { x: e.left + tx, y: e.top + ty, w: w * s, h: h * s };
+      name.style.visibility = "hidden";
+    };
+
+    const scenes = [scene1, scene2, scene3, scene4];
+    const done = () => {
+      document.documentElement.classList.remove("intro"); intro.remove();
+      if (fly) fly.remove();
+      if (name) name.style.visibility = "";
+    };
+    const finish = () => {
+      if (ended) return; ended = true;
+      if (!fly) { intro.classList.add("out"); setTimeout(done, 520); return; }   // saltada antes del título: barrida
+      intro.classList.add("fade");
+      if (calm) {   // reduced-motion: fundido cruzado, sin vuelo
+        name.style.visibility = "";
+        fly.style.transition = "opacity 0.4s ease"; fly.style.opacity = "0";
+        setTimeout(done, 450); return;
+      }
+      fly.style.transition = "transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), color 0.9s ease";
+      requestAnimationFrame(() => { fly.style.transform = "none"; fly.style.color = getComputedStyle(name).color; });
+      setTimeout(done, 950);
+    };
+    const frame = (now) => {
+      if (!t0) t0 = now;
+      const ms = now - t0;
+      if (ms >= CUTS[4]) { finish(); return; }
+      const s = CUTS.findIndex((v, i) => ms >= v && ms < CUTS[i + 1]);
+      if (s === 3 && !fly) startFly();
+      c.fillStyle = BG; c.fillRect(0, 0, W, H);
+      scenes[s]((ms - CUTS[s]) / (CUTS[s + 1] - CUTS[s]));
+      hud(s + 1, ms);
+      if (!ended) requestAnimationFrame(frame);
+    };
+    intro.addEventListener("click", finish);
+    addEventListener("keydown", finish, { once: true });
+    requestAnimationFrame(frame);
+  }
 
 });

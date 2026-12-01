@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:00:00Z",
+  "title": "Design System: Portafolio Roberto Estrada",
+  "extensions": {
+    "colorMeta": {
+      "signal-cyan": { "role": "primary", "displayName": "Signal Cyan", "canonical": "#3FB6CF" },
+      "deep-teal": { "role": "primary", "displayName": "Deep Teal (Stone)", "canonical": "#0F5F72" },
+      "graphite-900": { "role": "neutral", "displayName": "Graphite 900", "canonical": "#1F1E1C" },
+      "stone-100": { "role": "neutral", "displayName": "Stone 100", "canonical": "#EFEBE2" },
+      "moss": { "role": "neutral", "displayName": "Moss (éxito)", "canonical": "#8FBF7A" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Solo el nombre en el hero." },
+      "headline": { "displayName": "Headline", "purpose": "Títulos de sección en tipo oración." },
+      "data": { "displayName": "Data", "purpose": "Métricas y lecturas numéricas con cifras tabulares." }
+    },
+    "shadows": [
+      { "name": "card", "value": "0 1px 3px rgba(39,36,29,0.5), 0 4px 20px rgba(39,36,29,0.3)", "purpose": "Elevación ambiental de tarjetas en oscuro." },
+      { "name": "lift", "value": "0 10px 30px rgba(0,0,0,0.28)", "purpose": "Hover de tarjetas y botones." },
+      { "name": "focus", "value": "0 0 0 3px rgba(var(--accent-rgb),0.25)", "purpose": "Anillo de foco." }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Transiciones de estado (0.25s)." },
+      { "name": "ease-wipe", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "Barrida de salida de la intro." },
+      { "name": "ease-out-expo", "value": "1 - 2^(-10k)", "purpose": "Entradas en canvas y conteo de métricas." }
+    ],
+    "breakpoints": [
+      { "name": "lg", "value": "1100px" },
+      { "name": "md", "value": "900px" },
+      { "name": "sm", "value": "760px" },
+      { "name": "xs", "value": "600px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button", "kind": "button", "refersTo": "button-primary",
+      "description": "CTA principal (Ver proyectos).",
+      "html": "<button class=\"ds-btn-primary\">Ver proyectos</button>",
+      "css": ".ds-btn-primary { background: var(--accent, #3FB6CF); color: var(--on-accent, #1F1E1C); border: 1px solid var(--accent, #3FB6CF); border-radius: 24px; padding: 0.65rem 1.4rem; font: 600 0.9rem 'Schibsted Grotesk', system-ui, sans-serif; cursor: pointer; transition: background 0.25s cubic-bezier(0.4,0,0.2,1), transform 0.25s cubic-bezier(0.4,0,0.2,1); } .ds-btn-primary:hover { background: var(--accent-hover, #7FD0E0); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(63,182,207,0.25); } .ds-btn-primary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Secondary Button", "kind": "button", "refersTo": "button-secondary",
+      "description": "Acción secundaria (Descargar CV).",
+      "html": "<button class=\"ds-btn-secondary\">Descargar CV</button>",
+      "css": ".ds-btn-secondary { background: transparent; color: var(--text, #F8F7F4); border: 1px solid var(--border, rgba(248,247,244,0.08)); border-radius: 24px; padding: 0.65rem 1.4rem; font: 600 0.9rem 'Schibsted Grotesk', system-ui, sans-serif; cursor: pointer; transition: border-color 0.25s cubic-bezier(0.4,0,0.2,1); } .ds-btn-secondary:hover, .ds-btn-secondary:focus-visible { border-color: var(--border-hover, rgba(63,182,207,0.4)); outline: none; }"
+    },
+    {
+      "name": "Tag", "kind": "chip", "refersTo": "tag",
+      "description": "Herramienta de un proyecto.",
+      "html": "<span class=\"ds-tag\">LightGBM</span>",
+      "css": ".ds-tag { display: inline-block; font: 500 0.72rem 'IBM Plex Mono', ui-monospace, monospace; color: var(--text-muted, #A3A19F); background: rgba(248,247,244,0.04); border: 1px solid var(--border, rgba(248,247,244,0.08)); border-radius: 8px; padding: 0.15rem 0.5rem; }"
+    },
+    {
+      "name": "Metric", "kind": "custom", "refersTo": "project-card",
+      "description": "Métrica medida de un proyecto destacado.",
+      "html": "<div class=\"ds-metric\"><dt>AUC holdout</dt><dd>0.7729</dd></div>",
+      "css": ".ds-metric dt { font: 400 0.72rem 'Schibsted Grotesk', system-ui, sans-serif; color: var(--text-muted, #A3A19F); margin-bottom: 0.2rem; } .ds-metric dd { margin: 0; font: 500 1.05rem 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; color: var(--text, #F8F7F4); }"
+    },
+    {
+      "name": "Input", "kind": "input", "refersTo": "input",
+      "description": "Campo del formulario de contacto.",
+      "html": "<input class=\"ds-input\" placeholder=\"Tu nombre\" />",
+      "css": ".ds-input { background: var(--bg-card, #2B2A28); color: var(--text, #F8F7F4); border: 1px solid var(--border, rgba(248,247,244,0.08)); border-radius: 16px; padding: 0.8rem 1rem; font: 400 0.9rem 'Schibsted Grotesk', system-ui, sans-serif; caret-color: var(--accent, #3FB6CF); transition: border-color 0.25s cubic-bezier(0.4,0,0.2,1); } .ds-input:focus-visible { outline: none; border-color: var(--accent, #3FB6CF); box-shadow: 0 0 0 3px rgba(63,182,207,0.25); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El cuaderno de laboratorio",
+    "overview": "El sitio se lee como el cuaderno de un físico que se volvió ingeniero de datos: superficies sobrias en grafito o piedra, una sola tinta cian para lo que es señal y números medidos en monoespaciada. La decoración no existe por sí misma; lo que se mueve o brilla es un dato, una ecuación o una etapa del pipeline.",
+    "keyCharacteristics": [
+      "Una sola tinta de acento (cian en Graphite, verde azulado profundo en Stone).",
+      "Datos en IBM Plex Mono con cifras tabulares; prosa en Schibsted Grotesk.",
+      "La física y los datos son la ilustración: canvas animado, no dibujos.",
+      "Motion con un momento de autor por superficie y siempre desactivable."
+    ],
+    "rules": [
+      { "name": "The One Ink Rule", "body": "Solo hay un color de acento por tema.", "section": "colors" },
+      { "name": "The Signal Rule", "body": "El cian marca lo que es dato o acción; nunca es fondo de sección ni decoración.", "section": "colors" },
+      { "name": "The Measured Mono Rule", "body": "Si el texto no es un número, código, comando o nombre de herramienta, no va en mono.", "section": "typography" },
+      { "name": "The Sentence Case Rule", "body": "Títulos en tipo oración; mayúsculas solo en la intro y fechas cortas.", "section": "typography" },
+      { "name": "The No Halo Rule", "body": "Nada de brillos de color sin desplazamiento.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do presentar cada proyecto con una imagen real del trabajo y, cuando exista, una métrica medida en mono con cifras tabulares.",
+      "Do usar la tinta del tema solo para dato, acción o estado activo.",
+      "Do mantener todo el contenido visible sin hover; las animaciones parten de un estado ya legible.",
+      "Do añadir cada texto nuevo en los cuatro idiomas (es, en, de, fr) con data-i18n.",
+      "Do dar a cada animación nueva una salida con prefers-reduced-motion."
+    ],
+    "donts": [
+      "Don't usar degradados púrpura-azul, texto con degradado ni Inter.",
+      "Don't poner etiquetas pequeñas (kicker) encima de los títulos ni números de sección.",
+      "Don't usar barras de color en un solo lado de una tarjeta ni brillos sin desplazamiento.",
+      "Don't usar mono como disfraz técnico en texto que no es dato ni código.",
+      "Don't introducir un segundo color de acento ni ilustraciones decorativas."
+    ]
+  }
+}
