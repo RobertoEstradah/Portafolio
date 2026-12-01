@@ -1,0 +1,250 @@
+---
+name: Portafolio Roberto Estrada
+description: Data Engineer & MLOps con formación en física; la señal de datos y la física son el motivo visual.
+colors:
+  signal-cyan: "#3FB6CF"
+  signal-cyan-soft: "#7FD0E0"
+  graphite-900: "#1F1E1C"
+  graphite-850: "#262523"
+  graphite-800: "#2B2A28"
+  graphite-750: "#333230"
+  graphite-line: "#3B3A38"
+  graphite-50: "#F8F7F4"
+  graphite-400: "#A3A19F"
+  deep-teal: "#0F5F72"
+  deep-teal-dark: "#0B4A59"
+  stone-100: "#EFEBE2"
+  stone-200: "#DAD6CD"
+  stone-50: "#FBF6ED"
+  stone-900: "#27241D"
+  stone-700: "#56524B"
+  moss: "#8FBF7A"
+typography:
+  display:
+    fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
+    fontSize: "clamp(3rem, 7.5vw, 6rem)"
+    fontWeight: 600
+    lineHeight: 0.95
+    letterSpacing: "-0.04em"
+  headline:
+    fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
+    fontSize: "clamp(1.75rem, 3.6vw, 2.6rem)"
+    fontWeight: 600
+    lineHeight: 1.1
+    letterSpacing: "-0.02em"
+  title:
+    fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
+    fontSize: "clamp(1.35rem, 2.4vw, 1.75rem)"
+    fontWeight: 600
+    lineHeight: 1.3
+    letterSpacing: "-0.02em"
+  body:
+    fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.65
+  label:
+    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
+    fontSize: "0.72rem"
+    fontWeight: 500
+    lineHeight: 1.4
+  data:
+    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
+    fontSize: "1.05rem"
+    fontWeight: 500
+    fontFeature: "tnum"
+rounded:
+  xs: "2px"
+  sm: "8px"
+  md: "16px"
+  lg: "24px"
+  xl: "32px"
+  pill: "999px"
+spacing:
+  section-y: "clamp(4rem, 8vw, 7rem)"
+  section-x: "clamp(1.5rem, 5vw, 4rem)"
+  container: "1100px"
+  container-wide: "1280px"
+  container-narrow: "800px"
+components:
+  button-primary:
+    backgroundColor: "{colors.signal-cyan}"
+    textColor: "{colors.graphite-900}"
+    rounded: "{rounded.lg}"
+    padding: "0.65rem 1.4rem"
+    typography: "{typography.body}"
+  button-primary-hover:
+    backgroundColor: "{colors.signal-cyan-soft}"
+    textColor: "{colors.graphite-900}"
+  button-secondary:
+    backgroundColor: "transparent"
+    textColor: "{colors.graphite-50}"
+    rounded: "{rounded.lg}"
+    padding: "0.65rem 1.4rem"
+  button-ghost:
+    backgroundColor: "transparent"
+    textColor: "{colors.graphite-400}"
+    rounded: "{rounded.lg}"
+    padding: "0.5rem 1rem"
+  tag:
+    backgroundColor: "{colors.graphite-800}"
+    textColor: "{colors.graphite-400}"
+    rounded: "{rounded.sm}"
+    padding: "0.15rem 0.5rem"
+    typography: "{typography.label}"
+  project-card:
+    backgroundColor: "{colors.graphite-800}"
+    textColor: "{colors.graphite-50}"
+    rounded: "{rounded.lg}"
+  exp-card:
+    backgroundColor: "{colors.graphite-800}"
+    textColor: "{colors.graphite-50}"
+    rounded: "{rounded.md}"
+    padding: "24px 28px"
+  input:
+    backgroundColor: "{colors.graphite-800}"
+    textColor: "{colors.graphite-50}"
+    rounded: "{rounded.md}"
+    padding: "0.8rem 1rem"
+---
+
+# Design System: Portafolio Roberto Estrada
+
+## Overview
+
+**Creative North Star: "El cuaderno de laboratorio"**
+
+El sitio se lee como el cuaderno de un físico que se volvió ingeniero de datos: superficies sobrias en grafito o piedra, una sola tinta cian para lo que es señal y números medidos en monoespaciada. La decoración no existe por sí misma; lo que se mueve o brilla es un dato, una ecuación o una etapa del pipeline (la señal del hero que pasa de ruido a predicción, la pelota con g = 9.81 de la intro, las métricas que cuentan hasta su valor real).
+
+La densidad es de portafolio: mucho aire entre secciones, contenido agrupado de forma compacta dentro de cada tarjeta. La evidencia va antes que el adjetivo: un proyecto se presenta con su métrica (AUC 0.7729, 307,511 solicitudes) y una imagen real del trabajo, nunca con un icono genérico.
+
+El sitio tiene dos temas con el mismo carácter: **Graphite** (oscuro, por defecto en la intro) y **Stone** (claro, papel cálido). Se rechazan explícitamente los degradados púrpura-azul, Inter como fuente única, las etiquetas tipo "kicker" sobre los títulos, los números de sección (01/02/03) y las barras de color en un solo lado de una tarjeta.
+
+**Key Characteristics:**
+- Una sola tinta de acento (cian en Graphite, verde azulado profundo en Stone).
+- Datos en IBM Plex Mono con cifras tabulares; prosa en Schibsted Grotesk.
+- La física y los datos son la ilustración: canvas animado, no dibujos.
+- Motion con un momento de autor por superficie y siempre desactivable.
+
+## Colors
+
+Neutros cálidos de grafito o piedra con una única tinta fría para la señal.
+
+### Primary
+- **Signal Cyan** (signal-cyan): acento del tema Graphite. Botón principal, enlaces activos de navegación, la línea de la señal del hero, la banda central y la pelota de la intro, el punto final de "ROBERTO ESTRADA.". Hover: **Signal Cyan Soft** (signal-cyan-soft).
+- **Deep Teal** (deep-teal): el mismo papel en el tema Stone, oscurecido para mantener contraste AA sobre papel. Hover: **Deep Teal Dark** (deep-teal-dark).
+
+### Neutral
+- **Graphite 900** (graphite-900): fondo del tema oscuro y de la intro; también el texto sobre el botón cian.
+- **Graphite 850** (graphite-850): fondo de secciones alternas.
+- **Graphite 800 / 750** (graphite-800, graphite-750): tarjetas y su hover.
+- **Graphite Line** (graphite-line): marcos, reglas y celdas apagadas en la intro.
+- **Graphite 50** (graphite-50): texto principal en oscuro.
+- **Graphite 400** (graphite-400): texto secundario, etiquetas, lecturas de HUD.
+- **Stone 100 / 200 / 50** (stone-100, stone-200, stone-50): fondo, sección alterna y tarjeta del tema claro.
+- **Stone 900 / 700** (stone-900, stone-700): texto principal y secundario del tema claro.
+- **Moss** (moss): solo estado de éxito (insignia "Actual", formulario enviado).
+
+### Named Rules
+**The One Ink Rule.** Solo hay un color de acento por tema. Si algo nuevo necesita destacar, usa peso, tamaño o la tinta existente; nunca un segundo color de marca.
+
+**The Signal Rule.** El cian marca lo que es dato o acción (señal, métrica, CTA, estado activo). Nunca se usa como fondo de una sección ni como decoración.
+
+## Typography
+
+**Display Font:** Schibsted Grotesk (con system-ui)
+**Body Font:** Schibsted Grotesk (con system-ui)
+**Label/Mono Font:** IBM Plex Mono (con ui-monospace)
+
+**Character:** Un grotesco editorial con algo de periódico para la voz humana, y una mono técnica para todo lo que se mide. La mono nunca es disfraz: aparece en datos, código, etiquetas de stack y lecturas.
+
+### Hierarchy
+- **Display** (600, clamp 3–6rem, 0.95, −0.04em): solo el nombre en el hero.
+- **Headline** (600, clamp 1.75–2.6rem, 1.1, −0.02em): títulos de sección, en minúsculas tipo oración; la segunda parte puede ir en `<em>` sin cursiva.
+- **Title** (600, clamp 1.35–1.75rem, −0.02em): título de proyecto destacado; tarjetas normales ≈1.45rem.
+- **Body** (400, 1rem, 1.65): prosa, máximo 65ch por línea.
+- **Label** (mono 500, 0.72rem): tags de stack, fechas de experiencia, notas.
+- **Data** (mono 500, 1.05rem, cifras tabulares): métricas de proyectos y lecturas numéricas.
+
+### Named Rules
+**The Measured Mono Rule.** Si el texto no es un número, código, comando o nombre de herramienta, no va en mono.
+
+**The Sentence Case Rule.** Títulos en tipo oración. Las mayúsculas quedan para la intro (formato de cartel) y fechas cortas.
+
+## Layout
+
+Una sola columna centrada con contenedor de 1100px (1280px en secciones anchas, 800px en las estrechas) y padding de sección fluido (clamp 4–7rem vertical, 1.5–4rem horizontal). El orden de la página es evidencia primero: hero → proyectos → sobre mí → experiencia → stack → formación → contacto.
+
+El proyecto destacado ocupa todo el ancho de la rejilla en dos columnas (imagen 0.9fr, texto 1.1fr); el resto va en rejilla de tarjetas. Las métricas usan 4 columnas y bajan a 2 por debajo de 760px. Puntos de quiebre usados: 1100px, 900px, 760px y 600px. A 375px no debe existir scroll horizontal.
+
+El contenido largo se pliega con `<details>` (todas las herramientas, el resto de certificaciones) en lugar de pestañas o modales.
+
+## Elevation & Depth
+
+Plano por defecto con capas tonales: la profundidad viene del paso graphite-900 → 850 → 800 (o stone-100 → 200 → 50) y de un borde de 1px casi transparente. Las sombras son neutras, con desplazamiento vertical y desenfoque suave, y aparecen como respuesta a hover.
+
+### Shadow Vocabulary
+- **Card** (`0 1px 3px rgba(39,36,29,.5), 0 4px 20px rgba(39,36,29,.3)`): elevación ambiental de tarjetas en oscuro.
+- **Lift** (`0 10px 30px rgba(0,0,0,.28)`): hover de tarjetas y botones.
+- **Focus** (`0 0 0 3px rgba(accent,.25)`): anillo de foco con la tinta del tema.
+
+### Named Rules
+**The No Halo Rule.** Nada de brillos de color sin desplazamiento (glow). Una sombra siempre sugiere luz desde arriba.
+
+## Shapes
+
+Esquinas generosas pero no infladas: 8px en tags y controles pequeños, 16px en tarjetas de experiencia e inputs, 24px en tarjetas de proyecto y botones, 32px en la foto del hero. Las píldoras (999px) son solo para controles pequeños (Saltar intro). Bordes de 1px a baja opacidad; nunca un borde grueso o de color en un solo lado.
+
+## Components
+
+### Buttons
+- **Shape:** redondeado amplio (24px).
+- **Primary:** fondo Signal Cyan con texto grafito, 600 a 0.9rem. Hover a Signal Cyan Soft.
+- **Secondary:** transparente con borde de 1px y texto principal.
+- **Ghost:** transparente, texto secundario, padding menor; para acciones terciarias (Contáctame).
+- **Press:** `translateY(1px)` al presionar; transiciones de 0.25s `cubic-bezier(0.4,0,0.2,1)`.
+
+### Tags
+- **Style:** mono 0.72rem, texto secundario, fondo casi transparente, borde de 1px, radio 8px. Nombran herramientas, no categorías.
+
+### Cards / Containers
+- **Corner Style:** 24px en proyectos, 16px en experiencia.
+- **Background:** graphite-800 / stone-50.
+- **Border:** 1px a baja opacidad; la experiencia actual usa el borde completo en la tinta del tema (nunca solo el lado izquierdo).
+- **Internal Padding:** 24–40px fluido.
+
+### Inputs / Fields
+- **Style:** fondo de tarjeta, borde de 1px, radio 16px, 0.9rem.
+- **Focus:** borde en la tinta del tema más el anillo Focus.
+- **Error / Success:** mensaje en línea bajo el formulario (`role="status"`), nunca `alert()`.
+
+### Navigation
+- Cabecera fija de 70px, enlaces a 0.875rem/500; el enlace activo toma la tinta del tema. En móvil, menú de hamburguesa. Selector de tema y de idioma (es/en/de/fr) a la derecha.
+
+### Signal (signature)
+Canvas bajo el hero: una onda que entra con ruido y se limpia en cuatro etapas del pipeline (ingesta, transformación, modelo, servicio) hasta salir como puntos de predicción. Se dibuja de izquierda a derecha al llegar, el puntero cambia su frecuencia y se pausa fuera de pantalla.
+
+### Intro reel (signature)
+Reel de ~4 s en cuatro cortes (cuadrícula de datos → bandas de stack → tiro con rebote g = 9.81 → título) dentro de un marco tipo letterbox con HUD en mono. Siempre en Graphite. Solo la primera visita de la sesión, nunca con un enlace a sección ni con reduced-motion; un clic, una tecla o "Saltar intro" la cierran con una barrida hacia arriba.
+
+### Motion
+- Curvas: estado `cubic-bezier(0.4,0,0.2,1)` a 0.25s; barridas `cubic-bezier(0.77,0,0.175,1)`; entradas con ease-out exponencial.
+- Métricas: cuentan hasta su valor exacto una sola vez al entrar en pantalla.
+- Imágenes de proyecto: revelado con `clip-path` ligado al scroll (`animation-timeline`), solo donde el navegador lo soporta.
+- Con `prefers-reduced-motion: reduce` todo queda en su estado final.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** presentar cada proyecto con una imagen real del trabajo y, cuando exista, una métrica medida en mono con cifras tabulares.
+- **Do** usar la tinta del tema (signal-cyan / deep-teal) solo para dato, acción o estado activo.
+- **Do** mantener todo el contenido visible sin hover; las animaciones parten de un estado ya legible.
+- **Do** añadir cada texto nuevo en los cuatro idiomas (es, en, de, fr) con `data-i18n`.
+- **Do** dar a cada animación nueva una salida con `prefers-reduced-motion`.
+
+### Don't:
+- **Don't** usar degradados púrpura-azul, texto con degradado ni Inter.
+- **Don't** poner etiquetas pequeñas (kicker) encima de los títulos ni números de sección.
+- **Don't** usar barras de color en un solo lado de una tarjeta ni brillos (glow) sin desplazamiento.
+- **Don't** usar mono como disfraz "técnico" en texto que no es dato ni código.
+- **Don't** introducir un segundo color de acento ni ilustraciones decorativas; la física y los datos animados son la ilustración.

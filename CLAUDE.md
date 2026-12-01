@@ -35,6 +35,8 @@ Everything lives in three root files:
 
 ### CSS Design System
 
+The full visual system (palette, type, motion, rules) lives in [DESIGN.md](DESIGN.md). Read it before any visual change and keep it in sync.
+
 Key variables defined in `:root` (and overridden in `[data-theme="light"]`):
 
 - `--accent` (#2563EB) — primary blue used for highlights, glows, and CTAs.
