@@ -1,5 +1,6 @@
 /* Portafolio de Roberto Estrada · paleta Graphite (oscuro) / Stone (claro) */
 :root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   /* Paleta Graphite (tema oscuro) */
   --accent:        #3FB6CF;
   --accent-hover:  #7FD0E0;
@@ -193,8 +194,12 @@ nav#main-nav ul {
   width: 20px; height: 1.5px;
   background: var(--text);
   border-radius: 2px;
-  transition: all var(--transition);
+  transition: transform 0.25s var(--ease-out), opacity 0.2s ease;
 }
+/* Menú: las tres líneas forman una ✕ */
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; transform: scaleX(0.3); }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
 
 .theme-toggle {
@@ -217,11 +222,13 @@ nav#main-nav ul {
   background: rgba(var(--accent-rgb),0.08);
 }
 
-.icon-sun { display: block; }
-.icon-moon { display: none; }
-
-[data-theme="light"] .icon-sun { display: none; }
-[data-theme="light"] .icon-moon { display: block; }
+/* Tema: sol ↔ luna. La "mordida" entra al núcleo y los rayos giran hacia dentro */
+.theme-icon .sun-core, .theme-icon .moon-bite, .theme-icon .sun-rays { transform-box: fill-box; transform-origin: center; transition: transform 0.3s var(--ease-out), opacity 0.2s ease; }
+.theme-icon .sun-core { transform: scale(0.58); }
+.theme-icon .moon-bite { transform: translate(7px, -7px); }
+[data-theme="light"] .theme-icon .sun-core { transform: scale(1); }
+[data-theme="light"] .theme-icon .moon-bite { transform: none; }
+[data-theme="light"] .theme-icon .sun-rays { transform: rotate(-45deg) scale(0.5); opacity: 0; }
 
 
 .btn-primary, .btn-secondary, .btn-ghost {
@@ -1089,6 +1096,28 @@ nav#main-nav ul {
   align-self: flex-start;
   margin-top: 0.5rem;
 }
+/* Enviar: el avión sale, gira el spinner y termina en check */
+.submit-icon { display: grid; width: 16px; height: 16px; }
+.submit-icon svg { grid-area: 1 / 1; transition: transform 0.3s var(--ease-out), opacity 0.2s ease; }
+.submit-icon .i-spin, .submit-icon .i-ok { opacity: 0; transform: scale(0.6); }
+.form-submit[data-state="sending"] .i-send { opacity: 0; transform: translate(8px, -8px) scale(0.8); }
+.form-submit[data-state="sending"] .i-spin { opacity: 1; transform: none; animation: spin 0.8s linear infinite; }
+.form-submit[data-state="ok"] .i-send { opacity: 0; transform: scale(0.6); }
+.form-submit[data-state="ok"] .i-ok { opacity: 1; transform: none; }
+.form-submit[data-state="error"] { animation: nudge 0.3s var(--ease-out); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes nudge { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
+
+/* Descargar CV: la flecha baja y se vuelve check */
+.dl-icon .dl-arrow, .dl-icon .dl-check { transition: transform 0.3s var(--ease-out), opacity 0.2s ease, stroke-dashoffset 0.3s var(--ease-out) 0.1s; }
+.dl-icon .dl-check { stroke-dasharray: 14; stroke-dashoffset: 14; }
+.cv-dl.done .dl-arrow { transform: translateY(5px); opacity: 0; }
+.cv-dl.done .dl-check { stroke-dashoffset: 0; }
+
+/* Copiar: la etiqueta cambia con un fundido corto */
+.copy-config { transition: color 0.2s ease, border-color 0.2s ease, opacity 0.12s ease, filter 0.12s ease; }
+.copy-config.swap { opacity: 0; filter: blur(2px); }
+.copy-config.done { color: var(--accent); border-color: rgba(var(--accent-rgb),0.5); }
 
 .contact-aside {
   display: flex;

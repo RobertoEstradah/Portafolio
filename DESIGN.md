@@ -231,7 +231,8 @@ Reel de ~4 s en cuatro cortes (cuadrícula de datos → bandas de stack → tiro
 - Curvas: estado `cubic-bezier(0.4,0,0.2,1)` a 0.25s; barridas `cubic-bezier(0.77,0,0.175,1)`; entradas con ease-out exponencial.
 - Métricas: cuentan hasta su valor exacto una sola vez al entrar en pantalla.
 - Imágenes de proyecto: revelado con `clip-path` ligado al scroll (`animation-timeline`), solo donde el navegador lo soporta.
-- Con `prefers-reduced-motion: reduce` todo queda en su estado final.
+- Micro-interacciones en controles (ease-out `cubic-bezier(0.23,1,0.32,1)`, ≤ 0.3s): tema sol ↔ luna (mordida en el núcleo y rayos que giran), menú ☰ → ✕, "Copiar" → "✓ Copiado", enviar avión → spinner → check (o un leve vaivén si falla), "Descargar CV" flecha → check. Solo `transform`, `opacity` y trazo.
+- Con `prefers-reduced-motion: reduce` todo sigue en una versión suave (transiciones de 0.15s, señal más lenta, intro con fundido).
 
 ## Do's and Don'ts
 
