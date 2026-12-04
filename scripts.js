@@ -539,15 +539,18 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       const t = translations[document.documentElement.lang] || translations.es;
       const btn = form.querySelector('[type="submit"]');
-      formStatus.dataset.state = "sending"; formStatus.textContent = t["contact.form.sending"];
+      const setState = (s) => { formStatus.dataset.state = s; if (btn) btn.dataset.state = s; };
+      setState("sending"); formStatus.textContent = t["contact.form.sending"];
       if (btn) btn.disabled = true;
       try {
         const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
         if (!res.ok) throw new Error(res.status);
-        form.reset(); formStatus.dataset.state = "ok"; formStatus.textContent = t["contact.form.ok"];
+        form.reset(); setState("ok"); formStatus.textContent = t["contact.form.ok"];
       } catch (err) {
-        formStatus.dataset.state = "error"; formStatus.textContent = t["contact.form.error"];
-      } finally { if (btn) btn.disabled = false; }
+        setState("error"); formStatus.textContent = t["contact.form.error"];
+      } finally {
+        if (btn) { btn.disabled = false; setTimeout(() => { if (btn.dataset.state !== "sending") delete btn.dataset.state; }, 2500); }
+      }
     });
   }
 
@@ -559,11 +562,22 @@ document.addEventListener("DOMContentLoaded", () => {
       const t = translations[lang] || translations.es;
       try {
         await navigator.clipboard.writeText(document.querySelector(".profile-config code").innerText);
-        copyBtn.textContent = t["skills.copied"];
-        setTimeout(() => { copyBtn.textContent = t["skills.copy"]; }, 1600);
+        const swap = (txt, done) => {
+          copyBtn.classList.add("swap");
+          setTimeout(() => { copyBtn.textContent = txt; copyBtn.classList.toggle("done", done); copyBtn.classList.remove("swap"); }, 120);
+        };
+        swap("✓ " + t["skills.copied"], true);
+        clearTimeout(copyBtn._t);
+        copyBtn._t = setTimeout(() => swap(t["skills.copy"], false), 1600);
       } catch (e) { /* sin permiso de portapapeles: el texto sigue seleccionable */ }
     });
   }
+
+  // Descargar CV: la flecha se vuelve check un momento
+  document.querySelectorAll(".cv-dl").forEach(a => a.addEventListener("click", () => {
+    a.classList.add("done"); clearTimeout(a._t);
+    a._t = setTimeout(() => a.classList.remove("done"), 2000);
+  }));
 
   // Señal del hero: entra con ruido, cada etapa del pipeline lo reduce y sale como predicciones.
   // El puntero (solo ratón) cambia la frecuencia. Se pausa fuera de pantalla; con reduced-motion va más lenta y sin puntero.
