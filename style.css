@@ -38,8 +38,8 @@
   --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
 
   --section-pad: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem);
-  --max-w:       1100px;
-  --max-w-wide:  1280px;
+  --max-w:       1024px;   /* un solo ancho centrado para cabecera, hero y secciones (Roberto, 2026-12-08) */
+  --max-w-wide:  var(--max-w);
   --max-w-narrow: 800px;
 }
 
@@ -138,7 +138,7 @@ nav#main-nav ul {
   align-items: center;
 }
 .nav-link {
-  padding: 0.45rem 0.9rem;
+  padding: 0.45rem 0.75rem;
   border-radius: var(--radius-sm);
   font-size: 0.875rem;
   font-weight: 500;
@@ -295,7 +295,7 @@ nav#main-nav ul {
   margin: 0 auto;
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: clamp(3rem, 6vw, 7rem);
+  gap: clamp(2.5rem, 5vw, 5rem);
   align-items: center;
   width: 100%;
   padding-top: 70px;
@@ -312,8 +312,8 @@ nav#main-nav ul {
 }
 
 .hero-photo {
-  width: clamp(220px, 24vw, 360px);
-  height: clamp(220px, 24vw, 360px);
+  width: clamp(220px, 22vw, 320px);
+  height: clamp(220px, 22vw, 320px);
   object-fit: cover;
   border-radius: var(--radius-xl);
   position: relative;
@@ -346,7 +346,7 @@ nav#main-nav ul {
 
 .hero-name {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 7vw, 6.75rem);
+  font-size: clamp(3rem, 5.4vw, 5.25rem);
   line-height: 0.95;
   color: var(--text);
   letter-spacing: -0.04em;
@@ -1560,6 +1560,7 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
   scroll-snap-type: x mandatory;
   padding: 0.5rem calc(50% - var(--slide) / 2) 1.25rem;
   scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);   /* las laterales se desvanecen en el borde del contenedor */
 }
 .projects-grid::-webkit-scrollbar { display: none; }
 .projects-grid > .project-card { flex: 0 0 var(--slide); transform-origin: 50% 0; scroll-snap-align: center; scroll-snap-stop: always; }
@@ -1630,30 +1631,36 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
   .log-data { grid-column: 2; text-align: left; }
 }
 
-/* Experiencia como línea de tiempo. El riel se llena hasta el marcador, que va pegado al centro de la
-   pantalla (position: sticky, sin JS ni animación: funciona igual con reduced-motion). Cada tarjeta
-   tiene su nodo, que se enciende cuando el marcador lo alcanza, y entra ya legible (atenuada y 14px abajo). */
+/* Experiencia como línea de tiempo. scripts.js mueve el marcador hacia el centro de la pantalla con un lerp
+   (se estira como una gota cuando va rápido) y la tinta lo alcanza un poco después, como un líquido que baja.
+   Cada nodo se enciende con un pulso cuando la tinta llega a él. Las tarjetas entran ya legibles. */
 .exp-timeline { --rail: 2.5rem; position: relative; padding-left: var(--rail); }
 .exp-card { position: relative; }
 .exp-card::before {
   content: ""; position: absolute; z-index: 1; left: calc(1px - var(--rail)); top: 1.85rem;
   width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--border-hover); background: var(--bg);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
-.exp-rail { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; clip-path: inset(0); pointer-events: none; }
+.exp-card.is-lit::before { background: var(--accent); border-color: var(--accent); animation: exp-pulse 0.7s var(--ease-out); }
+@keyframes exp-pulse {
+  0% { scale: 1; box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.5); }
+  30% { scale: 1.5; }
+  100% { scale: 1; box-shadow: 0 0 0 10px rgba(var(--accent-rgb), 0); }
+}
+.exp-rail { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; pointer-events: none; }
 .exp-rail::before { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.exp-fill { position: absolute; left: 5px; top: 0; width: 2px; height: 100%; background: var(--accent); transform-origin: 50% 0; transform: scaleY(0); }
 .exp-dot {
-  position: sticky; top: calc(50vh - 6px); display: block; width: 12px; height: 12px; border-radius: 3px;
+  position: absolute; left: 0; top: -6px; width: 12px; height: 12px; border-radius: 3px;
   background: var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.18);
 }
-.exp-dot::before { content: ""; position: absolute; left: 5px; bottom: 100%; width: 2px; height: 200vh; background: var(--accent); }
 @supports (animation-timeline: view()) {
   .exp-card { view-timeline: --expc; animation: exp-in linear both; animation-timeline: --expc; animation-range: entry 0% entry 70%; }
-  .exp-card::before { animation: exp-node linear both; animation-timeline: --expc; animation-range: cover calc(50vh + 1.85rem) cover calc(50vh + 1.85rem + 10px); }
   @media (prefers-reduced-motion: reduce) { .exp-card { animation-name: exp-in-calm; } }
 }
+@media (prefers-reduced-motion: reduce) { .exp-card.is-lit::before { animation-duration: 0.4s; } }
 @keyframes exp-in { from { opacity: 0.4; translate: 0 14px; } }
 @keyframes exp-in-calm { from { opacity: 0.4; } }
-@keyframes exp-node { to { background: var(--accent); border-color: var(--accent); } }
 @media (max-width: 760px) { .exp-timeline { --rail: 1.75rem; } }
 
 /* Cinta de tecnologías entre el hero y Proyectos. Logos en gris (una sola tinta), nombres en mono.

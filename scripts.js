@@ -968,6 +968,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Cinta de tecnologías: una copia de la lista (aria-hidden) hace el bucle sin costura (translate -50%).
   // Se pausa con el puntero encima o con el botón (WCAG 2.2.2); con reduced-motion se mueve solo con el scroll.
+  // Línea de tiempo: el marcador persigue el centro de la pantalla (lerp) y se estira como gota si va rápido;
+  // la tinta lo sigue más lenta y enciende cada nodo al llegar (clase .is-lit → pulso en CSS).
+  const tl = document.querySelector(".exp-timeline");
+  if (tl) {
+    const fill = tl.querySelector(".exp-fill"), dot = tl.querySelector(".exp-dot"), cards = [...tl.querySelectorAll(".exp-card")];
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const kd = calm ? 0.35 : 0.16, kf = calm ? 0.25 : 0.08;
+    let h = 0, nodes = [], goal = 0, d = 0, f = 0, raf = 0;
+    const measure = () => { h = tl.offsetHeight; nodes = cards.map((c) => c.offsetTop + parseFloat(getComputedStyle(c, "::before").top) + 5); };
+    const tick = () => {
+      d += (goal - d) * kd; f += (goal - f) * kf;
+      const done = Math.abs(goal - d) < 0.5 && Math.abs(goal - f) < 0.5;
+      if (done) d = f = goal;
+      const fy = Math.min(f, d), s = 1 + Math.min(Math.abs(goal - d) / 160, 0.9);
+      dot.style.transform = `translateY(${d}px) scale(${1 / Math.sqrt(s)}, ${s})`;
+      fill.style.transform = `scaleY(${h ? fy / h : 0})`;
+      cards.forEach((c, i) => c.classList.toggle("is-lit", fy >= nodes[i]));
+      raf = done ? 0 : requestAnimationFrame(tick);
+    };
+    const kick = () => {
+      goal = Math.min(Math.max(innerHeight / 2 - tl.getBoundingClientRect().top, 0), h);
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    addEventListener("scroll", kick, { passive: true });
+    new ResizeObserver(() => { measure(); kick(); }).observe(tl);
+  }
+
   const strip = document.querySelector(".stack-strip");
   if (strip) {
     const list = strip.querySelector(".stack-list"), copy = list.cloneNode(true);
