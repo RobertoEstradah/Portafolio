@@ -1,0 +1,122 @@
+"""Revisión del portafolio antes de publicar.
+
+Sirve la carpeta en local, abre el sitio con Edge (Playwright) en escritorio y móvil,
+tema oscuro y claro, y con movimiento reducido. Revisa errores de consola, imágenes rotas,
+scroll lateral, contraste WCAG del texto y foco visible con teclado. Guarda capturas al
+0/25/50/75/100 % del scroll.
+
+Uso:  python tools/qa.py            (sale con código 1 si hay problemas)
+Requiere: pip install playwright  (usa el Edge instalado, no descarga Chromium)
+"""
+import functools
+import http.server
+import socketserver
+import sys
+import tempfile
+import threading
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = Path(tempfile.gettempdir()) / "portafolio-qa"
+VIEWPORTS = {"desktop": (1440, 900), "mobile": (390, 844)}
+RUNS = [(vp, theme, "no-preference") for vp in VIEWPORTS for theme in ("dark", "light")]
+RUNS += [(vp, "dark", "reduce") for vp in VIEWPORTS]
+
+# Contraste: compone fondos semitransparentes de los ancestros hasta uno opaco.
+CONTRAST_JS = """() => {
+  const rgba = (s) => { const m = s.match(/[\\d.]+/g) || [0, 0, 0, 0]; return [+m[0], +m[1], +m[2], m[3] === undefined ? 1 : +m[3]]; };
+  const over = (top, bot) => { const a = top[3]; return [0, 1, 2].map((i) => top[i] * a + bot[i] * (1 - a)).concat(1); };
+  const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+    return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  const bgOf = (el) => { const layers = [];
+    for (let e = el; e; e = e.parentElement) { const c = rgba(getComputedStyle(e).backgroundColor); if (c[3] > 0) { layers.push(c); if (c[3] >= 1) break; } }
+    let bg = [255, 255, 255, 1]; for (let i = layers.length - 1; i >= 0; i--) bg = over(layers[i], bg); return bg; };
+  const bad = [], seen = new Set();
+  for (const el of document.querySelectorAll('body *')) {
+    if (el.closest('svg, canvas, #intro, [aria-hidden="true"], .project-overlay')) continue;
+    const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+    if (!own) continue;
+    const cs = getComputedStyle(el), r = el.getBoundingClientRect();
+    if (cs.visibility === 'hidden' || +cs.opacity === 0 || r.width === 0 || r.height === 0) continue;
+    const bg = bgOf(el), fg = over(rgba(cs.color), bg);
+    const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x), ratio = (a + 0.05) / (b + 0.05);
+    const size = parseFloat(cs.fontSize), big = size >= 24 || (size >= 18.66 && +cs.fontWeight >= 700);
+    const need = big ? 3 : 4.5, text = el.textContent.trim().slice(0, 40);
+    if (ratio < need && !seen.has(text)) { seen.add(text); bad.push(`${ratio.toFixed(2)} < ${need}  "${text}"`); }
+  }
+  return bad;
+}"""
+
+FOCUS_JS = """() => { const e = document.activeElement; if (!e || e === document.body) return null;
+  const cs = getComputedStyle(e), ok = (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) || cs.boxShadow !== 'none';
+  return ok ? '' : (e.getAttribute('aria-label') || e.textContent.trim().slice(0, 40) || e.tagName); }"""
+
+
+def serve():
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    handler = functools.partial(Quiet, directory=str(ROOT))
+    srv = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, f"http://127.0.0.1:{srv.server_address[1]}/"
+
+
+def check(browser, url, vp, theme, motion):
+    w, h = VIEWPORTS[vp]
+    ctx = browser.new_context(viewport={"width": w, "height": h}, reduced_motion=motion, is_mobile=vp == "mobile", has_touch=vp == "mobile")
+    ctx.add_init_script(f"sessionStorage.setItem('introSeen','1'); localStorage.setItem('theme','{theme}');")
+    page = ctx.new_page()
+    issues, tag = [], f"{vp}-{theme}-{motion}"
+    page.on("console", lambda m: m.type == "error" and issues.append(f"consola: {m.text[:160]}"))
+    page.on("pageerror", lambda e: issues.append(f"JS: {e}"))
+    page.on("requestfailed", lambda r: issues.append(f"red: {r.url[:120]}"))
+    page.goto(url, wait_until="networkidle")
+    total = page.evaluate("document.documentElement.scrollHeight - innerHeight")
+    for p in (0, 25, 50, 75, 100):   # recorre la página: dispara lazy-load y animaciones de scroll
+        page.evaluate(f"scrollTo({{top: {total * p // 100}, behavior: 'instant'}})")
+        page.wait_for_timeout(500)
+        page.screenshot(path=str(OUT / f"{tag}-{p:03d}.png"))
+    page.wait_for_load_state("networkidle")
+    for src in page.evaluate("[...document.images].filter(i => i.complete && !i.naturalWidth).map(i => i.src)"):
+        issues.append(f"imagen rota: {src[:120]}")
+    sw = page.evaluate("document.documentElement.scrollWidth")
+    if sw > w:
+        issues.append(f"scroll lateral: {sw}px > {w}px")
+    if motion == "no-preference":   # el contraste no depende del movimiento
+        page.evaluate("scrollTo(0, 0)")
+        issues += [f"contraste {c}" for c in page.evaluate(CONTRAST_JS)]
+    if vp == "desktop" and motion == "no-preference":
+        page.evaluate("scrollTo(0, 0)")
+        for _ in range(40):
+            page.keyboard.press("Tab")
+            miss = page.evaluate(FOCUS_JS)
+            if miss:
+                issues.append(f"foco sin anillo: {miss}")
+    ctx.close()
+    return tag, issues
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    srv, url = serve()
+    failed = False
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="msedge")
+        for run in RUNS:
+            tag, issues = check(browser, url, *run)
+            issues = list(dict.fromkeys(issues))
+            failed |= bool(issues)
+            print(f"{'OK ' if not issues else 'ERR'} {tag}")
+            for i in issues:
+                print("    " + i)
+        browser.close()
+    srv.shutdown()
+    print(f"\nCapturas: {OUT}")
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()

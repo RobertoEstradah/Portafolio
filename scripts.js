@@ -65,6 +65,11 @@ document.addEventListener("DOMContentLoaded", () => {
       "proj.scoring.desc": "Sistema end-to-end de riesgo crediticio (Kaggle Home Credit, 307K solicitudes) con LightGBM, calibración de probabilidades y explicabilidad SHAP; decisión de negocio optimizada por matriz de costos FN/FP. Servido con FastAPI, Docker y CI en GitHub Actions.",
       "proj.flights.title": "Pipeline de 2.7 M de vuelos con PySpark",
       "proj.flights.desc": "Procesamiento con Spark de 2,702,218 registros de vuelos: auditoría de esquema, nulos y duplicados (5,561 filas eliminadas), datos por etapas (crudo → limpio → variables) y un pipeline de Spark ML que entrena con 2.16 M de filas para predecir retrasos de más de 15 minutos.",
+      "pipe.raw": "Vuelos crudos",
+      "pipe.quality": "Calidad",
+      "pipe.dups": "−5,561 dupl.",
+      "bars.cap": "En test (539,176 filas): modelo base (gris) → con validación cruzada (color)",
+      "speckle.cap": "Speckle en vivo: interferencia de 24 ondas con fase aleatoria, calculada en tu navegador con WebGL.",
       "proj.cvagents.title": "Sistema de CVs con Agentes de IA",
       "proj.cvagents.desc": "Sistema personal de adaptación de CVs a vacantes con Claude Code: agentes personalizados (analista, redactor LaTeX, revisor), scraping propio de LinkedIn/OCC y flujos automatizados.",
       "proj.pinn.title": "Simulación de Speckle Óptico con PINNs",
@@ -163,6 +168,11 @@ document.addEventListener("DOMContentLoaded", () => {
       "proj.scoring.desc": "End-to-end credit risk system (Kaggle Home Credit, 307K applications) with LightGBM, probability calibration and SHAP explainability; the business decision is optimized with an FN/FP cost matrix. Served with FastAPI, Docker and CI on GitHub Actions.",
       "proj.flights.title": "2.7M-flight pipeline with PySpark",
       "proj.flights.desc": "Spark processing of 2,702,218 flight records: schema, null and duplicate audits (5,561 rows removed), staged data (raw → clean → features) and a Spark ML pipeline that trains on 2.16M rows to predict delays over 15 minutes.",
+      "pipe.raw": "Raw flights",
+      "pipe.quality": "Quality",
+      "pipe.dups": "−5,561 dups",
+      "bars.cap": "On test (539,176 rows): base model (grey) → with cross-validation (colour)",
+      "speckle.cap": "Live speckle: interference of 24 waves with random phase, computed in your browser with WebGL.",
       "proj.cvagents.title": "AI-Agent CV System",
       "proj.cvagents.desc": "Personal system that tailors CVs to job postings with Claude Code: custom agents (analyst, LaTeX writer, reviewer), in-house LinkedIn/OCC scraping and automated workflows.",
       "proj.pinn.title": "Optical Speckle Simulation with PINNs",
@@ -261,6 +271,11 @@ document.addEventListener("DOMContentLoaded", () => {
       "proj.scoring.desc": "End-to-End-Kreditrisikosystem (Kaggle Home Credit, 307K Anträge) mit LightGBM, Wahrscheinlichkeitskalibrierung und SHAP-Erklärbarkeit; die Geschäftsentscheidung wird über eine FN/FP-Kostenmatrix optimiert. Bereitgestellt mit FastAPI, Docker und CI in GitHub Actions.",
       "proj.flights.title": "Pipeline für 2,7 Mio. Flüge mit PySpark",
       "proj.flights.desc": "Spark-Verarbeitung von 2.702.218 Flugdatensätzen: Prüfung von Schema, Nullwerten und Duplikaten (5.561 Zeilen entfernt), gestufte Daten (roh → bereinigt → Features) und eine Spark-ML-Pipeline, die mit 2,16 Mio. Zeilen Verspätungen über 15 Minuten vorhersagt.",
+      "pipe.raw": "Rohdaten",
+      "pipe.quality": "Qualität",
+      "pipe.dups": "−5.561 Dupl.",
+      "bars.cap": "Im Test (539.176 Zeilen): Basismodell (grau) → mit Kreuzvalidierung (farbig)",
+      "speckle.cap": "Live-Speckle: Interferenz von 24 Wellen mit zufälliger Phase, in deinem Browser mit WebGL berechnet.",
       "proj.cvagents.title": "CV-System mit KI-Agenten",
       "proj.cvagents.desc": "Persönliches System, das Lebensläufe mit Claude Code an Stellenanzeigen anpasst: eigene Agenten (Analyst, LaTeX-Redakteur, Prüfer), eigenes Scraping von LinkedIn/OCC und automatisierte Abläufe.",
       "proj.pinn.title": "Simulation optischer Speckle mit PINNs",
@@ -359,6 +374,11 @@ document.addEventListener("DOMContentLoaded", () => {
       "proj.scoring.desc": "Système de risque de crédit de bout en bout (Kaggle Home Credit, 307K demandes) avec LightGBM, calibration des probabilités et explicabilité SHAP ; décision métier optimisée par une matrice de coûts FN/FP. Servi avec FastAPI, Docker et CI sur GitHub Actions.",
       "proj.flights.title": "Pipeline de 2,7 M de vols avec PySpark",
       "proj.flights.desc": "Traitement Spark de 2 702 218 enregistrements de vols : audit du schéma, des valeurs nulles et des doublons (5 561 lignes supprimées), données par étapes (brut → nettoyé → variables) et un pipeline Spark ML entraîné sur 2,16 M de lignes pour prédire les retards de plus de 15 minutes.",
+      "pipe.raw": "Vols bruts",
+      "pipe.quality": "Qualité",
+      "pipe.dups": "−5 561 doublons",
+      "bars.cap": "En test (539 176 lignes) : modèle de base (gris) → avec validation croisée (couleur)",
+      "speckle.cap": "Speckle en direct : interférence de 24 ondes à phase aléatoire, calculée dans votre navigateur avec WebGL.",
       "proj.cvagents.title": "Système de CV avec agents IA",
       "proj.cvagents.desc": "Système personnel qui adapte les CV aux offres avec Claude Code : agents personnalisés (analyste, rédacteur LaTeX, relecteur), scraping maison de LinkedIn/OCC et flux automatisés.",
       "proj.pinn.title": "Simulation de speckle optique avec PINNs",
@@ -835,6 +855,55 @@ document.addEventListener("DOMContentLoaded", () => {
     intro.addEventListener("click", finish);
     addEventListener("keydown", finish, { once: true });
     requestAnimationFrame(frame);
+  }
+
+  // PINN: speckle en vivo. Intensidad |Σ e^{i(k·r + φ)}|² de N ondas con fase aleatoria (WebGL).
+  const spk = document.querySelector(".speckle");
+  const spkCanvas = spk && spk.querySelector("canvas");
+  const gl = spkCanvas && spkCanvas.getContext("webgl", { antialias: false });
+  if (gl) {
+    const N = 24, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const vs = "attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }";
+    const fs = `precision highp float;
+      uniform vec2 res; uniform float t; uniform vec3 c0, c1; uniform vec3 src[${N}];
+      void main() {
+        vec2 q = gl_FragCoord.xy / res.y;   // 1 unidad = alto del canvas
+        vec2 s = vec2(0.0);
+        for (int i = 0; i < ${N}; i++) {
+          float ph = 55.0 * distance(q, src[i].xy) + src[i].z * (1.0 + t * 0.15) + t * (0.5 - fract(src[i].z * 7.13));
+          s += vec2(cos(ph), sin(ph));
+        }
+        float v = 1.0 - exp(-0.5 * dot(s, s) / ${N}.0);
+        gl_FragColor = vec4(mix(c0, c1, v), 1.0);
+      }`;
+    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog);
+    if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const U = (n) => gl.getUniformLocation(prog, n);
+      const src = [];   // fuentes lejanas en un anillo: ondas casi planas en todas direcciones
+      for (let i = 0; i < N; i++) { const a = Math.random() * 6.283; src.push(2 + 4 * Math.cos(a), 0.5 + 4 * Math.sin(a), Math.random() * 6.283); }
+      gl.uniform3fv(U("src[0]"), src);
+      const hex = (h) => { h = h.trim().replace("#", ""); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255); };
+      const colors = () => { const cs = getComputedStyle(document.documentElement);
+        gl.uniform3fv(U("c0"), hex(cs.getPropertyValue("--bg-card"))); gl.uniform3fv(U("c1"), hex(cs.getPropertyValue("--accent"))); };
+      const size = () => { const d = Math.min(devicePixelRatio || 1, 1.5);
+        spkCanvas.width = spkCanvas.clientWidth * d; spkCanvas.height = spkCanvas.clientHeight * d;
+        gl.viewport(0, 0, spkCanvas.width, spkCanvas.height); gl.uniform2f(U("res"), spkCanvas.width, spkCanvas.height); };
+      let t = 0, on = false, run = false;
+      const draw = () => { gl.uniform1f(U("t"), t); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+      const loop = () => { if (!on || document.hidden) { run = false; return; } t += 0.016; draw(); requestAnimationFrame(loop); };
+      const go = () => { if (!still && on && !run) { run = true; requestAnimationFrame(loop); } };
+      spk.hidden = false; size(); colors(); draw();
+      new ResizeObserver(() => { size(); draw(); }).observe(spkCanvas);
+      new MutationObserver(() => { colors(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      new IntersectionObserver(([e]) => { on = e.isIntersecting; go(); }).observe(spkCanvas);
+      document.addEventListener("visibilitychange", go);
+    }
   }
 
 });

@@ -232,6 +232,9 @@ Reel de ~4 s en cuatro cortes (cuadrícula de datos → bandas de stack → tiro
 - Métricas: cuentan hasta su valor exacto una sola vez al entrar en pantalla.
 - Imágenes de proyecto: revelado con `clip-path` ligado al scroll (`animation-timeline`), solo donde el navegador lo soporta.
 - Micro-interacciones en controles (ease-out `cubic-bezier(0.23,1,0.32,1)`, ≤ 0.3s): tema sol ↔ luna (mordida en el núcleo y rayos que giran), menú ☰ → ✕, "Copiar" → "✓ Copiado", enviar avión → spinner → check (o un leve vaivén si falla), "Descargar CV" flecha → check. Solo `transform`, `opacity` y trazo.
+- Evidencia animada, siempre con datos reales: el diagrama del pipeline de vuelos es SVG en línea y se dibuja con el scroll (`animation-timeline: --pcard`); las barras base → validación cruzada crecen al entrar (`view()`). Con reduced-motion: fundido o estático.
+- Física como ilustración: speckle en vivo en la tarjeta de PINN (WebGL, 24 ondas con fase aleatoria, una sola tinta sobre `--bg-card`). Se pausa fuera de pantalla, un solo frame con reduced-motion y se oculta si no hay WebGL. Nunca como fondo decorativo.
+- QA antes de publicar: `python tools/qa.py` (escritorio/móvil, oscuro/claro, reduced-motion: consola, imágenes, scroll lateral, contraste WCAG y foco).
 - Con `prefers-reduced-motion: reduce` todo sigue en una versión suave (transiciones de 0.15s, señal más lenta, intro con fundido).
 
 ## Do's and Don'ts

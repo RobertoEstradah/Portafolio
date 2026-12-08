@@ -32,7 +32,17 @@ scripts.js   # tema, i18n, intro, señal, animaciones
 assets/      # imágenes de proyectos, íconos, fotos
 documents/   # CV en PDF
 DESIGN.md    # sistema visual: paleta, tipografía, motion y reglas
+tools/qa.py  # revisión antes de publicar (Playwright + Edge)
 ```
+
+## Revisar antes de publicar
+
+```bash
+pip install playwright
+python tools/qa.py
+```
+
+Abre el sitio en escritorio y móvil, tema oscuro y claro, y con movimiento reducido. Revisa errores de consola, imágenes rotas, scroll lateral, contraste WCAG y foco con teclado, y guarda capturas en la carpeta temporal del sistema (`portafolio-qa`).
 
 ## Editar contenido
 
