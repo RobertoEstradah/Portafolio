@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "about.label": "Conoce más", "about.title.pre": "Sobre", "about.title.em": "mí",
       "about.hello": "Hola, soy Roberto.", "about.lead": "Soy físico de formación y hoy trabajo en ingeniería de datos y MLOps: construyo pipelines con PySpark y SQL y llevo modelos a producción con FastAPI, Docker y CI. Del laboratorio traigo un hábito: medir antes de afirmar.",
       "about.body": "También enseño programación y matemáticas en Algonova, de Scratch y Python a Lua en Roblox Studio. Si no puedo explicarle una decisión técnica a alguien que apenas empieza, es que todavía no la entiendo.",
-      "about.edu.title": "Educación e idiomas", "about.edu.degrees": "Títulos", "about.edu.msc": "Maestría en Ciencias Computacionales", "about.edu.mscMeta": "Cunduacán, Tabasco · 2025 – en curso", "about.edu.bsc": "Licenciatura en Física", "about.edu.note": "En la maestría me especializo en deep learning y visión artificial, e investigo PINNs para simular speckle óptico, que es mi tesis. En la licenciatura presenté como primer autor un cartel sobre una bocina termoacústica en el Congreso Nacional de Física de 2023.", "about.edu.langs": "Idiomas", "about.edu.es": "Español", "about.edu.esLvl": "Nativo", "about.edu.en": "Inglés", "about.edu.more": "También vale saber", "about.edu.moreText": "Estoy en Cunduacán, Tabasco (UTC−6). Prefiero trabajo presencial o híbrido, y ya trabajo en remoto como instructor en Algonova.",
+      "about.edu.title": "Educación e idiomas", "about.edu.degrees": "Títulos", "about.edu.msc": "Maestría en Ciencias Computacionales", "about.edu.mscMeta": "2025 – en curso", "about.edu.mscNote": "Deep learning y visión artificial · tesis sobre PINNs para simular speckle óptico", "about.edu.bscNote": "Cartel como primer autor en el Congreso Nacional de Física 2023", "about.edu.bsc": "Licenciatura en Física", "about.edu.langs": "Idiomas", "about.edu.es": "Español", "about.edu.esLvl": "Nativo", "about.edu.en": "Inglés", "about.edu.moreText": "Cunduacán, Tabasco (UTC−6) · prefiero presencial o híbrido · ya trabajo en remoto en Algonova",
       "about.log.title": "Bitácora: tres errores que encontré midiendo",
       "about.log.sub": "Sistema de scoring crediticio, 307,511 solicitudes",
       "about.log.link": "Ver el repositorio",
@@ -77,6 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "proj.carousel": "Proyectos",
       "proj.prev": "Proyecto anterior",
       "proj.next": "Proyecto siguiente",
+      "proj.view": "Vista de proyectos", "proj.viewCarousel": "Carrusel", "proj.viewGrid": "Cuadrícula",
       "proj.cvagents.title": "Sistema de CVs con Agentes de IA",
       "proj.cvagents.desc": "Sistema personal de adaptación de CVs a vacantes con Claude Code: agentes personalizados (analista, redactor LaTeX, revisor), scraping propio de LinkedIn/OCC y flujos automatizados.",
       "proj.pinn.title": "Simulación de Speckle Óptico con PINNs",
@@ -140,7 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "about.label": "Get to know me", "about.title.pre": "About", "about.title.em": "me",
       "about.hello": "Hi, I'm Roberto.", "about.lead": "I'm a physicist by training and today I work in data engineering and MLOps: I build pipelines with PySpark and SQL and take models to production with FastAPI, Docker and CI. From the lab I kept one habit: measure before you claim.",
       "about.body": "I also teach programming and math at Algonova, from Scratch and Python to Lua in Roblox Studio. If I can't explain a technical decision to someone who's just starting, I don't understand it yet.",
-      "about.edu.title": "Education and languages", "about.edu.degrees": "Degrees", "about.edu.msc": "M.Sc. in Computer Science", "about.edu.mscMeta": "Cunduacán, Tabasco · 2025 – present", "about.edu.bsc": "B.Sc. in Physics", "about.edu.note": "In my master's I specialize in deep learning and computer vision, and I research PINNs to simulate optical speckle, which is my thesis. During my bachelor's I presented, as first author, a poster on a thermoacoustic speaker at the 2023 Mexican National Physics Congress.", "about.edu.langs": "Languages", "about.edu.es": "Spanish", "about.edu.esLvl": "Native", "about.edu.en": "English", "about.edu.more": "Also worth knowing", "about.edu.moreText": "I'm based in Cunduacán, Tabasco (UTC−6). I prefer on-site or hybrid work, and I already work remotely as an instructor at Algonova.",
+      "about.edu.title": "Education and languages", "about.edu.degrees": "Degrees", "about.edu.msc": "M.Sc. in Computer Science", "about.edu.mscMeta": "2025 – present", "about.edu.mscNote": "Deep learning and computer vision · thesis on PINNs to simulate optical speckle", "about.edu.bscNote": "First-author poster at the 2023 Mexican National Physics Congress", "about.edu.bsc": "B.Sc. in Physics", "about.edu.langs": "Languages", "about.edu.es": "Spanish", "about.edu.esLvl": "Native", "about.edu.en": "English", "about.edu.moreText": "Cunduacán, Tabasco (UTC−6) · prefer on-site or hybrid · already working remotely at Algonova",
       "about.log.title": "Lab log: three bugs I found by measuring",
       "about.log.sub": "Credit scoring system, 307,511 applications",
       "about.log.link": "View the repository",
@@ -190,6 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "proj.carousel": "Projects",
       "proj.prev": "Previous project",
       "proj.next": "Next project",
+      "proj.view": "Project view", "proj.viewCarousel": "Carousel", "proj.viewGrid": "Grid",
       "proj.cvagents.title": "AI-Agent CV System",
       "proj.cvagents.desc": "Personal system that tailors CVs to job postings with Claude Code: custom agents (analyst, LaTeX writer, reviewer), in-house LinkedIn/OCC scraping and automated workflows.",
       "proj.pinn.title": "Optical Speckle Simulation with PINNs",
@@ -253,7 +255,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "about.label": "Lerne mich kennen", "about.title.pre": "Über", "about.title.em": "mich",
       "about.hello": "Hallo, ich bin Roberto.", "about.lead": "Ich bin Physiker von Haus aus und arbeite heute in Data Engineering und MLOps: Ich baue Pipelines mit PySpark und SQL und bringe Modelle mit FastAPI, Docker und CI in Produktion. Aus dem Labor habe ich eine Gewohnheit mitgenommen: erst messen, dann behaupten.",
       "about.body": "Außerdem unterrichte ich Programmieren und Mathematik bei Algonova, von Scratch und Python bis Lua in Roblox Studio. Wenn ich eine technische Entscheidung jemandem, der gerade anfängt, nicht erklären kann, habe ich sie selbst noch nicht verstanden.",
-      "about.edu.title": "Ausbildung und Sprachen", "about.edu.degrees": "Abschlüsse", "about.edu.msc": "M.Sc. Informatik", "about.edu.mscMeta": "Cunduacán, Tabasco · 2025 – heute", "about.edu.bsc": "B.Sc. Physik", "about.edu.note": "Im Master spezialisiere ich mich auf Deep Learning und Computer Vision und erforsche PINNs zur Simulation optischer Speckle-Muster, das Thema meiner Abschlussarbeit. Im Bachelor habe ich 2023 als Erstautor ein Poster über einen thermoakustischen Lautsprecher auf dem Nationalen Physikkongress Mexikos vorgestellt.", "about.edu.langs": "Sprachen", "about.edu.es": "Spanisch", "about.edu.esLvl": "Muttersprache", "about.edu.en": "Englisch", "about.edu.more": "Gut zu wissen", "about.edu.moreText": "Ich lebe in Cunduacán, Tabasco (UTC−6). Ich arbeite am liebsten vor Ort oder hybrid und arbeite bereits remote als Dozent bei Algonova.",
+      "about.edu.title": "Ausbildung und Sprachen", "about.edu.degrees": "Abschlüsse", "about.edu.msc": "M.Sc. Informatik", "about.edu.mscMeta": "2025 – heute", "about.edu.mscNote": "Deep Learning und Computer Vision · Abschlussarbeit über PINNs zur Simulation optischer Speckle-Muster", "about.edu.bscNote": "Poster als Erstautor auf dem Nationalen Physikkongress Mexikos 2023", "about.edu.bsc": "B.Sc. Physik", "about.edu.langs": "Sprachen", "about.edu.es": "Spanisch", "about.edu.esLvl": "Muttersprache", "about.edu.en": "Englisch", "about.edu.moreText": "Cunduacán, Tabasco (UTC−6) · bevorzugt vor Ort oder hybrid · arbeite bereits remote bei Algonova",
       "about.log.title": "Laborbuch: drei Fehler, die ich durch Messen gefunden habe",
       "about.log.sub": "Kredit-Scoring-System, 307.511 Anträge",
       "about.log.link": "Zum Repository",
@@ -303,6 +305,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "proj.carousel": "Projekte",
       "proj.prev": "Vorheriges Projekt",
       "proj.next": "Nächstes Projekt",
+      "proj.view": "Projektansicht", "proj.viewCarousel": "Karussell", "proj.viewGrid": "Raster",
       "proj.cvagents.title": "CV-System mit KI-Agenten",
       "proj.cvagents.desc": "Persönliches System, das Lebensläufe mit Claude Code an Stellenanzeigen anpasst: eigene Agenten (Analyst, LaTeX-Redakteur, Prüfer), eigenes Scraping von LinkedIn/OCC und automatisierte Abläufe.",
       "proj.pinn.title": "Simulation optischer Speckle mit PINNs",
@@ -366,7 +369,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "about.label": "Apprenez à me connaître", "about.title.pre": "À propos de", "about.title.em": "moi",
       "about.hello": "Bonjour, je suis Roberto.", "about.lead": "Je suis physicien de formation et je travaille aujourd'hui en data engineering et MLOps : je construis des pipelines avec PySpark et SQL et je mets des modèles en production avec FastAPI, Docker et CI. Du labo, j'ai gardé une habitude : mesurer avant d'affirmer.",
       "about.body": "J'enseigne aussi la programmation et les maths chez Algonova, de Scratch et Python jusqu'à Lua dans Roblox Studio. Si je ne peux pas expliquer une décision technique à quelqu'un qui débute, c'est que je ne la comprends pas encore.",
-      "about.edu.title": "Formation et langues", "about.edu.degrees": "Diplômes", "about.edu.msc": "Master en informatique", "about.edu.mscMeta": "Cunduacán, Tabasco · 2025 – en cours", "about.edu.bsc": "Licence de physique", "about.edu.note": "En master, je me spécialise en deep learning et en vision par ordinateur, et je fais de la recherche sur les PINNs pour simuler le speckle optique : c'est le sujet de ma thèse. En licence, j'ai présenté en premier auteur un poster sur un haut-parleur thermoacoustique au Congrès national de physique du Mexique en 2023.", "about.edu.langs": "Langues", "about.edu.es": "Espagnol", "about.edu.esLvl": "Natif", "about.edu.en": "Anglais", "about.edu.more": "Bon à savoir", "about.edu.moreText": "Je suis basé à Cunduacán, Tabasco (UTC−6). Je préfère le travail sur site ou hybride, et je travaille déjà à distance comme formateur chez Algonova.",
+      "about.edu.title": "Formation et langues", "about.edu.degrees": "Diplômes", "about.edu.msc": "Master en informatique", "about.edu.mscMeta": "2025 – en cours", "about.edu.mscNote": "Deep learning et vision par ordinateur · mémoire sur les PINNs pour simuler le speckle optique", "about.edu.bscNote": "Poster en premier auteur au Congrès national de physique du Mexique 2023", "about.edu.bsc": "Licence de physique", "about.edu.langs": "Langues", "about.edu.es": "Espagnol", "about.edu.esLvl": "Natif", "about.edu.en": "Anglais", "about.edu.moreText": "Cunduacán, Tabasco (UTC−6) · préfère sur site ou hybride · déjà en télétravail chez Algonova",
       "about.log.title": "Carnet de labo : trois bugs trouvés en mesurant",
       "about.log.sub": "Système de scoring de crédit, 307 511 demandes",
       "about.log.link": "Voir le dépôt",
@@ -416,6 +419,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "proj.carousel": "Projets",
       "proj.prev": "Projet précédent",
       "proj.next": "Projet suivant",
+      "proj.view": "Affichage des projets", "proj.viewCarousel": "Carrousel", "proj.viewGrid": "Grille",
       "proj.cvagents.title": "Système de CV avec agents IA",
       "proj.cvagents.desc": "Système personnel qui adapte les CV aux offres avec Claude Code : agents personnalisés (analyste, rédacteur LaTeX, relecteur), scraping maison de LinkedIn/OCC et flux automatisés.",
       "proj.pinn.title": "Simulation de speckle optique avec PINNs",
@@ -1005,6 +1009,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
     const ghost = (c) => {
       const g = c.cloneNode(true);
+      g.classList.add("is-ghost");
       g.setAttribute("aria-hidden", "true");
       g.querySelectorAll("a, button, [tabindex]").forEach((el) => el.setAttribute("tabindex", "-1"));
       return g;
@@ -1036,17 +1041,40 @@ document.addEventListener("DOMContentLoaded", () => {
     track.addEventListener("scrollend", settle);
     // Clic en una tarjeta lateral (también en una copia): primero la trae al centro (no abre el enlace)
     track.addEventListener("click", (e) => {
+      if (isGrid()) return;
       const i = all.indexOf(e.target.closest(".project-card"));
       if (i >= 0 && i !== current()) { e.preventDefault(); go(i); }
     });
     // Teclado: la tarjeta que recibe el foco pasa al centro
     track.addEventListener("focusin", (e) => {
+      if (isGrid()) return;
       const i = all.indexOf(e.target.closest(".project-card"));
       if (i >= 0 && e.target.matches(":focus-visible") && i !== current()) go(i);
     });
     go(1, "instant");                            // arranca centrado en el proyecto destacado
     new ResizeObserver(sync).observe(track);
     sync();
+
+    // Vista: carrusel o cuadrícula (la de antes del carrusel). La elección se guarda en localStorage.
+    // Al volver al carrusel se recupera la tarjeta que estaba al centro.
+    const sec = track.closest("section"), viewBtns = [...document.querySelectorAll(".proj-view button")];
+    const isGrid = () => sec.classList.contains("view-grid");
+    let at = 1;
+    const setView = (grid) => {
+      viewBtns.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.view === "grid") === grid)));
+      if (grid === isGrid()) return false;
+      if (grid) at = current();
+      sec.classList.toggle("view-grid", grid);
+      if (!grid) go(at, "instant");
+      return true;
+    };
+    viewBtns.forEach((b) => b.addEventListener("click", () => {
+      if (!setView(b.dataset.view === "grid")) return;
+      localStorage.setItem("projView", b.dataset.view);
+      track.animate(behavior === "auto" ? { opacity: [0, 1] } : { opacity: [0, 1], translate: ["0 10px", "0 0"] },
+        { duration: 280, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+    }));
+    setView(localStorage.getItem("projView") === "grid");
   }
 
 });
