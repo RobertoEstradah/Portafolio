@@ -208,7 +208,14 @@
           </article>
           <article class="project-card">
             <a href="https://github.com/RobertoEstradah/pyspark-flight-delay-prediction" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-label="Pipeline de 2.7 M de vuelos con PySpark (abre en nueva pestaña)">
-              <img src="assets/Proyects/flights-pipeline.jpg" alt="Pipeline PySpark: 2.70 M vuelos crudos, calidad (−5,561 duplicados) y Spark ML con F1 0.77" loading="lazy"/>
+              <svg class="pipe" viewBox="0 0 476 200" aria-hidden="true" focusable="false">
+                <text class="pipe-eyebrow" x="14" y="36">PIPELINE · PYSPARK · 2,702,218</text>
+                <path class="pipe-edge" d="M142 104 H168" pathLength="1"/>
+                <path class="pipe-edge pipe-edge--focal" d="M302 104 H328" pathLength="1"/>
+                <g class="pipe-node"><rect x="14" y="56" width="128" height="96" rx="6"/><text class="pipe-tag" x="26" y="78">CSV</text><text class="pipe-name" x="26" y="108" data-i18n="pipe.raw">Vuelos crudos</text><text class="pipe-sub" x="26" y="132">2.70 M</text></g>
+                <g class="pipe-node"><rect x="174" y="56" width="128" height="96" rx="6"/><text class="pipe-tag" x="186" y="78">01–02</text><text class="pipe-name" x="186" y="108" data-i18n="pipe.quality">Calidad</text><text class="pipe-sub" x="186" y="132" data-i18n="pipe.dups">−5,561 dupl.</text></g>
+                <g class="pipe-node pipe-node--focal"><rect x="334" y="56" width="128" height="96" rx="6"/><text class="pipe-tag" x="346" y="78">03</text><text class="pipe-name" x="346" y="108">Spark ML</text><text class="pipe-sub" x="346" y="132">F1 0.77</text></g>
+              </svg>
               <div class="project-overlay">
                 <span data-i18n="proj.gh">Ver en GitHub →</span>
               </div>
@@ -218,6 +225,11 @@
               <h3 data-i18n="proj.flights.title">Pipeline de 2.7 M de vuelos con PySpark</h3>
               <div class="project-slide">
                 <p data-i18n="proj.flights.desc">Procesamiento con Spark de 2,702,218 registros de vuelos: auditoría de esquema, nulos y duplicados (5,561 filas eliminadas), datos por etapas (crudo → limpio → variables) y un pipeline de Spark ML que entrena con 2.16 M de filas para predecir retrasos de más de 15 minutos.</p>
+                <figure class="proj-bars">
+                  <figcaption data-i18n="bars.cap">En test (539,176 filas): modelo base (gris) → con validación cruzada (color)</figcaption>
+                  <div class="bar-row"><span class="bar-k">F1</span><span class="bar-track"><span class="bar" style="--v:.214"></span><span class="bar bar--cv" style="--v:.769"></span></span><span class="bar-v">0.21 → 0.77</span></div>
+                  <div class="bar-row"><span class="bar-k">Recall</span><span class="bar-track"><span class="bar" style="--v:.120"></span><span class="bar bar--cv" style="--v:.820"></span></span><span class="bar-v">0.12 → 0.82</span></div>
+                </figure>
                 <a href="https://github.com/RobertoEstradah/pyspark-flight-delay-prediction" target="_blank" rel="noopener noreferrer" class="project-link">
                   <span data-i18n="proj.view">Ver proyecto</span> <span class="arrow" aria-hidden="true">→</span>
                 </a>
@@ -254,6 +266,10 @@
               <h3 data-i18n="proj.pinn.title">Simulación de Speckle Óptico con PINNs</h3>
               <div class="project-slide">
                 <p data-i18n="proj.pinn.desc">Tesis de Maestría: red SIREN en PyTorch que resuelve la ecuación de Helmholtz para simular moteado óptico, con error L2 &lt; 5% y pipeline reproducible con optimizador Adam + L-BFGS.</p>
+                <figure class="speckle" hidden>
+                  <canvas aria-hidden="true"></canvas>
+                  <figcaption data-i18n="speckle.cap">Speckle en vivo: interferencia de 24 ondas con fase aleatoria, calculada en tu navegador con WebGL.</figcaption>
+                </figure>
                 <a href="https://github.com/RobertoEstradah/pinn_speckle" target="_blank" rel="noopener noreferrer" class="project-link">
                   <span data-i18n="proj.view">Ver proyecto</span> <span class="arrow" aria-hidden="true">→</span>
                 </a>
