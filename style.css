@@ -312,8 +312,8 @@ nav#main-nav ul {
 }
 
 .hero-photo {
-  width: clamp(200px, 22vw, 280px);
-  height: clamp(200px, 22vw, 280px);
+  width: clamp(220px, 24vw, 360px);
+  height: clamp(220px, 24vw, 360px);
   object-fit: cover;
   border-radius: var(--radius-xl);
   position: relative;
@@ -343,16 +343,10 @@ nav#main-nav ul {
   gap: 0.5rem;
   box-shadow: var(--shadow-card);
 }
-.badge-dot {
-  flex-shrink: 0;
-  width: 7px; height: 7px;
-  background: var(--color-success);
-  border-radius: 50%;
-}
 
 .hero-name {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 7.5vw, 6rem);
+  font-size: clamp(3rem, 7vw, 6.75rem);
   line-height: 0.95;
   color: var(--text);
   letter-spacing: -0.04em;
@@ -364,10 +358,10 @@ nav#main-nav ul {
   color: var(--text);
 }
 .hero-role {
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   color: var(--text-muted);
   font-weight: 400;
-  max-width: 44ch;
+  max-width: 50ch;
   margin-bottom: 2rem;
 }
 
@@ -932,9 +926,11 @@ nav#main-nav ul {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 2.5rem;
-  align-items: start;
-  align-items: start;
+  align-items: stretch;
 }
+/* El mensaje crece hasta que "Enviar" cierra a la altura de la caja del CV */
+.contact-form > .form-group:has(textarea), .contact-form textarea { flex: 1; }
+.form-status:empty { display: none; }
 .contact-form {
   display: flex;
   flex-direction: column;
@@ -1037,7 +1033,8 @@ nav#main-nav ul {
   color: var(--text-faint);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  margin-bottom: 1rem;
+  line-height: 1.6;
+  margin-bottom: 0.5rem;   /* igual que etiqueta → campo, para que la 1.ª tarjeta arranque con los inputs */
 }
 .contact-social {
   display: flex;
@@ -1682,14 +1679,7 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
 .stack-toggle .i-play, .stack-toggle[aria-pressed="true"] .i-pause { display: none; }
 .stack-toggle[aria-pressed="true"] .i-play { display: block; }
 @keyframes stack-roll { to { translate: -50% 0; } }
-@media (prefers-reduced-motion: reduce) {
-  .stack-track { animation: none; }
-  .stack-toggle { display: none; }
-  @supports (animation-timeline: view()) {
-    .stack-track { animation: stack-roll-scroll linear both; animation-timeline: view(); }
-  }
-}
-@keyframes stack-roll-scroll { to { translate: -25% 0; } }
+@media (prefers-reduced-motion: reduce) { .stack-track { animation-duration: 120s; } }   /* modo suave: más lenta, con pausa */
 
 /* Contacto: mapa de la ciudad (OpenStreetMap embebido: libre, sin cookies ni JS propio). Solo la ciudad, nunca una dirección.
    En oscuro se invierte y se desatura para que no sea un bloque blanco; en claro solo se apaga un poco. */
@@ -1698,8 +1688,15 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
   display: flex; align-items: center; justify-content: center; gap: 0.45rem; margin-bottom: 0.85rem;
   font-size: 0.9rem; color: var(--text-muted);
 }
-.contact-map iframe {
-  display: block; width: 100%; height: clamp(240px, 32vw, 340px); border: 1px solid var(--border); border-radius: var(--radius-md);
-  filter: grayscale(0.45) sepia(0.08);
+.map-frame {
+  position: relative; overflow: hidden; height: clamp(240px, 32vw, 340px);
+  border: 1px solid var(--border); border-radius: var(--radius-md);
 }
+/* ponytail: la barra de OSM (1–2 líneas) se recorta dejando el iframe 44px más alto que el marco */
+.contact-map iframe { display: block; width: 100%; height: calc(100% + 44px); border: 0; filter: grayscale(0.45) sepia(0.08); }
+.map-credit {
+  position: absolute; right: 0.4rem; bottom: 0.4rem; padding: 0.1rem 0.4rem; border-radius: 4px;
+  font-size: 0.68rem; color: var(--text-muted); background: var(--bg-card);
+}
+.map-credit:hover { color: var(--text); }
 :root:not([data-theme="light"]) .contact-map iframe { filter: invert(0.9) hue-rotate(180deg) grayscale(0.35) brightness(0.95); }

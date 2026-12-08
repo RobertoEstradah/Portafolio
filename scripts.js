@@ -21,8 +21,8 @@ document.addEventListener("DOMContentLoaded", () => {
     es: {
       "nav.home": "Inicio", "nav.about": "Sobre mí", "nav.experience": "Experiencia",
       "nav.skills": "Skills", "nav.certs": "Certificaciones", "nav.projects": "Proyectos", "nav.contact": "Contacto",
-      "hero.badge": "Busco rol de Data Engineer · Tabasco, presencial o híbrido", "hero.greeting": "Hola, soy",
-      "hero.role": "Data Engineer & MLOps. Físico de formación: construyo pipelines y llevo modelos a producción.",
+      "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Hola, soy",
+      "hero.role": "Físico de formación: construyo pipelines y llevo modelos a producción.",
       "hero.cv": "Descargar CV", "hero.contact": "Contáctame", "hero.projects": "Ver proyectos", "stack.pause": "Pausar la cinta de tecnologías",
       "about.label": "Conoce más", "about.title.pre": "Sobre", "about.title.em": "mí",
       "about.lead": "Físico de formación (UJAT, 2024). En 2023 presenté como primer autor, en el Congreso Nacional de Física, una bocina termoacústica de óxido de grafeno; con un osciloscopio medimos que el sonido salía aproximadamente al doble de la frecuencia con que la excitábamos. Medir antes de afirmar es el hábito que llevo a los datos.",
@@ -138,8 +138,8 @@ document.addEventListener("DOMContentLoaded", () => {
     en: {
       "nav.home": "Home", "nav.about": "About", "nav.experience": "Experience",
       "nav.skills": "Skills", "nav.certs": "Certifications", "nav.projects": "Projects", "nav.contact": "Contact",
-      "hero.badge": "Open to Data Engineer roles · Tabasco, on-site or hybrid", "hero.greeting": "Hi, I'm",
-      "hero.role": "Data Engineer & MLOps. Physicist by training: I build pipelines and take models to production.",
+      "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Hi, I'm",
+      "hero.role": "Physicist by training: I build pipelines and take models to production.",
       "hero.cv": "Download CV", "hero.contact": "Contact me", "hero.projects": "View projects", "stack.pause": "Pause the tech strip",
       "about.label": "Get to know me", "about.title.pre": "About", "about.title.em": "me",
       "about.lead": "Physicist by training (UJAT, 2024). In 2023, as first author, I presented a graphene-oxide thermoacoustic speaker at Mexico's National Physics Congress; with an oscilloscope we measured that the sound came out at roughly twice the driving frequency. Measuring before claiming is the habit I bring to data.",
@@ -255,8 +255,8 @@ document.addEventListener("DOMContentLoaded", () => {
     de: {
       "nav.home": "Start", "nav.about": "Über mich", "nav.experience": "Erfahrung",
       "nav.skills": "Skills", "nav.certs": "Zertifikate", "nav.projects": "Projekte", "nav.contact": "Kontakt",
-      "hero.badge": "Suche eine Stelle als Data Engineer · Tabasco, vor Ort oder hybrid", "hero.greeting": "Hallo, ich bin",
-      "hero.role": "Data Engineer & MLOps. Physiker von Haus aus: Ich baue Pipelines und bringe Modelle in Produktion.",
+      "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Hallo, ich bin",
+      "hero.role": "Physiker von Haus aus: Ich baue Pipelines und bringe Modelle in Produktion.",
       "hero.cv": "Lebenslauf herunterladen", "hero.contact": "Kontakt aufnehmen", "hero.projects": "Projekte ansehen", "stack.pause": "Technologie-Laufband anhalten",
       "about.label": "Lerne mich kennen", "about.title.pre": "Über", "about.title.em": "mich",
       "about.lead": "Ausgebildeter Physiker (UJAT, 2024). 2023 habe ich als Erstautor auf dem Nationalen Physikkongress Mexikos einen thermoakustischen Lautsprecher aus Graphenoxid vorgestellt; mit einem Oszilloskop haben wir gemessen, dass der Ton etwa mit der doppelten Anregungsfrequenz entstand. Erst messen, dann behaupten: Diese Gewohnheit bringe ich in die Arbeit mit Daten ein.",
@@ -372,8 +372,8 @@ document.addEventListener("DOMContentLoaded", () => {
     fr: {
       "nav.home": "Accueil", "nav.about": "À propos", "nav.experience": "Expérience",
       "nav.skills": "Compétences", "nav.certs": "Certifications", "nav.projects": "Projets", "nav.contact": "Contact",
-      "hero.badge": "Recherche un poste de Data Engineer · Tabasco, sur site ou hybride", "hero.greeting": "Bonjour, je suis",
-      "hero.role": "Data Engineer & MLOps. Physicien de formation : je construis des pipelines et je mets des modèles en production.",
+      "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Bonjour, je suis",
+      "hero.role": "Physicien de formation : je construis des pipelines et je mets des modèles en production.",
       "hero.cv": "Télécharger CV", "hero.contact": "Me contacter", "hero.projects": "Voir les projets", "stack.pause": "Mettre en pause le bandeau technologique",
       "about.label": "Apprenez à me connaître", "about.title.pre": "À propos de", "about.title.em": "moi",
       "about.lead": "Physicien de formation (UJAT, 2024). En 2023, j'ai présenté en premier auteur, au Congrès national de physique du Mexique, un haut-parleur thermoacoustique en oxyde de graphène ; à l'oscilloscope, nous avons mesuré que le son sortait à environ deux fois la fréquence d'excitation. Mesurer avant d'affirmer : c'est l'habitude que j'applique aux données.",
