@@ -180,7 +180,7 @@
         <h2 class="section-title"><span data-i18n="projects.title.pre">Proyectos</span> <em data-i18n="projects.title.em">destacados</em></h2>
         <p class="projects-lead" data-i18n="projects.lead">Pipelines de datos, modelos en producción y física computacional aplicada a problemas reales.</p>
 
-        <div class="projects-grid">
+        <div class="projects-grid" role="region" aria-label="Proyectos" data-i18n-aria="proj.carousel">
           <article class="project-card project-card--featured">
             <a href="https://credit-risk-scoring-58zh.onrender.com/demo" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-label="Sistema de Scoring Crediticio con Explicabilidad (abre en nueva pestaña)">
               <img src="assets/Proyects/credit-risk-demo.jpg" alt="Interfaz del demo: solicitud de crédito con probabilidad de impago de 0.7% y decisión de aprobar" loading="lazy"/>
@@ -294,6 +294,11 @@
               </div>
             </div>
           </article>
+        </div>
+        <div class="carousel-nav">
+          <button type="button" class="carousel-btn" aria-label="Proyecto anterior" data-i18n-aria="proj.prev">←</button>
+          <span class="carousel-count"><span class="carousel-i">1</span> / <span class="carousel-n">5</span></span>
+          <button type="button" class="carousel-btn" aria-label="Proyecto siguiente" data-i18n-aria="proj.next">→</button>
         </div>
       </div>
     </section>
