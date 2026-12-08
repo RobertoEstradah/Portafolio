@@ -1017,6 +1017,10 @@ nav#main-nav ul {
   color: var(--text-faint);
   margin-left: auto;
 }
+/* Correo: la dirección no cabe junto al nombre en la columna de ~270px, así que va debajo (y se parte en la @ si hace falta) */
+.contact-social--mail { padding-block: 0.6rem; }
+.contact-mail { font-size: 0.75rem; color: var(--text-faint); margin-top: 0.1rem; }
+.contact-social--mail:hover .contact-mail { color: var(--text-muted); }
 .contact-cta-box {
   background: var(--bg-card);
   border: 1px solid var(--border);
