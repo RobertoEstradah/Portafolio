@@ -433,22 +433,6 @@ nav#main-nav ul {
   align-items: start;
 }
 
-.about-photo-frame {
-  position: relative;
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  width: clamp(180px, 20vw, 240px);
-}
-.about-photo-frame img {
-  width: 100%; height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: var(--radius-xl);
-  border: 2px solid var(--border);
-  transition: transform var(--transition);
-}
-.about-photo-frame:hover img { transform: scale(1.03); }
-
 .tag {
   font-size: 0.72rem;
   font-weight: 600;
@@ -1618,10 +1602,10 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
 @keyframes spotlight-calm { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
 
 /* Sobre mí: retrato, historia y bitácora de errores reales */
-.about-layout { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; }
-.about-photo-frame { width: 100%; max-width: 360px; margin: 0; justify-self: center; }
-.about-photo-frame img { aspect-ratio: 4 / 5; object-position: 50% 30%; border-width: 1px; }
-.about-text-col { display: grid; gap: 1rem; }
+/* Sin retrato (decisión de Roberto, 2026-12-08): la historia a la izquierda y el presente a la derecha. */
+.about-layout { display: block; }
+.about-text-col { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem clamp(2.5rem, 5vw, 4.5rem); align-items: start; }
+.about-lead { grid-row: span 2; }
 .about-text-col > p { margin: 0; }
 .about-log { margin-top: clamp(3rem, 6vw, 4.5rem); }
 .about-log-head {
@@ -1641,7 +1625,8 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
 .log-data { font: 500 0.85rem/1.7 var(--font-mono); color: var(--text); font-variant-numeric: tabular-nums; text-align: right; }
 @media (max-width: 900px) {
   .about-layout { grid-template-columns: 1fr; }
-  .about-photo-frame { max-width: 240px; }
+  .about-text-col { grid-template-columns: 1fr; }
+  .about-lead { grid-row: auto; }
 }
 @media (max-width: 760px) {
   .log-entry { grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.4rem 1rem; }
