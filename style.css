@@ -1632,3 +1632,74 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
   .log-entry { grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.4rem 1rem; }
   .log-data { grid-column: 2; text-align: left; }
 }
+
+/* Experiencia como línea de tiempo. El riel se llena hasta el marcador, que va pegado al centro de la
+   pantalla (position: sticky, sin JS ni animación: funciona igual con reduced-motion). Cada tarjeta
+   tiene su nodo, que se enciende cuando el marcador lo alcanza, y entra ya legible (atenuada y 14px abajo). */
+.exp-timeline { --rail: 2.5rem; position: relative; padding-left: var(--rail); }
+.exp-card { position: relative; }
+.exp-card::before {
+  content: ""; position: absolute; z-index: 1; left: calc(1px - var(--rail)); top: 1.85rem;
+  width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--border-hover); background: var(--bg);
+}
+.exp-rail { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; clip-path: inset(0); pointer-events: none; }
+.exp-rail::before { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.exp-dot {
+  position: sticky; top: calc(50vh - 6px); display: block; width: 12px; height: 12px; border-radius: 3px;
+  background: var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.18);
+}
+.exp-dot::before { content: ""; position: absolute; left: 5px; bottom: 100%; width: 2px; height: 200vh; background: var(--accent); }
+@supports (animation-timeline: view()) {
+  .exp-card { view-timeline: --expc; animation: exp-in linear both; animation-timeline: --expc; animation-range: entry 0% entry 70%; }
+  .exp-card::before { animation: exp-node linear both; animation-timeline: --expc; animation-range: cover calc(50vh + 1.85rem) cover calc(50vh + 1.85rem + 10px); }
+  @media (prefers-reduced-motion: reduce) { .exp-card { animation-name: exp-in-calm; } }
+}
+@keyframes exp-in { from { opacity: 0.4; translate: 0 14px; } }
+@keyframes exp-in-calm { from { opacity: 0.4; } }
+@keyframes exp-node { to { background: var(--accent); border-color: var(--accent); } }
+@media (max-width: 760px) { .exp-timeline { --rail: 1.75rem; } }
+
+/* Cinta de tecnologías entre el hero y Proyectos. Logos en gris (una sola tinta), nombres en mono.
+   ponytail: con pantallas de más de ~1900px la lista no llena el ancho; duplicar los <li> si hace falta. */
+.stack-strip { position: relative; border-block: 1px solid var(--border); }
+.stack-viewport { overflow: clip; padding: 1.1rem 0; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.stack-track { display: flex; width: max-content; animation: stack-roll 60s linear infinite; }
+.stack-strip:hover .stack-track, .stack-strip.is-paused .stack-track { animation-play-state: paused; }
+.stack-list { display: flex; gap: 2.75rem; padding: 0 2.75rem 0 0; margin: 0; list-style: none; }
+.stack-list li {
+  display: flex; align-items: center; gap: 0.6rem; white-space: nowrap;
+  font: 500 0.75rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
+}
+.stack-list img { width: 20px; height: 20px; filter: brightness(0) invert(0.33); } /* silueta ≈ --text-muted */
+:root:not([data-theme="light"]) .stack-list img { filter: brightness(0) invert(0.63); }
+.stack-toggle {
+  position: absolute; right: 0.75rem; top: 50%; translate: 0 -50%; width: 32px; height: 32px; display: grid; place-items: center;
+  border: 1px solid var(--border); border-radius: 50%; background: var(--bg); color: var(--text-muted); cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+}
+.stack-toggle:hover { color: var(--text); border-color: var(--border-hover); }
+.stack-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stack-toggle .i-play, .stack-toggle[aria-pressed="true"] .i-pause { display: none; }
+.stack-toggle[aria-pressed="true"] .i-play { display: block; }
+@keyframes stack-roll { to { translate: -50% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .stack-track { animation: none; }
+  .stack-toggle { display: none; }
+  @supports (animation-timeline: view()) {
+    .stack-track { animation: stack-roll-scroll linear both; animation-timeline: view(); }
+  }
+}
+@keyframes stack-roll-scroll { to { translate: -25% 0; } }
+
+/* Contacto: mapa de la ciudad (OpenStreetMap embebido: libre, sin cookies ni JS propio). Solo la ciudad, nunca una dirección.
+   En oscuro se invierte y se desatura para que no sea un bloque blanco; en claro solo se apaga un poco. */
+.contact-map { margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; }
+.contact-map figcaption {
+  display: flex; align-items: center; justify-content: center; gap: 0.45rem; margin-bottom: 0.85rem;
+  font-size: 0.9rem; color: var(--text-muted);
+}
+.contact-map iframe {
+  display: block; width: 100%; height: clamp(240px, 32vw, 340px); border: 1px solid var(--border); border-radius: var(--radius-md);
+  filter: grayscale(0.45) sepia(0.08);
+}
+:root:not([data-theme="light"]) .contact-map iframe { filter: invert(0.9) hue-rotate(180deg) grayscale(0.35) brightness(0.95); }

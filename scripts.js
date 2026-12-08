@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav.skills": "Skills", "nav.certs": "Certificaciones", "nav.projects": "Proyectos", "nav.contact": "Contacto",
       "hero.badge": "Busco rol de Data Engineer · Tabasco, presencial o híbrido", "hero.greeting": "Hola, soy",
       "hero.role": "Data Engineer & MLOps. Físico de formación: construyo pipelines y llevo modelos a producción.",
-      "hero.cv": "Descargar CV", "hero.contact": "Contáctame", "hero.projects": "Ver proyectos",
+      "hero.cv": "Descargar CV", "hero.contact": "Contáctame", "hero.projects": "Ver proyectos", "stack.pause": "Pausar la cinta de tecnologías",
       "about.label": "Conoce más", "about.title.pre": "Sobre", "about.title.em": "mí",
       "about.lead": "Físico de formación (UJAT, 2024). En 2023 presenté como primer autor, en el Congreso Nacional de Física, una bocina termoacústica de óxido de grafeno; con un osciloscopio medimos que el sonido salía aproximadamente al doble de la frecuencia con que la excitábamos. Medir antes de afirmar es el hábito que llevo a los datos.",
       "about.body": "Hoy construyo pipelines con PySpark y SQL, y llevo modelos a producción con FastAPI, Docker y CI. Tengo formación certificada en Azure (AI-900) y Google Cloud (Data Engineering). Curso la Maestría en Ciencias de la Computación en la UJAT, donde investigo PINNs para simular speckle óptico.",
@@ -59,6 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "projects.lead": "Pipelines de datos, modelos en producción y física computacional aplicada a problemas reales.",
       "contact.label": "¿Hablamos?", "contact.title.pre": "Ponte en", "contact.title.em": "contacto",
       "contact.lead": "Busco un rol de Data Engineer o MLOps, presencial o híbrido en Tabasco. Escríbeme aquí o por LinkedIn.",
+      "contact.place": "Cunduacán, Tabasco, México", "contact.map": "Mapa de Cunduacán, Tabasco",
       "contact.form.name": "Nombre", "contact.form.namePh": "Tu nombre",
       "contact.form.email": "Email", "contact.form.emailPh": "tu@email.com",
       "contact.form.message": "Mensaje", "contact.form.messagePh": "¿Qué rol o vacante tienes en mente?",
@@ -139,7 +140,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav.skills": "Skills", "nav.certs": "Certifications", "nav.projects": "Projects", "nav.contact": "Contact",
       "hero.badge": "Open to Data Engineer roles · Tabasco, on-site or hybrid", "hero.greeting": "Hi, I'm",
       "hero.role": "Data Engineer & MLOps. Physicist by training: I build pipelines and take models to production.",
-      "hero.cv": "Download CV", "hero.contact": "Contact me", "hero.projects": "View projects",
+      "hero.cv": "Download CV", "hero.contact": "Contact me", "hero.projects": "View projects", "stack.pause": "Pause the tech strip",
       "about.label": "Get to know me", "about.title.pre": "About", "about.title.em": "me",
       "about.lead": "Physicist by training (UJAT, 2024). In 2023, as first author, I presented a graphene-oxide thermoacoustic speaker at Mexico's National Physics Congress; with an oscilloscope we measured that the sound came out at roughly twice the driving frequency. Measuring before claiming is the habit I bring to data.",
       "about.body": "Today I build pipelines with PySpark and SQL and take models to production with FastAPI, Docker and CI. I have certified training in Azure (AI-900) and Google Cloud (Data Engineering). I'm pursuing an M.Sc. in Computer Science at UJAT, researching PINNs to simulate optical speckle.",
@@ -175,6 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "projects.lead": "Data pipelines, production models and computational physics applied to real problems.",
       "contact.label": "Let's talk?", "contact.title.pre": "Get in", "contact.title.em": "touch",
       "contact.lead": "I'm looking for a Data Engineer or MLOps role, on-site or hybrid in Tabasco. Reach me here or on LinkedIn.",
+      "contact.place": "Cunduacán, Tabasco, Mexico", "contact.map": "Map of Cunduacán, Tabasco",
       "contact.form.name": "Name", "contact.form.namePh": "Your name",
       "contact.form.email": "Email", "contact.form.emailPh": "you@email.com",
       "contact.form.message": "Message", "contact.form.messagePh": "What role or opening do you have in mind?",
@@ -255,7 +257,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav.skills": "Skills", "nav.certs": "Zertifikate", "nav.projects": "Projekte", "nav.contact": "Kontakt",
       "hero.badge": "Suche eine Stelle als Data Engineer · Tabasco, vor Ort oder hybrid", "hero.greeting": "Hallo, ich bin",
       "hero.role": "Data Engineer & MLOps. Physiker von Haus aus: Ich baue Pipelines und bringe Modelle in Produktion.",
-      "hero.cv": "Lebenslauf herunterladen", "hero.contact": "Kontakt aufnehmen", "hero.projects": "Projekte ansehen",
+      "hero.cv": "Lebenslauf herunterladen", "hero.contact": "Kontakt aufnehmen", "hero.projects": "Projekte ansehen", "stack.pause": "Technologie-Laufband anhalten",
       "about.label": "Lerne mich kennen", "about.title.pre": "Über", "about.title.em": "mich",
       "about.lead": "Ausgebildeter Physiker (UJAT, 2024). 2023 habe ich als Erstautor auf dem Nationalen Physikkongress Mexikos einen thermoakustischen Lautsprecher aus Graphenoxid vorgestellt; mit einem Oszilloskop haben wir gemessen, dass der Ton etwa mit der doppelten Anregungsfrequenz entstand. Erst messen, dann behaupten: Diese Gewohnheit bringe ich in die Arbeit mit Daten ein.",
       "about.body": "Heute baue ich Pipelines mit PySpark und SQL und bringe Modelle mit FastAPI, Docker und CI in Produktion. Ich habe zertifizierte Weiterbildungen in Azure (AI-900) und Google Cloud (Data Engineering). Ich studiere im M.Sc. Informatik an der UJAT und forsche zu PINNs für die Simulation von optischem Speckle.",
@@ -291,6 +293,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "projects.lead": "Datenpipelines, Modelle in Produktion und Computerphysik für reale Probleme.",
       "contact.label": "Reden wir?", "contact.title.pre": "Kontakt", "contact.title.em": "aufnehmen",
       "contact.lead": "Ich suche eine Stelle als Data Engineer oder im MLOps-Bereich, vor Ort oder hybrid in Tabasco. Schreib mir hier oder auf LinkedIn.",
+      "contact.place": "Cunduacán, Tabasco, Mexiko", "contact.map": "Karte von Cunduacán, Tabasco",
       "contact.form.name": "Name", "contact.form.namePh": "Ihr Name",
       "contact.form.email": "E-Mail", "contact.form.emailPh": "sie@email.de",
       "contact.form.message": "Nachricht", "contact.form.messagePh": "An welche Rolle oder Stelle denkst du?",
@@ -371,7 +374,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav.skills": "Compétences", "nav.certs": "Certifications", "nav.projects": "Projets", "nav.contact": "Contact",
       "hero.badge": "Recherche un poste de Data Engineer · Tabasco, sur site ou hybride", "hero.greeting": "Bonjour, je suis",
       "hero.role": "Data Engineer & MLOps. Physicien de formation : je construis des pipelines et je mets des modèles en production.",
-      "hero.cv": "Télécharger CV", "hero.contact": "Me contacter", "hero.projects": "Voir les projets",
+      "hero.cv": "Télécharger CV", "hero.contact": "Me contacter", "hero.projects": "Voir les projets", "stack.pause": "Mettre en pause le bandeau technologique",
       "about.label": "Apprenez à me connaître", "about.title.pre": "À propos de", "about.title.em": "moi",
       "about.lead": "Physicien de formation (UJAT, 2024). En 2023, j'ai présenté en premier auteur, au Congrès national de physique du Mexique, un haut-parleur thermoacoustique en oxyde de graphène ; à l'oscilloscope, nous avons mesuré que le son sortait à environ deux fois la fréquence d'excitation. Mesurer avant d'affirmer : c'est l'habitude que j'applique aux données.",
       "about.body": "Aujourd'hui, je construis des pipelines avec PySpark et SQL et je mets des modèles en production avec FastAPI, Docker et CI. J'ai suivi des formations certifiées sur Azure (AI-900) et Google Cloud (Data Engineering). Je prépare un M.Sc. en informatique à l'UJAT, où je travaille sur les PINNs pour simuler le speckle optique.",
@@ -407,6 +410,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "projects.lead": "Pipelines de données, modèles en production et physique computationnelle appliqués à des problèmes réels.",
       "contact.label": "On discute?", "contact.title.pre": "Prendre", "contact.title.em": "contact",
       "contact.lead": "Je cherche un poste de Data Engineer ou MLOps, sur site ou hybride à Tabasco. Écrivez-moi ici ou sur LinkedIn.",
+      "contact.place": "Cunduacán, Tabasco, Mexique", "contact.map": "Carte de Cunduacán, Tabasco",
       "contact.form.name": "Nom", "contact.form.namePh": "Votre nom",
       "contact.form.email": "E-mail", "contact.form.emailPh": "vous@email.fr",
       "contact.form.message": "Message", "contact.form.messagePh": "À quel poste pensez-vous ?",
@@ -960,6 +964,21 @@ document.addEventListener("DOMContentLoaded", () => {
       new IntersectionObserver(([e]) => { on = e.isIntersecting; go(); }).observe(spkCanvas);
       document.addEventListener("visibilitychange", go);
     }
+  }
+
+  // Cinta de tecnologías: una copia de la lista (aria-hidden) hace el bucle sin costura (translate -50%).
+  // Se pausa con el puntero encima o con el botón (WCAG 2.2.2); con reduced-motion se mueve solo con el scroll.
+  const strip = document.querySelector(".stack-strip");
+  if (strip) {
+    const list = strip.querySelector(".stack-list"), copy = list.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true"); copy.removeAttribute("aria-label");
+    list.after(copy);
+    const btn = strip.querySelector(".stack-toggle");
+    btn.addEventListener("click", () => {
+      const paused = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", paused);
+      strip.classList.toggle("is-paused", paused);
+    });
   }
 
   // Proyectos: carrusel con foco y cíclico. El desplazamiento es scroll-snap nativo (táctil, trackpad, flechas);
