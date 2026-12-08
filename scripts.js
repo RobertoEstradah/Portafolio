@@ -487,6 +487,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-i18n-aria]").forEach(el => {
       const key = el.getAttribute("data-i18n-aria");
       if (t[key] !== undefined) el.setAttribute("aria-label", t[key]);
+      if (t[key] !== undefined && el.hasAttribute("title")) el.title = t[key];   // botones solo con ícono: el tooltip también se traduce
     });
     document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
       const key = el.getAttribute("data-i18n-placeholder");
