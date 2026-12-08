@@ -175,6 +175,8 @@ Neutros cálidos de grafito o piedra con una única tinta fría para la señal.
 
 Una sola columna centrada con contenedor de 1100px (1280px en secciones anchas, 800px en las estrechas) y padding de sección fluido (clamp 4–7rem vertical, 1.5–4rem horizontal). El orden de la página es evidencia primero: hero → proyectos → sobre mí → experiencia → stack → formación → contacto.
 
+"Sobre mí" cuenta una historia con datos, no un resumen del CV: retrato real (4:5) junto a tres párrafos (el póster termoacústico de 2023 como origen del hábito de medir, lo que hace hoy con certificaciones dichas como tales, y la docencia). Debajo, una bitácora de errores reales del proyecto de scoring en filas tipo cuaderno: `#01` en mono y acento, título, una frase y la cifra a la derecha en mono. Nada de tarjetas con ícono genérico ni etiquetas que repitan Skills.
+
 Los proyectos van en un carrusel con foco (decisión de Roberto, 2026-12-07): scroll-snap nativo con tarjetas de `min(620px, 84vw)`, la central completa y las laterales al 88 % y atenuadas (con reduced-motion solo se atenúan). Botones ← → con contador "n / 5"; un clic en una tarjeta lateral la centra en vez de abrir el enlace, y el foco del teclado centra la tarjeta enfocada. El destacado (scoring) es la primera tarjeta, en una columna. Costo aceptado: el carrusel esconde parte de los proyectos que antes se veían de un vistazo. Las métricas usan 4 columnas y bajan a 2 por debajo de 760px. Puntos de quiebre usados: 1100px, 900px, 760px y 600px. A 375px no debe existir scroll horizontal.
 
 El contenido largo se pliega con `<details>` (todas las herramientas, el resto de certificaciones) en lugar de pestañas o modales.
