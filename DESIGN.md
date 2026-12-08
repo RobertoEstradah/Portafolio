@@ -175,7 +175,7 @@ Neutros cálidos de grafito o piedra con una única tinta fría para la señal.
 
 Una sola columna centrada con contenedor de 1100px (1280px en secciones anchas, 800px en las estrechas) y padding de sección fluido (clamp 4–7rem vertical, 1.5–4rem horizontal). El orden de la página es evidencia primero: hero → proyectos → sobre mí → experiencia → stack → formación → contacto.
 
-El proyecto destacado ocupa todo el ancho de la rejilla en dos columnas (imagen 0.9fr, texto 1.1fr); el resto va en rejilla de tarjetas. Las métricas usan 4 columnas y bajan a 2 por debajo de 760px. Puntos de quiebre usados: 1100px, 900px, 760px y 600px. A 375px no debe existir scroll horizontal.
+Los proyectos van en un carrusel con foco (decisión de Roberto, 2026-12-07): scroll-snap nativo con tarjetas de `min(620px, 84vw)`, la central completa y las laterales al 88 % y atenuadas (con reduced-motion solo se atenúan). Botones ← → con contador "n / 5"; un clic en una tarjeta lateral la centra en vez de abrir el enlace, y el foco del teclado centra la tarjeta enfocada. El destacado (scoring) es la primera tarjeta, en una columna. Costo aceptado: el carrusel esconde parte de los proyectos que antes se veían de un vistazo. Las métricas usan 4 columnas y bajan a 2 por debajo de 760px. Puntos de quiebre usados: 1100px, 900px, 760px y 600px. A 375px no debe existir scroll horizontal.
 
 El contenido largo se pliega con `<details>` (todas las herramientas, el resto de certificaciones) en lugar de pestañas o modales.
 
@@ -230,10 +230,10 @@ Reel de ~4 s en cuatro cortes (cuadrícula de datos → bandas de stack → tiro
 ### Motion
 - Curvas: estado `cubic-bezier(0.4,0,0.2,1)` a 0.25s; barridas `cubic-bezier(0.77,0,0.175,1)`; entradas con ease-out exponencial.
 - Métricas: cuentan hasta su valor exacto una sola vez al entrar en pantalla.
-- Imágenes de proyecto: revelado con `clip-path` ligado al scroll (`animation-timeline`), solo donde el navegador lo soporta.
+- Dentro del carrusel las animaciones de proyecto se ligan a la posición horizontal de la tarjeta (`view-timeline: --pcard inline`, `cover 50%` = centrada): el pipeline de vuelos se arma y las barras crecen al llegar al centro. Las imágenes ya no se revelan con `clip-path` dentro del carrusel.
 - Micro-interacciones en controles (ease-out `cubic-bezier(0.23,1,0.32,1)`, ≤ 0.3s): tema sol ↔ luna (mordida en el núcleo y rayos que giran), menú ☰ → ✕, "Copiar" → "✓ Copiado", enviar avión → spinner → check (o un leve vaivén si falla), "Descargar CV" flecha → check. Solo `transform`, `opacity` y trazo.
-- Evidencia animada, siempre con datos reales: el diagrama del pipeline de vuelos es SVG en línea y se dibuja con el scroll (`animation-timeline: --pcard`); las barras base → validación cruzada crecen al entrar (`view()`). Con reduced-motion: fundido o estático.
-- Física como ilustración: speckle en vivo en la tarjeta de PINN (WebGL, 24 ondas con fase aleatoria, una sola tinta sobre `--bg-card`). Se pausa fuera de pantalla, un solo frame con reduced-motion y se oculta si no hay WebGL. Nunca como fondo decorativo.
+- Evidencia animada, siempre con datos reales: el diagrama del pipeline de vuelos es SVG en línea y se dibuja con el scroll (`animation-timeline: --pcard`); las barras base → validación cruzada crecen al entrar (`view()`). Con reduced-motion se mantienen el trazo y las barras, y las cajas solo se funden.
+- Física como ilustración: speckle en vivo en la tarjeta de PINN (WebGL, 24 ondas con fase aleatoria, una sola tinta sobre `--bg-card`). Se pausa fuera de pantalla, va más lento con reduced-motion (como la señal del hero) y se oculta si no hay WebGL. Nunca como fondo decorativo.
 - QA antes de publicar: `python tools/qa.py` (escritorio/móvil, oscuro/claro, reduced-motion: consola, imágenes, scroll lateral, contraste WCAG y foco).
 - Con `prefers-reduced-motion: reduce` todo sigue en una versión suave (transiciones de 0.15s, señal más lenta, intro con fundido).
 

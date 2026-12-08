@@ -70,6 +70,9 @@ document.addEventListener("DOMContentLoaded", () => {
       "pipe.dups": "−5,561 dupl.",
       "bars.cap": "En test (539,176 filas): modelo base (gris) → con validación cruzada (color)",
       "speckle.cap": "Speckle en vivo: interferencia de 24 ondas con fase aleatoria, calculada en tu navegador con WebGL.",
+      "proj.carousel": "Proyectos",
+      "proj.prev": "Proyecto anterior",
+      "proj.next": "Proyecto siguiente",
       "proj.cvagents.title": "Sistema de CVs con Agentes de IA",
       "proj.cvagents.desc": "Sistema personal de adaptación de CVs a vacantes con Claude Code: agentes personalizados (analista, redactor LaTeX, revisor), scraping propio de LinkedIn/OCC y flujos automatizados.",
       "proj.pinn.title": "Simulación de Speckle Óptico con PINNs",
@@ -173,6 +176,9 @@ document.addEventListener("DOMContentLoaded", () => {
       "pipe.dups": "−5,561 dups",
       "bars.cap": "On test (539,176 rows): base model (grey) → with cross-validation (colour)",
       "speckle.cap": "Live speckle: interference of 24 waves with random phase, computed in your browser with WebGL.",
+      "proj.carousel": "Projects",
+      "proj.prev": "Previous project",
+      "proj.next": "Next project",
       "proj.cvagents.title": "AI-Agent CV System",
       "proj.cvagents.desc": "Personal system that tailors CVs to job postings with Claude Code: custom agents (analyst, LaTeX writer, reviewer), in-house LinkedIn/OCC scraping and automated workflows.",
       "proj.pinn.title": "Optical Speckle Simulation with PINNs",
@@ -276,6 +282,9 @@ document.addEventListener("DOMContentLoaded", () => {
       "pipe.dups": "−5.561 Dupl.",
       "bars.cap": "Im Test (539.176 Zeilen): Basismodell (grau) → mit Kreuzvalidierung (farbig)",
       "speckle.cap": "Live-Speckle: Interferenz von 24 Wellen mit zufälliger Phase, in deinem Browser mit WebGL berechnet.",
+      "proj.carousel": "Projekte",
+      "proj.prev": "Vorheriges Projekt",
+      "proj.next": "Nächstes Projekt",
       "proj.cvagents.title": "CV-System mit KI-Agenten",
       "proj.cvagents.desc": "Persönliches System, das Lebensläufe mit Claude Code an Stellenanzeigen anpasst: eigene Agenten (Analyst, LaTeX-Redakteur, Prüfer), eigenes Scraping von LinkedIn/OCC und automatisierte Abläufe.",
       "proj.pinn.title": "Simulation optischer Speckle mit PINNs",
@@ -379,6 +388,9 @@ document.addEventListener("DOMContentLoaded", () => {
       "pipe.dups": "−5 561 doublons",
       "bars.cap": "En test (539 176 lignes) : modèle de base (gris) → avec validation croisée (couleur)",
       "speckle.cap": "Speckle en direct : interférence de 24 ondes à phase aléatoire, calculée dans votre navigateur avec WebGL.",
+      "proj.carousel": "Projets",
+      "proj.prev": "Projet précédent",
+      "proj.next": "Projet suivant",
       "proj.cvagents.title": "Système de CV avec agents IA",
       "proj.cvagents.desc": "Système personnel qui adapte les CV aux offres avec Claude Code : agents personnalisés (analyste, rédacteur LaTeX, relecteur), scraping maison de LinkedIn/OCC et flux automatisés.",
       "proj.pinn.title": "Simulation de speckle optique avec PINNs",
@@ -439,6 +451,10 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const key = el.getAttribute("data-i18n");
       if (t[key] !== undefined) el.textContent = t[key];
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+      const key = el.getAttribute("data-i18n-aria");
+      if (t[key] !== undefined) el.setAttribute("aria-label", t[key]);
     });
     document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
       const key = el.getAttribute("data-i18n-placeholder");
@@ -862,7 +878,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const spkCanvas = spk && spk.querySelector("canvas");
   const gl = spkCanvas && spkCanvas.getContext("webgl", { antialias: false });
   if (gl) {
-    const N = 24, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const N = 24, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;   // modo suave: más lento, no quieto
     const vs = "attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }";
     const fs = `precision highp float;
       uniform vec2 res; uniform float t; uniform vec3 c0, c1; uniform vec3 src[${N}];
@@ -896,14 +912,52 @@ document.addEventListener("DOMContentLoaded", () => {
         gl.viewport(0, 0, spkCanvas.width, spkCanvas.height); gl.uniform2f(U("res"), spkCanvas.width, spkCanvas.height); };
       let t = 0, on = false, run = false;
       const draw = () => { gl.uniform1f(U("t"), t); gl.drawArrays(gl.TRIANGLES, 0, 3); };
-      const loop = () => { if (!on || document.hidden) { run = false; return; } t += 0.016; draw(); requestAnimationFrame(loop); };
-      const go = () => { if (!still && on && !run) { run = true; requestAnimationFrame(loop); } };
+      const loop = () => { if (!on || document.hidden) { run = false; return; } t += calm ? 0.006 : 0.016; draw(); requestAnimationFrame(loop); };
+      const go = () => { if (on && !run) { run = true; requestAnimationFrame(loop); } };
       spk.hidden = false; size(); colors(); draw();
       new ResizeObserver(() => { size(); draw(); }).observe(spkCanvas);
       new MutationObserver(() => { colors(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
       new IntersectionObserver(([e]) => { on = e.isIntersecting; go(); }).observe(spkCanvas);
       document.addEventListener("visibilitychange", go);
     }
+  }
+
+  // Proyectos: carrusel con foco. El desplazamiento es scroll-snap nativo (táctil, trackpad, flechas);
+  // el foco (escala y atenuación) es CSS ligado al scroll. Aquí solo van los botones y el contador.
+  const track = document.querySelector(".projects-grid");
+  const cnav = document.querySelector(".carousel-nav");
+  if (track && cnav) {
+    const cards = [...track.children], idx = cnav.querySelector(".carousel-i");
+    const [prev, next] = cnav.querySelectorAll(".carousel-btn");
+    const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    cnav.querySelector(".carousel-n").textContent = cards.length;
+    const current = () => {
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0;
+      cards.forEach((c, i) => { if (Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) < Math.abs(cards[best].offsetLeft + cards[best].offsetWidth / 2 - mid)) best = i; });
+      return best;
+    };
+    const go = (i) => {
+      const c = cards[Math.max(0, Math.min(cards.length - 1, i))];
+      track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior });
+    };
+    const sync = () => { const i = current(); idx.textContent = i + 1; prev.disabled = i === 0; next.disabled = i === cards.length - 1; };
+    prev.addEventListener("click", () => go(current() - 1));
+    next.addEventListener("click", () => go(current() + 1));
+    let raf = 0;
+    track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
+    // Clic en una tarjeta lateral: primero la trae al centro (no abre el enlace)
+    track.addEventListener("click", (e) => {
+      const i = cards.indexOf(e.target.closest(".project-card"));
+      if (i >= 0 && i !== current()) { e.preventDefault(); go(i); }
+    });
+    // Teclado: la tarjeta que recibe el foco pasa al centro
+    track.addEventListener("focusin", (e) => {
+      const i = cards.indexOf(e.target.closest(".project-card"));
+      if (i >= 0 && e.target.matches(":focus-visible") && i !== current()) go(i);
+    });
+    new ResizeObserver(sync).observe(track);
+    sync();
   }
 
 });
