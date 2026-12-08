@@ -438,20 +438,12 @@ nav#main-nav ul {
 }
 
 .about-lead {
-  font-size: 1.1rem;
-  font-weight: 300;
-  line-height: 1.7;
+  font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
   color: var(--text);
-  margin-bottom: 1rem;
   font-family: var(--font-body);
-  border-left: 2px solid var(--accent);
-  padding-left: 1.25rem;
-}
-.about-body {
-  font-size: 0.95rem;
-  color: var(--text-muted);
-  line-height: 1.7;
-  margin-bottom: 2rem;
 }
 
 .skills-categories {
@@ -1427,7 +1419,7 @@ footer {
 /* Texto: sin viudas y párrafos legibles */
 h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
-.about-lead, .about-body, .projects-lead, .contact-lead { max-width: 65ch; }
+.about-lead, .projects-lead, .contact-lead { max-width: 65ch; }
 .btn-primary:active, .btn-secondary:active, .btn-ghost:active { transform: translateY(1px); }
 
 /* Señal del hero como protagonista */
@@ -1600,11 +1592,15 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
 @keyframes spotlight-calm { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
 
 /* Sobre mí: retrato, historia y bitácora de errores reales */
-/* Sin retrato (decisión de Roberto, 2026-12-08): la historia a la izquierda y el presente a la derecha. */
+/* Texto corto a la izquierda y ficha de datos verificables a la derecha (Roberto, 2026-12-08). */
 .about-layout { display: block; }
-.about-text-col { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem clamp(2.5rem, 5vw, 4.5rem); align-items: start; }
-.about-lead { grid-row: span 2; }
+.about-text-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2.5rem, 5vw, 4.5rem); align-items: start; }
 .about-text-col > p { margin: 0; }
+.about-facts { margin: 0; border-top: 1px solid var(--border); }
+.about-facts > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; align-items: baseline; padding: 0.7rem 0; border-bottom: 1px solid var(--border); }
+@media (max-width: 600px) { .about-facts > div { grid-template-columns: 6rem minmax(0, 1fr); } }
+.about-facts dt { font-size: 0.8rem; font-weight: 500; color: var(--text-muted); }
+.about-facts dd { margin: 0; font-size: 0.92rem; color: var(--text); }
 .about-log { margin-top: clamp(3rem, 6vw, 4.5rem); }
 .about-log-head {
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.5rem;
@@ -1624,7 +1620,6 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
 @media (max-width: 900px) {
   .about-layout { grid-template-columns: 1fr; }
   .about-text-col { grid-template-columns: 1fr; }
-  .about-lead { grid-row: auto; }
 }
 @media (max-width: 760px) {
   .log-entry { grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.4rem 1rem; }
