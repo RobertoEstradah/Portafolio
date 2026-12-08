@@ -308,52 +308,53 @@
         <h2 class="section-title"><span data-i18n="about.title.pre">Sobre</span> <em data-i18n="about.title.em">mí</em></h2>
 
         <div class="about-layout">
-          <div class="about-photo-col">
-            <div class="about-photo-frame">
-              <img src="assets/robertoestradah_code.jpg" alt="Roberto Estrada trabajando frente a una computadora" loading="lazy" />
-            </div>
-            <div class="about-tags">
-              <span class="tag">Python</span>
-              <span class="tag">Machine Learning</span>
-              <span class="tag">Cloud</span>
-              <span class="tag">Física</span>
-            </div>
-          </div>
+          <figure class="about-photo-frame">
+            <img src="assets/robertoestradah_perfil.jpg" alt="Retrato de Roberto Estrada" width="915" height="883" loading="lazy" />
+          </figure>
 
           <div class="about-text-col">
-            <p class="about-lead" data-i18n="about.lead">Data Engineer con base en física. Diseño pipelines en PySpark sobre Azure y GCP, y despliego modelos con FastAPI, Docker y CI. Curso la Maestría en Ciencias de la Computación (UJAT) e investigo PINNs para simulación óptica.</p>
-            <p class="about-body" data-i18n="about.body">Trabajo con Python, PyTorch, Spark y SQL en la nube: ETL, modelos y su despliegue. Dar clases de programación me obliga a poder explicar cada decisión técnica.</p>
-
-            <div class="about-cards">
-              <div class="about-card">
-                <div class="about-card-icon">
-                  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                </div>
-                <div>
-                  <h3 data-i18n="about.card1.title">Competencia en Datos</h3>
-                  <p data-i18n="about.card1.desc">Análisis y modelado con enfoques cuantitativos y rigor científico.</p>
-                </div>
-              </div>
-              <div class="about-card">
-                <div class="about-card-icon">
-                  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                </div>
-                <div>
-                  <h3 data-i18n="about.card2.title">Metodología Científica</h3>
-                  <p data-i18n="about.card2.desc">Valido un pipeline como un experimento: hipótesis, medición y error reportado. Así trabajé mi tesis de PINNs (error L2 &lt; 5%).</p>
-                </div>
-              </div>
-              <div class="about-card">
-                <div class="about-card-icon">
-                  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                </div>
-                <div>
-                  <h3 data-i18n="about.card3.title">Modelos en producción</h3>
-                  <p data-i18n="about.card3.desc">Mis modelos no se quedan en el notebook: el scoring crediticio sobre 307K solicitudes corre en FastAPI + Docker con CI.</p>
-                </div>
-              </div>
-            </div>
+            <p class="about-lead" data-i18n="about.lead">Físico de formación (UJAT, 2024). En 2023 presenté en el Congreso Nacional de Física una bocina termoacústica de óxido de grafeno, y con un osciloscopio medí que el sonido salía aproximadamente al doble de la frecuencia con que la excitaba. Medir antes de afirmar es el hábito que llevo a los datos.</p>
+            <p class="about-body" data-i18n="about.body">Hoy construyo pipelines con PySpark y SQL, y llevo modelos a producción con FastAPI, Docker y CI. Tengo formación certificada en Azure (AI-900) y Google Cloud (Data Engineering). Curso la Maestría en Ciencias de la Computación en la UJAT, donde investigo PINNs para simular speckle óptico.</p>
+            <p class="about-body" data-i18n="about.body2">También enseño programación en Algonova, de Scratch y Python a Lua en Roblox Studio. Si no puedo explicarle una decisión técnica a alguien que apenas empieza, es que todavía no la entiendo.</p>
           </div>
+        </div>
+
+        <div class="about-log">
+          <div class="about-log-head">
+            <div>
+              <h3 class="about-log-title" data-i18n="about.log.title">Bitácora: tres errores que encontré midiendo</h3>
+              <p class="about-log-sub" data-i18n="about.log.sub">Sistema de scoring crediticio, 307,511 solicitudes</p>
+            </div>
+            <a href="https://github.com/RobertoEstradah/credit-risk-scoring" target="_blank" rel="noopener noreferrer" class="project-link">
+              <span data-i18n="about.log.link">Ver el repositorio</span> <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+          <ol class="log-list">
+            <li class="log-entry">
+              <span class="log-id" aria-hidden="true">#01</span>
+              <div class="log-text">
+                <h4 data-i18n="about.log1.title">Un AUC alto no garantiza probabilidades confiables</h4>
+                <p data-i18n="about.log1.desc">Con class_weight="balanced", el Brier score era peor que predecir siempre la tasa base (0.0742). Lo quité y la calibración quedó excelente sin perder poder predictivo.</p>
+              </div>
+              <p class="log-data">Brier 0.1797 → 0.0667<br>ECE 0.0028</p>
+            </li>
+            <li class="log-entry">
+              <span class="log-id" aria-hidden="true">#02</span>
+              <div class="log-text">
+                <h4 data-i18n="about.log2.title">17 tests en verde no bastaban</h4>
+                <p data-i18n="about.log2.desc">Probé el modelo desde mi propia interfaz, como lo haría un usuario, y apareció un error de producción: la API recibía None donde pandas esperaba NaN.</p>
+              </div>
+              <p class="log-data">None ≠ NaN</p>
+            </li>
+            <li class="log-entry">
+              <span class="log-id" aria-hidden="true">#03</span>
+              <div class="log-text">
+                <h4 data-i18n="about.log3.title">SQL no es pandas</h4>
+                <p data-i18n="about.log3.desc">Reescribí las agregaciones en DuckDB con un test de equivalencia, y el test expuso una diferencia real: SUM() sobre un grupo de puros nulos da 0 en pandas y NULL en SQL.</p>
+              </div>
+              <p class="log-data">pandas 0<br>SQL NULL</p>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
