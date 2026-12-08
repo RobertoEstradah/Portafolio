@@ -1574,17 +1574,17 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
 .projects-grid {
   --slide: min(620px, 84vw);
   position: relative;
-  display: flex; gap: 1.5rem; align-items: stretch;
+  display: flex; gap: 1.5rem; align-items: flex-start;
   overflow-x: auto; overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   padding: 0.5rem calc(50% - var(--slide) / 2) 1.25rem;
   scrollbar-width: none;
 }
 .projects-grid::-webkit-scrollbar { display: none; }
-.projects-grid > .project-card { flex: 0 0 var(--slide); scroll-snap-align: center; scroll-snap-stop: always; }
+.projects-grid > .project-card { flex: 0 0 var(--slide); transform-origin: 50% 0; scroll-snap-align: center; scroll-snap-stop: always; }
 .projects-grid > .project-card--featured { display: flex; grid-column: auto; }
 .projects-grid .project-card--featured .project-img-link img { min-height: 0; height: 260px; }
-.carousel-nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 0.75rem; }
+.carousel-nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 0.75rem; }
 .carousel-btn {
   width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
   border: 1px solid var(--border); background: transparent; color: var(--text);
