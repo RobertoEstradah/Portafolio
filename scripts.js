@@ -118,6 +118,9 @@ document.addEventListener("DOMContentLoaded", () => {
       "skills.title.em": "por etapa del pipeline",
       "skills.all": "Ver todas las herramientas",
       "certs.more": "Ver todas las certificaciones",
+      "certs.smf.2026": "Cartel en el LXIX Congreso Nacional de Física · Ensenada, oct. 2026",
+      "certs.smf.2025": "Participación en el LXVIII Congreso Nacional de Física · Toluca, oct. 2025",
+      "certs.smf.2023": "Cartel en el LXVI Congreso Nacional de Física · Morelia, oct. 2023",
       "proj.m.auc": "AUC holdout",
       "proj.m.threshold": "Umbral por costo",
       "proj.m.rows": "Solicitudes",
@@ -232,6 +235,9 @@ document.addEventListener("DOMContentLoaded", () => {
       "skills.title.em": "by pipeline stage",
       "skills.all": "View all tools",
       "certs.more": "View all certifications",
+      "certs.smf.2026": "Poster, LXIX National Physics Congress · Ensenada, Oct 2026",
+      "certs.smf.2025": "Participant, LXVIII National Physics Congress · Toluca, Oct 2025",
+      "certs.smf.2023": "Poster, LXVI National Physics Congress · Morelia, Oct 2023",
       "proj.m.auc": "Holdout AUC",
       "proj.m.threshold": "Cost-based threshold",
       "proj.m.rows": "Applications",
@@ -346,6 +352,9 @@ document.addEventListener("DOMContentLoaded", () => {
       "skills.title.em": "nach Pipeline-Stufe",
       "skills.all": "Alle Werkzeuge ansehen",
       "certs.more": "Alle Zertifikate ansehen",
+      "certs.smf.2026": "Poster, LXIX. Nationaler Physikkongress · Ensenada, Okt. 2026",
+      "certs.smf.2025": "Teilnahme, LXVIII. Nationaler Physikkongress · Toluca, Okt. 2025",
+      "certs.smf.2023": "Poster, LXVI. Nationaler Physikkongress · Morelia, Okt. 2023",
       "proj.m.auc": "Holdout-AUC",
       "proj.m.threshold": "Kostenbasierte Schwelle",
       "proj.m.rows": "Anträge",
@@ -460,6 +469,9 @@ document.addEventListener("DOMContentLoaded", () => {
       "skills.title.em": "par étape du pipeline",
       "skills.all": "Voir tous les outils",
       "certs.more": "Voir toutes les certifications",
+      "certs.smf.2026": "Poster au LXIXe Congrès national de physique · Ensenada, oct. 2026",
+      "certs.smf.2025": "Participation au LXVIIIe Congrès national de physique · Toluca, oct. 2025",
+      "certs.smf.2023": "Poster au LXVIe Congrès national de physique · Morelia, oct. 2023",
       "proj.m.auc": "AUC holdout",
       "proj.m.threshold": "Seuil par coût",
       "proj.m.rows": "Demandes",
@@ -954,40 +966,59 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Proyectos: carrusel con foco. El desplazamiento es scroll-snap nativo (táctil, trackpad, flechas);
-  // el foco (escala y atenuación) es CSS ligado al scroll. Aquí solo van los botones y el contador.
+  // Proyectos: carrusel con foco y cíclico. El desplazamiento es scroll-snap nativo (táctil, trackpad, flechas);
+  // el foco (escala y atenuación) es CSS ligado al scroll. Aquí van los botones, el contador y el bucle.
+  // Bucle: una copia de la última tarjeta va antes de la primera y una de la primera después de la última.
+  // Cuando el desplazamiento termina sobre una copia, se salta sin animación a la tarjeta real: queda en la
+  // misma posición relativa, así que no se nota. Las copias son aria-hidden y no entran en el orden del Tab.
   const track = document.querySelector(".projects-grid");
   const cnav = document.querySelector(".carousel-nav");
   if (track && cnav) {
-    const cards = [...track.children], idx = cnav.querySelector(".carousel-i");
+    const cards = [...track.children], n = cards.length, idx = cnav.querySelector(".carousel-i");
     const [prev, next] = cnav.querySelectorAll(".carousel-btn");
     const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-    cnav.querySelector(".carousel-n").textContent = cards.length;
+    const ghost = (c) => {
+      const g = c.cloneNode(true);
+      g.setAttribute("aria-hidden", "true");
+      g.querySelectorAll("a, button, [tabindex]").forEach((el) => el.setAttribute("tabindex", "-1"));
+      return g;
+    };
+    track.prepend(ghost(cards[n - 1]));
+    track.append(ghost(cards[0]));
+    const all = [...track.children];             // [copia de la última, 1…n, copia de la primera]
+    const real = (i) => (i - 1 + n) % n;         // posición en `all` → índice de la tarjeta real
+    cnav.querySelector(".carousel-n").textContent = n;
     const current = () => {
       const mid = track.scrollLeft + track.clientWidth / 2;
       let best = 0;
-      cards.forEach((c, i) => { if (Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) < Math.abs(cards[best].offsetLeft + cards[best].offsetWidth / 2 - mid)) best = i; });
+      all.forEach((c, i) => { if (Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) < Math.abs(all[best].offsetLeft + all[best].offsetWidth / 2 - mid)) best = i; });
       return best;
     };
-    const go = (i) => {
-      const c = cards[Math.max(0, Math.min(cards.length - 1, i))];
-      track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior });
+    const go = (i, how = behavior) => {
+      const c = all[Math.max(0, Math.min(all.length - 1, i))];
+      track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior: how });
     };
-    const sync = () => { const i = current(); idx.textContent = i + 1; prev.disabled = i === 0; next.disabled = i === cards.length - 1; };
+    const settle = () => { const i = current(); if (i === 0 || i === all.length - 1) go(real(i) + 1, "instant"); };
+    const sync = () => { idx.textContent = real(current()) + 1; };
     prev.addEventListener("click", () => go(current() - 1));
     next.addEventListener("click", () => go(current() + 1));
-    let raf = 0;
-    track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
-    // Clic en una tarjeta lateral: primero la trae al centro (no abre el enlace)
+    let raf = 0, idle = 0;
+    track.addEventListener("scroll", () => {
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(sync);
+      if (!("onscrollend" in window)) { clearTimeout(idle); idle = setTimeout(settle, 150); }   // Safari antiguo
+    }, { passive: true });
+    track.addEventListener("scrollend", settle);
+    // Clic en una tarjeta lateral (también en una copia): primero la trae al centro (no abre el enlace)
     track.addEventListener("click", (e) => {
-      const i = cards.indexOf(e.target.closest(".project-card"));
+      const i = all.indexOf(e.target.closest(".project-card"));
       if (i >= 0 && i !== current()) { e.preventDefault(); go(i); }
     });
     // Teclado: la tarjeta que recibe el foco pasa al centro
     track.addEventListener("focusin", (e) => {
-      const i = cards.indexOf(e.target.closest(".project-card"));
+      const i = all.indexOf(e.target.closest(".project-card"));
       if (i >= 0 && e.target.matches(":focus-visible") && i !== current()) go(i);
     });
+    go(1, "instant");                            // arranca centrado en el proyecto destacado
     new ResizeObserver(sync).observe(track);
     sync();
   }
