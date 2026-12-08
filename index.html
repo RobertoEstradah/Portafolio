@@ -334,15 +334,9 @@
 
         <div class="about-layout">
           <div class="about-text-col">
-            <p class="about-lead" data-i18n="about.lead">Físico de formación. Hoy construyo pipelines con PySpark y SQL y llevo modelos a producción con FastAPI, Docker y CI. Del laboratorio traigo un hábito: medir antes de afirmar.</p>
-            <dl class="about-facts">
-              <div><dt data-i18n="about.f.loc">Ubicación</dt><dd>Cunduacán, Tabasco</dd></div>
-              <div><dt data-i18n="about.f.edu">Formación</dt><dd data-i18n="about.f.eduV">Lic. en Física · UJAT, 2024</dd></div>
-              <div><dt data-i18n="about.f.msc">Posgrado</dt><dd data-i18n="about.f.mscV">M.Sc. en Ciencias Computacionales · UJAT (en curso)</dd></div>
-              <div><dt data-i18n="about.f.focus">Enfoque</dt><dd>Data Engineering · MLOps</dd></div>
-              <div><dt data-i18n="about.f.teach">Enseño</dt><dd data-i18n="about.f.teachV">Programación y matemáticas · Algonova</dd></div>
-              <div><dt data-i18n="about.f.lang">Idiomas</dt><dd data-i18n="about.f.langV">Español nativo · Inglés B1 (TOEFL ITP)</dd></div>
-            </dl>
+            <p class="about-hello" data-i18n="about.hello">Hola, soy Roberto.</p>
+            <p class="about-lead" data-i18n="about.lead">Soy físico de formación y hoy trabajo en ingeniería de datos y MLOps: construyo pipelines con PySpark y SQL y llevo modelos a producción con FastAPI, Docker y CI. Del laboratorio traigo un hábito: medir antes de afirmar.</p>
+            <p class="about-body" data-i18n="about.body">También enseño programación y matemáticas en Algonova, de Scratch y Python a Lua en Roblox Studio. Si no puedo explicarle una decisión técnica a alguien que apenas empieza, es que todavía no la entiendo.</p>
           </div>
         </div>
 
@@ -708,21 +702,32 @@
       <div class="section-inner">
         <h2 class="section-title"><span data-i18n="certs.title.pre">Licencias y</span> <em data-i18n="certs.title.em">Certificaciones</em></h2>
 
-        <div class="edu-card">
-          <div class="edu-card-accent"></div>
-          <div class="edu-card-content">
-            <h3 class="edu-degree" data-i18n="edu.master">Maestría en Ciencias Computacionales</h3>
-            <p class="edu-institution">Universidad Juárez Autónoma de Tabasco · Agosto 2025 – Actualidad</p>
-            <p class="edu-desc" data-i18n="edu.master.desc">Especialización en aprendizaje profundo (Deep Learning), visión artificial y minería de datos de alto rendimiento.</p>
-          </div>
-        </div>
-
-        <div class="edu-card">
-          <div class="edu-card-accent"></div>
-          <div class="edu-card-content">
-            <h3 class="edu-degree" data-i18n="edu.bachelor">Licenciatura en Física</h3>
-            <p class="edu-institution">Universidad Juárez Autónoma de Tabasco · 2019 – 2024</p>
-            <p class="edu-desc" data-i18n="edu.bachelor.desc">Formación rigurosa en ciencias teóricas y aplicadas, proveyendo una base robusta para la resolución de problemas cuantitativos complejos en el dominio tecnológico.</p>
+        <div class="edu-block">
+          <h3 class="about-log-title" data-i18n="about.edu.title">Educación e idiomas</h3>
+          <div class="edu-grid">
+            <div>
+              <h4 class="edu-label" data-i18n="about.edu.degrees">Títulos</h4>
+              <div class="edu-degree">
+                <p class="edu-name" data-i18n="about.edu.msc">Maestría en Ciencias Computacionales</p>
+                <p class="edu-school">Universidad Juárez Autónoma de Tabasco</p>
+                <p class="edu-meta" data-i18n="about.edu.mscMeta">Cunduacán, Tabasco · 2025 – en curso</p>
+              </div>
+              <div class="edu-degree">
+                <p class="edu-name" data-i18n="about.edu.bsc">Licenciatura en Física</p>
+                <p class="edu-school">Universidad Juárez Autónoma de Tabasco</p>
+                <p class="edu-meta">Cunduacán, Tabasco · 2019 – 2024</p>
+              </div>
+              <p class="edu-note" data-i18n="about.edu.note">En la maestría me especializo en deep learning y visión artificial, e investigo PINNs para simular speckle óptico, que es mi tesis. En la licenciatura presenté como primer autor un cartel sobre una bocina termoacústica en el Congreso Nacional de Física de 2023.</p>
+            </div>
+            <div>
+              <h4 class="edu-label" data-i18n="about.edu.langs">Idiomas</h4>
+              <ul class="edu-langs">
+                <li style="--lvl: 1"><span data-i18n="about.edu.es">Español</span><span class="edu-level" data-i18n="about.edu.esLvl">Nativo</span></li>
+                <li style="--lvl: 0.5"><span data-i18n="about.edu.en">Inglés</span><span class="edu-level">B1 · TOEFL ITP</span></li>
+              </ul>
+              <h4 class="edu-label edu-label--gap" data-i18n="about.edu.more">También vale saber</h4>
+              <p class="edu-note" data-i18n="about.edu.moreText">Estoy en Cunduacán, Tabasco (UTC−6). Prefiero trabajo presencial o híbrido, y ya trabajo en remoto como instructor en Algonova.</p>
+            </div>
           </div>
         </div>
 
