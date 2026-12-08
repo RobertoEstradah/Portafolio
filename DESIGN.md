@@ -63,8 +63,8 @@ rounded:
 spacing:
   section-y: "clamp(4rem, 8vw, 7rem)"
   section-x: "clamp(1.5rem, 5vw, 4rem)"
-  container: "1100px"
-  container-wide: "1280px"
+  container: "1024px"
+  container-wide: "1024px"
   container-narrow: "800px"
 components:
   button-primary:
@@ -173,7 +173,7 @@ Neutros cálidos de grafito o piedra con una única tinta fría para la señal.
 
 ## Layout
 
-Una sola columna centrada con contenedor de 1100px (1280px en secciones anchas, 800px en las estrechas) y padding de sección fluido (clamp 4–7rem vertical, 1.5–4rem horizontal). El orden de la página es evidencia primero: hero → proyectos → sobre mí → experiencia → stack → formación → contacto.
+Una sola columna centrada con contenedor de 1024px para cabecera, hero, secciones y pie (Roberto pidió todo más centrado, 2026-12-08; 800px en las estrechas). El carrusel desvanece las tarjetas laterales en el borde del contenedor y padding de sección fluido (clamp 4–7rem vertical, 1.5–4rem horizontal). El orden de la página es evidencia primero: hero → proyectos → sobre mí → experiencia → stack → formación → contacto.
 
 "Sobre mí" cuenta una historia con datos, no un resumen del CV: sin retrato (Roberto pidió quitar `robertoestradah_perfil.jpg` el 2026-12-08 y no volver a usarla), tres párrafos en dos columnas: la historia a la izquierda y el presente a la derecha (el póster termoacústico de 2023 como origen del hábito de medir, lo que hace hoy con certificaciones dichas como tales, y la docencia). Debajo, una bitácora de errores reales del proyecto de scoring en filas tipo cuaderno: `#01` en mono y acento, título, una frase y la cifra a la derecha en mono. Nada de tarjetas con ícono genérico ni etiquetas que repitan Skills.
 
@@ -236,7 +236,7 @@ Reel de ~4 s en cuatro cortes (cuadrícula de datos → bandas de stack → tiro
 - Micro-interacciones en controles (ease-out `cubic-bezier(0.23,1,0.32,1)`, ≤ 0.3s): tema sol ↔ luna (mordida en el núcleo y rayos que giran), menú ☰ → ✕, "Copiar" → "✓ Copiado", enviar avión → spinner → check (o un leve vaivén si falla), "Descargar CV" flecha → check. Solo `transform`, `opacity` y trazo.
 - Evidencia animada, siempre con datos reales: el diagrama del pipeline de vuelos es SVG en línea y se dibuja con el scroll (`animation-timeline: --pcard`); las barras base → validación cruzada crecen al entrar (`view()`). Con reduced-motion se mantienen el trazo y las barras, y las cajas solo se funden.
 - Física como ilustración: speckle en vivo en la tarjeta de PINN (WebGL, 24 ondas con fase aleatoria, una sola tinta sobre `--bg-card`). Se pausa fuera de pantalla, va más lento con reduced-motion (como la señal del hero) y se oculta si no hay WebGL. Nunca como fondo decorativo.
-- Experiencia como línea de tiempo (2026-12-08): un riel con un marcador `position: sticky` a media pantalla. El tramo ya recorrido queda en tinta y cada nodo se enciende al cruzar ese punto (`view-timeline: --expc`), sin JS. Las tarjetas suben 14px y se funden al entrar, o solo se funden con reduced-motion.
+- Experiencia como línea de tiempo (2026-12-08): el marcador persigue el centro de la pantalla con un lerp (scripts.js) y se estira como una gota cuando va rápido. La tinta del riel lo sigue más lenta, como un líquido que baja, y cada nodo se enciende con un pulso (escala y anillo) cuando la tinta lo alcanza. Las tarjetas suben 14px y se funden al entrar (`view-timeline: --expc`). En modo suave el seguimiento es más rápido, el pulso más corto y las tarjetas solo se funden.
 - Cinta de tecnologías entre el hero y Proyectos: lista duplicada que avanza en bucle (`translate: -50%`, 60 s, lineal). Los íconos son siluetas del color de `--text-muted`. Se pausa con hover y con el botón ⏸ (WCAG 2.2.2). Con reduced-motion sigue corriendo a mitad de velocidad (120 s), con el mismo botón: Roberto pidió que se moviera.
 - Mapa en Contacto: iframe de OpenStreetMap (sin cookies, sin clave), con solo la ciudad. En oscuro se invierte con `filter`. Nunca la ubicación exacta. La barra de OSM se recorta (el iframe mide 44px más que su marco) y en su lugar va un crédito propio, «© OpenStreetMap», que la licencia ODbL exige.
 - Hero: el nombre va en una sola línea cuando cabe (`text-wrap: balance` lo parte en dos en móvil), con la foto a 360px como máximo. La etiqueta de la foto dice solo los roles: «Data Engineer | MLOps | Technology Mentor» (Roberto, 2026-12-08), sin «busco rol».
