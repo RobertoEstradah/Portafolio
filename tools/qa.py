@@ -10,7 +10,6 @@ Requiere: pip install playwright  (usa el Edge instalado, no descarga Chromium)
 """
 import functools
 import http.server
-import socketserver
 import sys
 import tempfile
 import threading
@@ -59,7 +58,9 @@ def serve():
         def log_message(self, *a):
             pass
     handler = functools.partial(Quiet, directory=str(ROOT))
-    srv = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    class Server(http.server.ThreadingHTTPServer):
+        request_queue_size = 64   # Edge abre muchas conexiones a la vez; con un hilo y cola de 5, Windows rechaza algunas
+    srv = Server(("127.0.0.1", 0), handler)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, f"http://127.0.0.1:{srv.server_address[1]}/"
 

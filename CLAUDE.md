@@ -18,6 +18,8 @@ There are no build steps, compilation, or dependency installation.
 
 **Cache-busting:** `index.html` links `style.css?v=<hash>` and `scripts.js?v=<hash>`. After changing either file run `python tools/bust.py` before committing (GitHub Pages caches assets 10 min; without it browsers mix new HTML with old CSS). `tools/qa.py` fails if the hash is stale.
 
+**Local SVG logos:** never put `loading="lazy"` on an `<img>` that loads a same-origin SVG (`assets/logos/*.svg`). With lazy loading, Playwright never reaches `networkidle` after scrolling and `tools/qa.py` hangs with a 30 s timeout. Visitors are not affected.
+
 ## Architecture
 
 Everything lives in three root files:
