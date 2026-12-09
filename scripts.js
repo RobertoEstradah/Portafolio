@@ -998,7 +998,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Proyectos: carrusel con foco y cíclico. El desplazamiento es scroll-snap nativo (táctil, trackpad, flechas);
-  // el foco (escala y atenuación) es CSS ligado al scroll. Aquí van los botones, el contador y el bucle.
+  // el giro 3D (cover flow) es CSS ligado al scroll. Aquí van los botones, el contador, el deslizamiento y el bucle.
   // Bucle: una copia de la última tarjeta va antes de la primera y una de la primera después de la última.
   // Cuando el desplazamiento termina sobre una copia, se salta sin animación a la tarjeta real: queda en la
   // misma posición relativa, así que no se nota. Las copias son aria-hidden y no entran en el orden del Tab.
@@ -1007,7 +1007,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (track && cnav) {
     const cards = [...track.children], n = cards.length, idx = cnav.querySelector(".carousel-i");
     const [prev, next] = cnav.querySelectorAll(".carousel-btn");
-    const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ghost = (c) => {
       const g = c.cloneNode(true);
       g.classList.add("is-ghost");
@@ -1026,14 +1026,46 @@ document.addEventListener("DOMContentLoaded", () => {
       all.forEach((c, i) => { if (Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) < Math.abs(all[best].offsetLeft + all[best].offsetWidth / 2 - mid)) best = i; });
       return best;
     };
-    const go = (i, how = behavior) => {
-      const c = all[Math.max(0, Math.min(all.length - 1, i))];
-      track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior: how });
+    // Cambio de proyecto con deslizamiento propio (ease-out): el smooth nativo de scrollTo se apaga con reduced-motion
+    // o con las animaciones de Windows desactivadas, y Roberto quiere ver el movimiento (2026-12-08). En modo suave es
+    // más corto. Durante el deslizamiento se quita el snap (si no, cada paso se pega a una tarjeta) y se vuelve a poner al final.
+    let gliding = 0;
+    const stopGlide = () => { if (gliding) { cancelAnimationFrame(gliding); gliding = 0; track.style.scrollSnapType = ""; } };
+    const glide = (left) => {
+      stopGlide();
+      const from = track.scrollLeft, d = left - from, t0 = performance.now(), dur = calm ? 380 : 560;
+      track.style.scrollSnapType = "none";
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / dur);
+        track.scrollLeft = from + d * (1 - Math.pow(1 - k, 3));
+        if (k < 1) { gliding = requestAnimationFrame(step); return; }
+        gliding = 0; track.style.scrollSnapType = ""; settle();
+      };
+      gliding = requestAnimationFrame(step);
     };
-    const settle = () => { const i = current(); if (i === 0 || i === all.length - 1) go(real(i) + 1, "instant"); };
+    ["wheel", "touchstart", "pointerdown"].forEach((ev) => track.addEventListener(ev, stopGlide, { passive: true }));   // el usuario manda
+    let aim = 1;                                 // tarjeta hacia la que va el deslizamiento
+    const go = (i, how) => {
+      aim = Math.max(0, Math.min(all.length - 1, i));
+      const c = all[aim];
+      const left = c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2;
+      if (how === "instant") { stopGlide(); track.scrollTo({ left, behavior: "instant" }); } else glide(left);
+    };
+    const settle = () => { if (gliding) return; const i = current(); if (i === 0 || i === all.length - 1) go(real(i) + 1, "instant"); };
     const sync = () => { idx.textContent = real(current()) + 1; };
-    prev.addEventListener("click", () => go(current() - 1));
-    next.addEventListener("click", () => go(current() + 1));
+    // Clics seguidos: cada uno avanza una tarjeta desde el destino, no desde donde va la animación. Si el destino
+    // es una copia, primero se pasa a la tarjeta real equivalente (misma imagen, no se nota) para poder seguir.
+    const nudge = (d) => {
+      if (!gliding) return go(current() + d);
+      if (aim === 0 || aim === all.length - 1) {
+        const r = real(aim) + 1;
+        track.scrollLeft += all[r].offsetLeft - all[aim].offsetLeft;
+        aim = r;
+      }
+      go(aim + d);
+    };
+    prev.addEventListener("click", () => nudge(-1));
+    next.addEventListener("click", () => nudge(1));
     let raf = 0, idle = 0;
     track.addEventListener("scroll", () => {
       cancelAnimationFrame(raf); raf = requestAnimationFrame(sync);
@@ -1072,7 +1104,7 @@ document.addEventListener("DOMContentLoaded", () => {
     viewBtns.forEach((b) => b.addEventListener("click", () => {
       if (!setView(b.dataset.view === "grid")) return;
       localStorage.setItem("projView", b.dataset.view);
-      track.animate(behavior === "auto" ? { opacity: [0, 1] } : { opacity: [0, 1], translate: ["0 10px", "0 0"] },
+      track.animate(calm ? { opacity: [0, 1] } : { opacity: [0, 1], translate: ["0 10px", "0 0"] },
         { duration: 280, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
     }));
     setView(localStorage.getItem("projView") === "grid");
