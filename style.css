@@ -1519,7 +1519,7 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
 .projects-grid {
   --slide: min(620px, 84vw);
   position: relative;
-  display: flex; gap: 0; align-items: flex-start;
+  display: flex; gap: 0; align-items: stretch;   /* todas las tarjetas del alto de la más alta (Roberto, 2026-12-08) */
   overflow-x: auto; overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   margin-inline: calc((100% - 100cqw) / 2 - var(--section-pad-x));
@@ -1528,6 +1528,10 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
 }
 .projects-grid::-webkit-scrollbar { display: none; }
 .projects-grid > .project-card { flex: 0 0 var(--slide); scroll-snap-align: center; scroll-snap-stop: always; }
+/* con el mismo alto, el enlace va al fondo de cada tarjeta y el espacio sobrante queda arriba de él, no repartido entre párrafos */
+.projects-grid .project-slide { flex-grow: 1; }
+.projects-grid .project-slide p { flex-grow: 0; }
+.projects-grid .project-slide .project-link { margin-top: auto; }
 .projects-grid > .project-card--featured { display: flex; grid-column: auto; }
 .projects-grid .project-card--featured .project-img-link img { min-height: 0; height: 260px; }
 .carousel-nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 0.75rem; }
