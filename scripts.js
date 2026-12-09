@@ -126,11 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "contact.form.ok": "Mensaje enviado. Te respondo pronto.",
       "contact.form.error": "No se pudo enviar. Escríbeme por LinkedIn o intenta de nuevo.",
       "intro.skip": "Saltar intro",
-      "intro.avail": "Disponible · presencial / híbrido",
-      "signal.s1": "ingesta",
-      "signal.s2": "transformación",
-      "signal.s3": "modelo",
-      "signal.s4": "servicio"
+      "intro.avail": "Disponible · presencial / híbrido"
     },
     en: {
       "nav.home": "Home", "nav.about": "About", "nav.experience": "Experience",
@@ -240,11 +236,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "contact.form.ok": "Message sent. I'll reply soon.",
       "contact.form.error": "Couldn't send. Message me on LinkedIn or try again.",
       "intro.skip": "Skip intro",
-      "intro.avail": "Available · on-site / hybrid",
-      "signal.s1": "ingest",
-      "signal.s2": "transform",
-      "signal.s3": "model",
-      "signal.s4": "serve"
+      "intro.avail": "Available · on-site / hybrid"
     },
     de: {
       "nav.home": "Start", "nav.about": "Über mich", "nav.experience": "Erfahrung",
@@ -354,11 +346,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "contact.form.ok": "Nachricht gesendet. Ich melde mich bald.",
       "contact.form.error": "Senden fehlgeschlagen. Schreib mir auf LinkedIn oder versuch es erneut.",
       "intro.skip": "Intro überspringen",
-      "intro.avail": "Verfügbar · vor Ort / hybrid",
-      "signal.s1": "Ingest",
-      "signal.s2": "Transformation",
-      "signal.s3": "Modell",
-      "signal.s4": "Serving"
+      "intro.avail": "Verfügbar · vor Ort / hybrid"
     },
     fr: {
       "nav.home": "Accueil", "nav.about": "À propos", "nav.experience": "Expérience",
@@ -468,11 +456,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "contact.form.ok": "Message envoyé. Je réponds bientôt.",
       "contact.form.error": "Échec de l'envoi. Écrivez-moi sur LinkedIn ou réessayez.",
       "intro.skip": "Passer l'intro",
-      "intro.avail": "Disponible · sur site / hybride",
-      "signal.s1": "ingestion",
-      "signal.s2": "transformation",
-      "signal.s3": "modèle",
-      "signal.s4": "service"
+      "intro.avail": "Disponible · sur site / hybride"
     }
   };
 
@@ -648,66 +632,112 @@ document.addEventListener("DOMContentLoaded", () => {
     a._t = setTimeout(() => a.classList.remove("done"), 2000);
   }));
 
-  // Señal del hero: entra con ruido, cada etapa del pipeline lo reduce y sale como predicciones.
-  // El puntero (solo ratón) cambia la frecuencia. Se pausa fuera de pantalla; con reduced-motion va más lenta y sin puntero.
-  const sig = document.getElementById("hero-signal");
-  if (sig) {
-    const ctx = sig.getContext("2d");
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const stages = [1, 0.55, 0.22, 0.03];
-    const nz = Array.from({ length: 6 }, () => ({ k: 0.06 + Math.random() * 0.2, w: 1 + Math.random() * 3, p: Math.random() * 6.28 }));
-    let W = 0, H = 0, t = 0, f = 1, tf = 1, rv = 0, running = false, visible = true, color = "";
-    const readColor = () => { color = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim(); };
-    const size = () => {
-      const r = sig.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
-      W = r.width; H = r.height; sig.width = W * d; sig.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+  // Hero: malla 3D de puntos que ondula (WebGL, sin librerías; Roberto pidió algo interactivo en el inicio, 2026-12-08).
+  // El puntero deja caer ondas que se cruzan, un clic o un toque suelta una más fuerte y la cámara se inclina un poco
+  // hacia el puntero. Sin interacción cae una onda sola cada pocos segundos. Se pausa fuera de pantalla; con
+  // reduced-motion va más lenta, sin ondas al mover ni cámara que siga al puntero (los clics sí responden).
+  (() => {
+    const cv = document.getElementById("hero-field"), hero = document.getElementById("home");
+    const gl = cv && cv.getContext("webgl", { premultipliedAlpha: false });
+    if (!gl || !hero) return;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, RN = 10;
+    const prog = gl.createProgram();
+    const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s); };
+    shader(gl.VERTEX_SHADER, `
+      attribute vec2 a; uniform mat4 m; uniform float t, ps, fade, hx, gain; uniform vec4 rp[${RN}]; varying float v;
+      void main() {
+        float y = 0.16 * sin(0.5 * a.x + 0.6 * t) * cos(0.4 * a.y + 0.45 * t) + 0.07 * sin(1.2 * a.x - 0.8 * t + 0.7 * a.y);
+        for (int i = 0; i < ${RN}; i++) {           // onda i: centro (x, z), instante en que cayó y amplitud
+          float age = t - rp[i].z, r = distance(a, rp[i].xy), f = 2.4 * age - r;
+          if (age > 0.0 && age < 9.0) y += rp[i].w * sin(2.6 * f) * smoothstep(0.0, 0.8, f) * exp(-0.5 * age) / (1.0 + 0.35 * r);
+        }
+        vec4 c = m * vec4(a.x, y, a.y, 1.0);
+        gl_Position = c;
+        gl_PointSize = max(1.0, ps * (1.0 + 0.8 * y) / c.w);
+        v = gain * fade * (1.0 - smoothstep(7.0, 24.0, c.w)) * (1.0 - smoothstep(0.7, 1.0, abs(a.x) / hx)) * (0.5 + 1.2 * clamp(y, 0.0, 0.45));
+      }`);
+    shader(gl.FRAGMENT_SHADER, `
+      precision mediump float; uniform vec3 col; varying float v;
+      void main() { vec2 d = gl_PointCoord - 0.5; if (dot(d, d) > 0.25) discard; gl_FragColor = vec4(col, v); }`);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog);
+    const U = {}; ["m", "t", "ps", "fade", "hx", "gain", "rp", "col"].forEach((k) => { U[k] = gl.getUniformLocation(prog, k); });
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    const loc = gl.getAttribLocation(prog, "a");
+    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+    // Cámara: perspectiva de 50° mirando la malla desde arriba; matrices en orden de columnas, como las pide WebGL.
+    const sub = (p, q) => [p[0] - q[0], p[1] - q[1], p[2] - q[2]], dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
+    const cross = (p, q) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
+    const unit = (p) => { const l = Math.hypot(...p); return p.map((c) => c / l); };
+    const TAN = Math.tan((50 * Math.PI) / 360);
+    let W = 1, H = 1, n = 0, hx = 16, eye = [0, 0, 0], bx = [1, 0, 0], by = [0, 1, 0], bz = [0, 0, 1];
+    const matrix = (cx, cy) => {
+      eye = [cx, 3.4 + cy, 6.5];
+      bz = unit(sub(eye, [cx * 0.4, 0, -6])); bx = unit(cross([0, 1, 0], bz)); by = cross(bz, bx);
+      const asp = W / H, near = 0.1, far = 60, k = 1 / TAN;
+      const P = [k / asp, 0, 0, 0, 0, k, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, (2 * far * near) / (near - far), 0];
+      const V = [bx[0], by[0], bz[0], 0, bx[1], by[1], bz[1], 0, bx[2], by[2], bz[2], 0, -dot(bx, eye), -dot(by, eye), -dot(bz, eye), 1];
+      const M = new Float32Array(16);
+      for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let q = 0; q < 4; q++) M[c * 4 + r] += P[q * 4 + r] * V[c * 4 + q];
+      return M;
     };
-    const draw = () => {
-      f += (tf - f) * 0.06;
-      ctx.clearRect(0, 0, W, H);
-      const mid = H * 0.55, amp = H * 0.16, end = W * 0.82, k = 0.012 * f;
-      ctx.beginPath();
-      for (let x = 0; x <= end * rv; x += 2) {
-        const u = (x / end) * 3, i = Math.min(3, Math.floor(u)), fr = u - i;
-        const n = i < 3 ? stages[i] + (stages[i + 1] - stages[i]) * Math.min(1, Math.max(0, (fr - 0.7) * 3.3)) : stages[3];
-        let e = 0; nz.forEach(q => { e += Math.sin(q.k * x + q.w * t * 3 + q.p); }); e /= 2.4;
-        const y = mid - amp * (Math.sin(k * x - t * 2) + 0.35 * Math.sin(2.1 * k * x - t * 2.8) + n * e);
-        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = color; ctx.lineWidth = 1.6; ctx.stroke();
-      ctx.fillStyle = color;
-      for (let q = 0; q < 8; q++) {
-        const pr = (t * 0.12 + q / 8) % 1, x = end + (W - end) * pr;
-        ctx.globalAlpha = (1 - pr) * Math.max(0, rv * 5 - 4); ctx.beginPath();
-        ctx.arc(x, mid - amp * Math.sin(k * x - t * 2) * (1 - pr), 2.5, 0, 6.28); ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-      const t2 = translations[document.documentElement.lang] || translations.es;
-      ctx.font = '500 11px "IBM Plex Mono", monospace'; ctx.textAlign = "center";
-      for (let s2 = 0; s2 < 4; s2++) {   // etapas del pipeline
-        ctx.globalAlpha = 0.4; if (s2) ctx.fillRect((end / 3) * s2, mid - amp * 2.2, 1, amp * 4.4);
-        ctx.globalAlpha = 0.85; if (W > 600) ctx.fillText(t2["signal.s" + (s2 + 1)], s2 < 3 ? (end / 3) * (s2 + 0.5) : end + (W - end) / 2, H - 10);
-      }
-      ctx.globalAlpha = 1;
+    // Del puntero al punto de la malla (plano y = 0) que tiene debajo; null si apunta por encima del horizonte.
+    const hit = (e) => {
+      const r = cv.getBoundingClientRect(), nx = ((e.clientX - r.left) / r.width) * 2 - 1, ny = 1 - ((e.clientY - r.top) / r.height) * 2;
+      const d = [0, 1, 2].map((i) => -bz[i] + nx * TAN * (W / H) * bx[i] + ny * TAN * by[i]);
+      return d[1] < -0.01 ? [eye[0] - (eye[1] / d[1]) * d[0], eye[2] - (eye[1] / d[1]) * d[2], nx, ny] : null;
+    };
+
+    const size = () => {
+      const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+      W = r.width || 1; H = r.height || 1; cv.width = W * dpr; cv.height = H * dpr; gl.viewport(0, 0, cv.width, cv.height);
+      hx = Math.min(16, Math.max(6, (9 * W) / H));   // ancho de la malla según la pantalla: 16 en 16:9, 6 en un móvil vertical
+      const cols = 160, rows = 110, pts = new Float32Array(cols * rows * 2);
+      for (let j = 0, k = 0; j < rows; j++) for (let i = 0; i < cols; i++) { pts[k++] = -hx + (2 * hx * i) / (cols - 1); pts[k++] = 3 - (23 * j) / (rows - 1); }
+      gl.bufferData(gl.ARRAY_BUFFER, pts, gl.STATIC_DRAW); n = cols * rows;
+      gl.uniform1f(U.ps, 19 * dpr); gl.uniform1f(U.hx, hx);
+    };
+    const color = () => {   // la tinta del tema; en oscuro los puntos necesitan más opacidad para verse igual
+      gl.uniform3fv(U.col, getComputedStyle(document.documentElement).getPropertyValue("--accent-rgb").split(",").map((c) => c / 255));
+      gl.uniform1f(U.gain, document.documentElement.dataset.theme === "light" ? 1.1 : 1.9);
+    };
+
+    const rp = new Float32Array(RN * 4).fill(-99);
+    let t = 0, ri = 0, fade = 0, cx = 0, cy = 0, tcx = 0, tcy = 0, last = null, lastIn = -9, lastIdle = 0, running = false, visible = true;
+    const drop = (x, z, amp) => { rp.set([x, z, t, amp], ri * 4); ri = (ri + 1) % RN; };
+    const frame = () => {
+      if (!document.documentElement.classList.contains("intro")) fade += (1 - fade) * 0.03;
+      if (!reduce && t - lastIn > 3.5 && t - lastIdle > 2.8) { lastIdle = t; drop((Math.random() - 0.5) * hx, -2 - Math.random() * 9, 0.35); }
+      cx += (tcx - cx) * 0.05; cy += (tcy - cy) * 0.05;
+      gl.uniformMatrix4fv(U.m, false, matrix(cx, cy));
+      gl.uniform1f(U.t, t); gl.uniform1f(U.fade, fade); gl.uniform4fv(U.rp, rp);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, n);
     };
     const loop = () => {
       if (!visible || document.hidden) { running = false; return; }
-      t += reduce ? 0.006 : 0.016; if (!document.documentElement.classList.contains("intro")) rv += (1 - rv) * 0.035; draw(); requestAnimationFrame(loop);
+      t += reduce ? 0.006 : 0.016; frame(); requestAnimationFrame(loop);
     };
     const start = () => { if (!running) { running = true; requestAnimationFrame(loop); } };
-    readColor(); size(); draw();
-    new ResizeObserver(() => { size(); draw(); }).observe(sig);
-    new MutationObserver(() => { readColor(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "lang"] });
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(sig);
-    document.addEventListener("visibilitychange", start);
-    const hero = document.getElementById("home");
-    if (hero && matchMedia("(pointer: fine)").matches && !reduce) {
-      hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); tf = 0.5 + ((e.clientX - r.left) / r.width) * 1.5; });
-      hero.addEventListener("pointerleave", () => { tf = 1; });
-    }
-    start();
-  }
 
+    hero.addEventListener("pointermove", (e) => {
+      const h = hit(e);
+      if (reduce || !h) return;
+      tcx = h[2] * 1.2; tcy = h[3] * 0.5; lastIn = t;
+      if (!last || (Math.hypot(h[0] - last[0], h[1] - last[1]) > 1.2 && t - last[2] > 0.12)) { drop(h[0], h[1], 0.22); last = [h[0], h[1], t]; }
+    });
+    hero.addEventListener("pointerdown", (e) => { const h = hit(e); if (h) { drop(h[0], h[1], 0.6); lastIn = t; } });
+    hero.addEventListener("pointerleave", () => { tcx = 0; tcy = 0; });
+
+    size(); color(); drop(0, -4, 0.45);
+    new ResizeObserver(size).observe(cv);
+    new MutationObserver(color).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(cv);
+    document.addEventListener("visibilitychange", start);
+    start();
+  })();
 
   // Métricas del caso destacado: cuentan hasta su valor real al entrar en pantalla (una vez).
   const dds = document.querySelectorAll(".proj-metrics dd");
