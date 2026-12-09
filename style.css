@@ -666,10 +666,10 @@ nav#main-nav ul {
   background: #fff;
   border: 1px solid rgba(39,36,29,0.08);
 }
-.cert-issuer-logo.ibm   { background: #1F70C1; }
+.cert-issuer-logo.ibm   { background: #fff; border: 1px solid rgba(39,36,29,0.08); }
 .cert-issuer-logo.umich { background: #00274C; }
 .cert-issuer-logo.ucal  { background: #003262; }
-.cert-issuer-logo.smf          { background: #8B0000; }
+.cert-issuer-logo.smf          { background: #fff; border: 1px solid rgba(39,36,29,0.08); padding: 3px; }
 .cert-issuer-logo.anthropic    { background: #CC785C; color: #fff; font-weight: 700; font-size: 0.7rem; }
 .cert-issuer-logo.codigofacilito { background: #1D1D2C; padding: 2px; }
 .cert-issuer-logo.platzi       { background: #1a1a2e; }
@@ -679,6 +679,11 @@ nav#main-nav ul {
 .cert-issuer-logo.linkedin     { background: #0A66C2; }
 .cert-issuer-logo.datacamp     { background: #05192D; padding: 4px; }
 .cert-issuer-logo.tecnm        { background: #fff; border: 1px solid rgba(39,36,29,0.08); padding: 3px; }
+.cert-issuer-logo img { object-fit: contain; }   /* logos oficiales en assets/logos (2026-12-09) */
+.cert-issuer-logo.ucal img { filter: invert(1); }   /* sello de la UC (negro) en blanco sobre su azul */
+.edu-logo { float: right; margin: 0 0 0.5rem 1rem; }
+/* Variantes de logo por tema (Pandas: marca blanca oficial en oscuro) */
+:root[data-theme="light"] .on-dark, :root:not([data-theme="light"]) .on-light { display: none; }
 
 .cert-list {
   list-style: none;
