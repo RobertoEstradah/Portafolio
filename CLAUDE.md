@@ -16,6 +16,8 @@ python -m http.server 8080
 
 There are no build steps, compilation, or dependency installation.
 
+**Cache-busting:** `index.html` links `style.css?v=<hash>` and `scripts.js?v=<hash>`. After changing either file run `python tools/bust.py` before committing (GitHub Pages caches assets 10 min; without it browsers mix new HTML with old CSS). `tools/qa.py` fails if the hash is stale.
+
 ## Architecture
 
 Everything lives in three root files:

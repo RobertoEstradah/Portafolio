@@ -114,6 +114,10 @@ def main():
                 print("    " + i)
         browser.close()
     srv.shutdown()
+    from bust import stale
+    if stale():
+        failed = True
+        print("ERR cache-busting: el ?v= de style.css/scripts.js en index.html no coincide; corre python tools/bust.py")
     print(f"\nCapturas: {OUT}")
     sys.exit(1 if failed else 0)
 
