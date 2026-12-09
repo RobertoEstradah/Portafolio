@@ -37,7 +37,8 @@
   --header-h: 70px;
   --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
 
-  --section-pad: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem);
+  --section-pad-x: clamp(1.5rem, 5vw, 4rem);
+  --section-pad: clamp(4rem, 8vw, 7rem) var(--section-pad-x);
   --max-w:       1024px;   /* un solo ancho centrado para cabecera, hero y secciones (Roberto, 2026-12-08) */
   --max-w-wide:  var(--max-w);
   --max-w-narrow: 800px;
@@ -1511,19 +1512,23 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
 @keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (max-width: 760px) { .pipe { height: auto; } }
 
-/* Proyectos: carrusel con foco. Scroll-snap nativo; la tarjeta central se ve completa y las laterales se atenúan. */
+/* Proyectos: carrusel tipo "spotlight" (Roberto, 2026-12-08). Scroll-snap nativo; la pista ocupa todo el ancho de la
+   pantalla (sale del contenedor con 100cqw de #proyectos), la tarjeta central a tamaño completo y las laterales más chicas
+   pero nítidas: sin desvanecido en el borde ni atenuación. */
+#proyectos { container-type: inline-size; }
 .projects-grid {
   --slide: min(620px, 84vw);
   position: relative;
-  display: flex; gap: 1.5rem; align-items: flex-start;
+  display: flex; gap: 0; align-items: flex-start;
   overflow-x: auto; overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  padding: 0.5rem calc(50% - var(--slide) / 2) 1.25rem;
+  margin-inline: calc((100% - 100cqw) / 2 - var(--section-pad-x));
+  padding: 0.5rem calc(50cqw + var(--section-pad-x) - var(--slide) / 2) 1.25rem;
   scrollbar-width: none;
-  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);   /* las laterales se desvanecen en el borde del contenedor */
 }
 .projects-grid::-webkit-scrollbar { display: none; }
-.projects-grid > .project-card { flex: 0 0 var(--slide); transform-origin: 50% 0; scroll-snap-align: center; scroll-snap-stop: always; }
+/* margen negativo: al encogerse las vecinas quedan a ~1rem de la central (las cajas se traslapan, lo visible no) */
+.projects-grid > .project-card { flex: 0 0 var(--slide); margin-inline: -1.1rem; transform-origin: 50% 0; scroll-snap-align: center; scroll-snap-stop: always; }
 .projects-grid > .project-card--featured { display: flex; grid-column: auto; }
 .projects-grid .project-card--featured .project-img-link img { min-height: 0; height: 260px; }
 .carousel-nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 0.75rem; }
@@ -1552,12 +1557,11 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
   .pipe-edge--focal { animation-range: cover 34% cover 44%; }
   .bar { animation: bar-grow linear both; animation-timeline: --pcard; animation-range: cover 36% cover 50%; }
   @media (prefers-reduced-motion: reduce) {
-    .projects-grid > .project-card { animation-name: spotlight-calm; }
     .pipe-node { animation-name: img-fade; }
   }
 }
-@keyframes spotlight { 0%, 100% { scale: 0.88; opacity: 0.45; } 50% { scale: 1; opacity: 1; } }
-@keyframes spotlight-calm { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+/* la escala la mueve el scroll del usuario, así que se queda también con reduced-motion */
+@keyframes spotlight { 0%, 100% { scale: 0.7; } 25%, 75% { scale: 0.84; } 50% { scale: 1; } }
 
 /* Selector de vista: carrusel o cuadrícula (Roberto, 2026-12-08). La flecha y el contador quedan al centro; el selector, a la derecha. */
 .proj-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-bottom: 0.75rem; }
@@ -1580,10 +1584,10 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
    Pipeline y barras se arman con el scroll vertical. */
 .view-grid .carousel-nav { visibility: hidden; }
 .view-grid .projects-grid {
-  display: grid; overflow: visible; padding: 0; mask-image: none; scroll-snap-type: none;
+  display: grid; gap: 1.5rem; overflow: visible; padding: 0; margin-inline: 0; scroll-snap-type: none;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.view-grid .projects-grid > .project-card { view-timeline: --pcard block; animation: none; }
+.view-grid .projects-grid > .project-card { view-timeline: --pcard block; animation: none; margin-inline: 0; }
 .view-grid .projects-grid > .project-card--featured { display: grid; grid-column: 1 / -1; }
 .view-grid .projects-grid > .project-card.is-ghost { display: none; }
 /* rangos de antes del carrusel: se arman al entrar en pantalla */
