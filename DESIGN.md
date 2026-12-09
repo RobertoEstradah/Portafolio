@@ -5,10 +5,10 @@ colors:
   signal-cyan: "#3FB6CF"
   signal-cyan-soft: "#7FD0E0"
   graphite-900: "#1F1E1C"
-  graphite-850: "#262523"
-  graphite-800: "#2B2A28"
-  graphite-750: "#333230"
-  graphite-line: "#3B3A38"
+  graphite-875: "#262523"
+  graphite-850: "#2B2A28"
+  graphite-825: "#333230"
+  graphite-800: "#3B3A38"
   graphite-50: "#F8F7F4"
   graphite-400: "#A3A19F"
   deep-teal: "#0F5F72"
@@ -87,22 +87,22 @@ components:
     rounded: "{rounded.lg}"
     padding: "0.5rem 1rem"
   tag:
-    backgroundColor: "{colors.graphite-800}"
+    backgroundColor: "{colors.graphite-850}"
     textColor: "{colors.graphite-400}"
     rounded: "{rounded.sm}"
     padding: "0.15rem 0.5rem"
     typography: "{typography.label}"
   project-card:
-    backgroundColor: "{colors.graphite-800}"
+    backgroundColor: "{colors.graphite-850}"
     textColor: "{colors.graphite-50}"
     rounded: "{rounded.lg}"
   exp-card:
-    backgroundColor: "{colors.graphite-800}"
+    backgroundColor: "{colors.graphite-850}"
     textColor: "{colors.graphite-50}"
     rounded: "{rounded.md}"
     padding: "24px 28px"
   input:
-    backgroundColor: "{colors.graphite-800}"
+    backgroundColor: "{colors.graphite-850}"
     textColor: "{colors.graphite-50}"
     rounded: "{rounded.md}"
     padding: "0.8rem 1rem"
@@ -136,13 +136,14 @@ Neutros cálidos de grafito o piedra con una única tinta fría para la señal.
 
 ### Neutral
 - **Graphite 900** (graphite-900): fondo del tema oscuro y de la intro; también el texto sobre el botón cian.
-- **Graphite 850** (graphite-850): fondo de secciones alternas.
-- **Graphite 800 / 750** (graphite-800, graphite-750): tarjetas y su hover.
-- **Graphite Line** (graphite-line): marcos, reglas y celdas apagadas en la intro.
+- **Graphite 875** (graphite-875): fondo de secciones alternas.
+- **Graphite 850 / 825** (graphite-850, graphite-825): tarjetas y su hover.
+- **Graphite 800** (graphite-800): marcos, reglas y celdas apagadas en la intro.
 - **Graphite 50** (graphite-50): texto principal en oscuro.
 - **Graphite 400** (graphite-400): texto secundario, etiquetas, lecturas de HUD.
-- **Stone 100 / 200 / 50** (stone-100, stone-200, stone-50): fondo, sección alterna y tarjeta del tema claro.
+- **Stone 200 / 100 / 50** (stone-200, stone-100, stone-50): fondo, sección alterna (Proyectos, pie y campos del formulario) y tarjeta del tema claro. El fondo es stone-200 desde el 2026-12-08, como en la tarjeta de paleta que eligió Roberto (antes era stone-100 y la alterna stone-200).
 - **Stone 900 / 700** (stone-900, stone-700): texto principal y secundario del tema claro.
+- **Escalas completas** (las de Roberto, 2026-12-08). Graphite: 50 #F8F7F4 · 100 #ECEBE8 · 200 #D9D7D4 · 300 #BFBDBB · 400 #A3A19F · 500 #878683 · 600 #6D6C69 · 700 #535250 · 800 #3B3A38 · 900 #1F1E1C. Stone: 50 #FBF6ED · 100 #EFEBE2 · 200 #DAD6CD · 300 #C1BDB5 · 400 #A5A199 · 500 #89867E · 600 #6F6B63 · 700 #56524B · 800 #3D3A33 · 900 #27241D. Graphite 875/850/825 son mezclas entre 900 y 800 para las capas elevadas del oscuro (800 puro se ve demasiado claro para una tarjeta); `--text-faint` (#959391 en oscuro, #615D56 en claro) queda entre dos pasos para cumplir AA sobre el fondo.
 - **Moss** (moss): solo estado de éxito (insignia "Actual", formulario enviado).
 
 ### Named Rules
@@ -183,7 +184,7 @@ El contenido largo se pliega con `<details>` (todas las herramientas, el resto d
 
 ## Elevation & Depth
 
-Plano por defecto con capas tonales: la profundidad viene del paso graphite-900 → 850 → 800 (o stone-100 → 200 → 50) y de un borde de 1px casi transparente. Las sombras son neutras, con desplazamiento vertical y desenfoque suave, y aparecen como respuesta a hover.
+Plano por defecto con capas tonales: la profundidad viene del paso graphite-900 → 875 → 850 (o stone-200 → 100 → 50) y de un borde de 1px casi transparente. Las sombras son neutras, con desplazamiento vertical y desenfoque suave, y aparecen como respuesta a hover.
 
 ### Shadow Vocabulary
 - **Card** (`0 1px 3px rgba(39,36,29,.5), 0 4px 20px rgba(39,36,29,.3)`): elevación ambiental de tarjetas en oscuro.
@@ -211,7 +212,7 @@ Esquinas generosas pero no infladas: 8px en tags y controles pequeños, 16px en 
 
 ### Cards / Containers
 - **Corner Style:** 24px en proyectos, 16px en experiencia.
-- **Background:** graphite-800 / stone-50.
+- **Background:** graphite-850 / stone-50.
 - **Border:** 1px a baja opacidad; la experiencia actual usa el borde completo en la tinta del tema (nunca solo el lado izquierdo).
 - **Internal Padding:** 24–40px fluido.
 

@@ -8,9 +8,9 @@
   --accent-rgb:    63,182,207;
   --bg-rgb:        31,30,28;
   --bg:            #1F1E1C;  /* graphite-900 */
-  --bg-2:          #262523;
-  --bg-card:       #2B2A28;
-  --bg-card-hover: #333230;
+  --bg-2:          #262523;  /* entre graphite-900 y 800 (875) */
+  --bg-card:       #2B2A28;  /* 850 */
+  --bg-card-hover: #333230;  /* 825 */
   --border:        rgba(248,247,244,0.08);
   --border-hover:  rgba(63,182,207,0.4);
   --text:          #F8F7F4;  /* graphite-50 */
@@ -45,14 +45,15 @@
 }
 
 [data-theme="light"] {
-  /* Paleta Stone (tema claro) */
+  /* Paleta Stone (tema claro): el fondo es stone-200, como la tarjeta de la paleta (Roberto, 2026-12-08); las capas
+     elevadas van hacia stone-50, igual que en oscuro van de graphite-900 hacia 800 */
   --accent:        #0F5F72;
   --accent-hover:  #0B4A59;
   --on-accent:     #FBF6ED;
   --accent-rgb:    15,95,114;
-  --bg-rgb:        239,235,226;
-  --bg:            #EFEBE2;  /* stone-100 */
-  --bg-2:          #DAD6CD;  /* stone-200 */
+  --bg-rgb:        218,214,205;
+  --bg:            #DAD6CD;  /* stone-200 */
+  --bg-2:          #EFEBE2;  /* stone-100 */
   --bg-card:       #FBF6ED;  /* stone-50 */
   --bg-card-hover: #F5F1E8;
   --border:        rgba(39,36,29,0.12);
