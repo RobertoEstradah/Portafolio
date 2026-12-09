@@ -1,23 +1,26 @@
 /* Portafolio de Roberto Estrada · paleta Graphite (oscuro) / Stone (claro) */
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  /* Paleta Graphite (tema oscuro) */
-  --accent:        #3FB6CF;
-  --accent-hover:  #7FD0E0;
-  --on-accent:     #1F1E1C;
-  --accent-rgb:    63,182,207;
+  /* Paleta Graphite (tema oscuro). Solo tonos de la escala, sin color (Roberto, 2026-12-08): la "tinta" de acción
+     es graphite-50 sobre graphite-900 y el botón principal va invertido */
+  --accent:        #F8F7F4;  /* graphite-50 */
+  --accent-hover:  #D9D7D4;  /* graphite-200 */
+  --on-accent:     #1F1E1C;  /* graphite-900 */
+  --accent-rgb:    248,247,244;
   --bg-rgb:        31,30,28;
   --bg:            #1F1E1C;  /* graphite-900 */
   --bg-2:          #262523;  /* entre graphite-900 y 800 (875) */
   --bg-card:       #2B2A28;  /* 850 */
   --bg-card-hover: #333230;  /* 825 */
   --border:        rgba(248,247,244,0.08);
-  --border-hover:  rgba(63,182,207,0.4);
+  --border-hover:  rgba(248,247,244,0.3);
   --text:          #F8F7F4;  /* graphite-50 */
   --text-muted:    #A3A19F;  /* graphite-400 */
   --text-faint:    #959391;
-  --color-success: #8FBF7A;
-  --success-rgb:   143,191,122;
+  --color-success: #F8F7F4;
+  --success-rgb:   248,247,244;
+  --tile:          #F8F7F4;  /* fondo claro de logos de terceros (graphite-50) */
+  --tile-ink:      #1F1E1C;
 
   --font-display: 'Schibsted Grotesk', system-ui, sans-serif;
   --font-body:    'Schibsted Grotesk', system-ui, sans-serif;
@@ -47,22 +50,24 @@
 [data-theme="light"] {
   /* Paleta Stone (tema claro): el fondo es stone-200, como la tarjeta de la paleta (Roberto, 2026-12-08); las capas
      elevadas van hacia stone-50, igual que en oscuro van de graphite-900 hacia 800 */
-  --accent:        #0F5F72;
-  --accent-hover:  #0B4A59;
-  --on-accent:     #FBF6ED;
-  --accent-rgb:    15,95,114;
+  --accent:        #27241D;  /* stone-900 */
+  --accent-hover:  #3D3A33;  /* stone-800 */
+  --on-accent:     #FBF6ED;  /* stone-50 */
+  --accent-rgb:    39,36,29;
   --bg-rgb:        218,214,205;
   --bg:            #DAD6CD;  /* stone-200 */
   --bg-2:          #EFEBE2;  /* stone-100 */
   --bg-card:       #FBF6ED;  /* stone-50 */
   --bg-card-hover: #F5F1E8;
   --border:        rgba(39,36,29,0.12);
-  --border-hover:  rgba(15,95,114,0.4);
+  --border-hover:  rgba(39,36,29,0.3);
   --text:          #27241D;  /* stone-900 */
   --text-muted:    #56524B;  /* stone-700 */
   --text-faint:    #615D56;
-  --color-success: #4E6B3A;
-  --success-rgb:   78,107,58;
+  --color-success: #27241D;
+  --success-rgb:   39,36,29;
+  --tile:          #FBF6ED;  /* stone-50 */
+  --tile-ink:      #27241D;
 
   --shadow-card:    0 1px 3px rgba(39,36,29,0.08), 0 4px 20px rgba(39,36,29,0.07);
   --shadow-glow:    0 10px 30px rgba(39,36,29,0.10);
@@ -513,10 +518,10 @@ nav#main-nav ul {
   filter: brightness(0) invert(1);
 }
 
-/* Power BI — convierte SVG negro a #F2C811 (amarillo oficial) */
-.skill-icon-powerbi {
-  filter: brightness(0) saturate(100%) invert(85%) sepia(80%) saturate(600%) hue-rotate(5deg) brightness(105%);
-}
+/* Íconos de skills en escala de grises: solo los tonos de la paleta, sin colores de marca (Roberto, 2026-12-08).
+   Power BI es negro de origen: en oscuro se invierte como los demás íconos negros. */
+.skill-icon { filter: grayscale(1); }
+[data-theme="dark"] .skill-icon-powerbi { filter: brightness(0) invert(1); }
 
 
 .exp-timeline {
@@ -555,7 +560,8 @@ nav#main-nav ul {
   border-radius: var(--radius-sm);
   margin-left: auto;
   flex-shrink: 0;
-  background: #fff;
+  background: var(--tile);
+  filter: grayscale(1);
   padding: 3px;
 }
 
@@ -653,30 +659,16 @@ nav#main-nav ul {
   display: flex; align-items: center; justify-content: center;
   font-size: 0.7rem; font-weight: 800;
   letter-spacing: 0.03em;
-  color: #fff;
   flex-shrink: 0;
+  /* todas iguales: ficha clara de la paleta y el logo en tinta o en grises (Roberto, 2026-12-08: solo la paleta) */
+  background: var(--tile);
+  color: var(--tile-ink);
+  border: 1px solid var(--border);
 }
-.cert-issuer-logo.google {
-  background: #fff;
-  border: 1px solid rgba(39,36,29,0.1);
-}
-.cert-issuer-logo.microsoft {
-  background: #fff;
-  border: 1px solid rgba(39,36,29,0.08);
-}
-.cert-issuer-logo.ibm   { background: #1F70C1; }
-.cert-issuer-logo.umich { background: #00274C; }
-.cert-issuer-logo.ucal  { background: #003262; }
-.cert-issuer-logo.smf          { background: #8B0000; }
-.cert-issuer-logo.anthropic    { background: #CC785C; color: #fff; font-weight: 700; font-size: 0.7rem; }
-.cert-issuer-logo.codigofacilito { background: #1D1D2C; padding: 2px; }
-.cert-issuer-logo.platzi       { background: #1a1a2e; }
-.cert-issuer-logo.rpc          { background: #fff; border: 1px solid rgba(39,36,29,0.08); padding: 4px; }
-.cert-issuer-logo.carlosslim   { background: #fff; border: 1px solid rgba(39,36,29,0.08); padding: 4px; }
-.cert-issuer-logo.certiprof    { background: #fff; border: 1px solid rgba(39,36,29,0.08); padding: 4px; }
-.cert-issuer-logo.linkedin     { background: #0A66C2; }
-.cert-issuer-logo.datacamp     { background: #05192D; padding: 4px; }
-.cert-issuer-logo.tecnm        { background: #fff; border: 1px solid rgba(39,36,29,0.08); padding: 3px; }
+.cert-issuer-logo img { filter: grayscale(1); }
+.cert-issuer-logo.codigofacilito { padding: 2px; }
+.cert-issuer-logo.rpc, .cert-issuer-logo.carlosslim, .cert-issuer-logo.certiprof, .cert-issuer-logo.datacamp { padding: 4px; }
+.cert-issuer-logo.tecnm { padding: 3px; }
 
 .cert-list {
   list-style: none;
@@ -772,7 +764,7 @@ nav#main-nav ul {
 }
 .project-card:hover .project-overlay { background: rgba(var(--bg-rgb),0.3); }
 .project-overlay span {
-  color: #fff;
+  color: var(--text);
   font-size: 0.85rem;
   font-weight: 600;
   opacity: 0;
@@ -1204,7 +1196,7 @@ footer {
   margin: 0; padding: 1.2rem; overflow-x: auto; font-family: var(--font-mono);
   font-size: 0.8rem; line-height: 1.65; color: var(--text);
 }
-.profile-config .k { color: var(--accent); }
+.profile-config .k { color: var(--text-muted); }
 .profile-config .c { color: var(--text-faint); }
 .copy-config {
   position: absolute; top: 0.7rem; right: 0.7rem; padding: 0.35rem 0.7rem; font: 500 0.75rem var(--font-body);
@@ -1467,7 +1459,7 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
   background: transparent; border: 1px solid #3B3A38; border-radius: 999px; padding: 0.6rem 1rem; cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
-.intro-skip:hover, .intro-skip:focus-visible { border-color: #3FB6CF; color: #3FB6CF; outline: none; }
+.intro-skip:hover, .intro-skip:focus-visible { border-color: #F8F7F4; color: #F8F7F4; outline: none; }
 @keyframes img-fade { from { opacity: 0; } to { opacity: 1; } }
 
 /* Vuelos: diagrama del pipeline en SVG (se dibuja con el scroll) */
@@ -1722,13 +1714,13 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
   border: 1px solid var(--border); border-radius: var(--radius-md);
 }
 /* ponytail: la barra de OSM (1–2 líneas) se recorta dejando el iframe 44px más alto que el marco */
-.contact-map iframe { display: block; width: 100%; height: calc(100% + 44px); border: 0; filter: grayscale(0.45) sepia(0.08); }
+.contact-map iframe { display: block; width: 100%; height: calc(100% + 44px); border: 0; filter: grayscale(1) sepia(0.08); }
 .map-credit {
   position: absolute; right: 0.4rem; bottom: 0.4rem; padding: 0.1rem 0.4rem; border-radius: 4px;
   font-size: 0.68rem; color: var(--text-muted); background: var(--bg-card);
 }
 .map-credit:hover { color: var(--text); }
-:root:not([data-theme="light"]) .contact-map iframe { filter: invert(0.9) hue-rotate(180deg) grayscale(0.35) brightness(0.95); }
+:root:not([data-theme="light"]) .contact-map iframe { filter: invert(0.9) grayscale(1) brightness(0.95); }
 
 /* Escritorio al 90 % (Roberto prefiere cómo se ve con el zoom del navegador al 90 %, 2026-12-08).
    Textos y espacios en rem bajan con la raíz; lo que está en px se ajusta aquí a mano (×0.9).

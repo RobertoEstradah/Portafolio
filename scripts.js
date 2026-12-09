@@ -700,9 +700,9 @@ document.addEventListener("DOMContentLoaded", () => {
       gl.bufferData(gl.ARRAY_BUFFER, pts, gl.STATIC_DRAW); n = cols * rows;
       gl.uniform1f(U.ps, 19 * dpr); gl.uniform1f(U.hx, hx);
     };
-    const color = () => {   // la tinta del tema; en oscuro los puntos necesitan más opacidad para verse igual
+    const color = () => {   // la tinta del tema (graphite-50 o stone-900) con una opacidad que no compita con el texto
       gl.uniform3fv(U.col, getComputedStyle(document.documentElement).getPropertyValue("--accent-rgb").split(",").map((c) => c / 255));
-      gl.uniform1f(U.gain, document.documentElement.dataset.theme === "light" ? 1.1 : 1.9);
+      gl.uniform1f(U.gain, document.documentElement.dataset.theme === "light" ? 0.85 : 1.15);
     };
 
     const rp = new Float32Array(RN * 4).fill(-99);
@@ -768,7 +768,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const cv = intro.querySelector("canvas"), c = cv.getContext("2d");
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const T = translations[localStorage.getItem("lang") || "es"] || translations.es;
-    const BG = "#1F1E1C", BG2 = "#262523", FG = "#F8F7F4", MU = "#A3A19F", AC = "#3FB6CF", LN = "#3B3A38";
+    const BG = "#1F1E1C", BG2 = "#262523", FG = "#F8F7F4", MU = "#A3A19F", AC = "#F8F7F4", LN = "#3B3A38";
     const CUTS = [0, 800, 1600, 2500, 3900];   // inicio de cada escena y fin del reel (ms)
     const rnd = Array.from({ length: 512 }, () => Math.random());
     const eo = (k) => 1 - Math.pow(2, -10 * Math.min(1, Math.max(0, k)));   // ease-out expo
@@ -806,7 +806,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (a <= 0) continue;
         const q = rnd[(i * 37 + j * 101 + tick * 13) % 512], s = cell * 0.62 * (0.5 + 0.5 * a);
         c.globalAlpha = a;
-        c.fillStyle = q > 0.9 ? AC : q > 0.85 ? FG : "#34332F";
+        c.fillStyle = q > 0.9 ? AC : q > 0.85 ? FG : "#333230";
         c.beginPath(); c.roundRect(ox + i * cell + (cell - s) / 2, oy + j * cell + (cell - s) / 2, s, s, s * 0.22); c.fill();
       }
       c.globalAlpha = 1;
