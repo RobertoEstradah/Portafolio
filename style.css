@@ -1698,8 +1698,7 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
   display: flex; align-items: center; gap: 0.6rem; white-space: nowrap;
   font: 500 0.75rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
 }
-.stack-list img { width: 20px; height: 20px; filter: brightness(0) invert(0.33); } /* silueta ≈ --text-muted */
-:root:not([data-theme="light"]) .stack-list img { filter: brightness(0) invert(0.63); }
+.stack-list img { width: 20px; height: 20px; }   /* logos con sus colores de marca (Roberto, 2026-12-09; antes siluetas grises) */
 .stack-toggle {
   position: absolute; right: 0.75rem; top: 50%; translate: 0 -50%; width: 32px; height: 32px; display: grid; place-items: center;
   border: 1px solid var(--border); border-radius: 50%; background: var(--bg); color: var(--text-muted); cursor: pointer;
