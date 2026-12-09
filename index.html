@@ -260,7 +260,7 @@
               <div class="project-tags"><span>PySpark</span><span>Spark SQL</span><span>Data Quality</span><span>Spark ML</span></div>
               <h3 data-i18n="proj.flights.title">Pipeline de 2.7 M de vuelos con PySpark</h3>
               <div class="project-slide">
-                <p data-i18n="proj.flights.desc">Procesamiento con Spark de 2,702,218 registros de vuelos: auditoría de esquema, nulos y duplicados (5,561 filas eliminadas), datos por etapas (crudo → limpio → variables) y un pipeline de Spark ML que entrena con 2.16 M de filas para predecir retrasos de más de 15 minutos.</p>
+                <p data-i18n="proj.flights.desc">Procesamiento con Spark de 2,702,218 registros de vuelos: auditoría de esquema, nulos y duplicados (5,561 filas eliminadas), datos por etapas (crudo → limpio y etiquetado) y un pipeline de Spark ML que entrena con 2.16 M de filas para predecir retrasos de más de 15 minutos.</p>
                 <figure class="proj-bars">
                   <figcaption data-i18n="bars.cap">En test (539,176 filas): modelo base (gris) → con validación cruzada (color)</figcaption>
                   <div class="bar-row"><span class="bar-k">F1</span><span class="bar-track"><span class="bar" style="--v:.214"></span><span class="bar bar--cv" style="--v:.769"></span></span><span class="bar-v">0.21 → 0.77</span></div>
@@ -273,17 +273,17 @@
             </div>
           </article>
           <article class="project-card">
-            <a href="https://github.com/RobertoEstradah/pinn_speckle" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-label="Simulación de Speckle Óptico con PINNs (abre en nueva pestaña)">
-              <img src="assets/Proyects/pinn-helmholtz-error.jpg" alt="Mapa del error de intensidad de la PINN frente a la solución exacta, L2 de 0.269%" loading="lazy"/>
+            <a href="https://github.com/RobertoEstradah/pinn_speckle" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-label="PINNs para la ecuación de Helmholtz (abre en nueva pestaña)">
+              <img src="assets/Proyects/pinn-helmholtz-error.jpg" alt="Mapa del error de intensidad de la PINN frente a la solución analítica en 2D (semilla 42, escala logarítmica)" loading="lazy"/>
               <div class="project-overlay">
                 <span data-i18n="proj.gh">Ver en GitHub →</span>
               </div>
             </a>
             <div class="project-body">
               <div class="project-tags"><span>PINNs</span><span>PyTorch</span><span>Física</span></div>
-              <h3 data-i18n="proj.pinn.title">Simulación de Speckle Óptico con PINNs</h3>
+              <h3 data-i18n="proj.pinn.title">PINNs para la ecuación de Helmholtz</h3>
               <div class="project-slide">
-                <p data-i18n="proj.pinn.desc">Tesis de Maestría: red SIREN en PyTorch que resuelve la ecuación de Helmholtz para simular moteado óptico, con error L2 &lt; 5% y pipeline reproducible con optimizador Adam + L-BFGS.</p>
+                <p data-i18n="proj.pinn.desc">Tesis de maestría (en curso): PINN tipo SIREN en PyTorch que resuelve la ecuación de Helmholtz en 1D y 2D. Error L2 relativo medio de 0.0009% a 0.02% frente a la solución analítica (criterio: &lt; 5%), con cinco semillas por caso y 370 corridas de ablación. La propagación de speckle se publicará después.</p>
                 <figure class="speckle" hidden>
                   <canvas aria-hidden="true"></canvas>
                   <figcaption data-i18n="speckle.cap">Speckle en vivo: interferencia de 24 ondas con fase aleatoria, calculada en tu navegador con WebGL.</figcaption>
@@ -302,7 +302,7 @@
               </div>
             </a>
             <div class="project-body">
-              <div class="project-tags"><span>XGBoost</span><span>Monte Carlo</span><span>Flask</span></div>
+              <div class="project-tags"><span>XGBoost</span><span>Monte Carlo</span><span>FastAPI</span></div>
               <h3 data-i18n="proj.churn.title">Predictor de Rotación de Personal</h3>
               <div class="project-slide">
                 <p data-i18n="proj.churn.desc">App web que estima el riesgo de renuncia de cada empleado en los próximos 90 días con XGBoost y 10,000 simulaciones Monte Carlo por persona. Panel multiempresa con importación desde CSV.</p>
@@ -469,7 +469,7 @@
 <span class="k">evidence</span>:
   <span class="k">flights_spark</span>:  2.7M vuelos · auditoría de calidad · Spark ML
   <span class="k">credit_scoring</span>: 307K solicitudes · FastAPI + Docker + CI
-  <span class="k">pinn_thesis</span>:    error L2 &lt; 5%
+  <span class="k">pinn_thesis</span>:    Helmholtz 1D/2D · error L2 medio 0.0009–0.02%
 <span class="k">contact</span>: linkedin.com/in/roberto-estradah</code></pre>
           </div>
         </details>
@@ -1030,7 +1030,7 @@
     </div>
   </footer>
 
-  <script src="scripts.js?v=9b1c4f2f" defer></script>
+  <script src="scripts.js?v=e6864569" defer></script>
   <script data-goatcounter="https://robertoestradah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
