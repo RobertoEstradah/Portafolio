@@ -114,7 +114,7 @@ components:
 
 **Creative North Star: "El cuaderno de laboratorio"**
 
-El sitio se lee como el cuaderno de un físico que se volvió ingeniero de datos: superficies sobrias en grafito o piedra, una sola tinta cian para lo que es señal y números medidos en monoespaciada. La decoración no existe por sí misma; lo que se mueve o brilla es un dato, una ecuación o una etapa del pipeline (la señal del hero que pasa de ruido a predicción, la pelota con g = 9.81 de la intro, las métricas que cuentan hasta su valor real).
+El sitio se lee como el cuaderno de un físico que se volvió ingeniero de datos: superficies sobrias en grafito o piedra, una sola tinta cian para lo que es señal y números medidos en monoespaciada. La decoración no existe por sí misma; lo que se mueve o brilla es un dato, una ecuación o una etapa del pipeline (la pelota con g = 9.81 de la intro, las métricas que cuentan hasta su valor real).
 
 La densidad es de portafolio: mucho aire entre secciones, contenido agrupado de forma compacta dentro de cada tarjeta. La evidencia va antes que el adjetivo: un proyecto se presenta con su métrica (AUC 0.7729, 307,511 solicitudes) y una imagen real del trabajo, nunca con un icono genérico.
 
@@ -223,8 +223,8 @@ Esquinas generosas pero no infladas: 8px en tags y controles pequeños, 16px en 
 ### Navigation
 - Cabecera fija de 70px, enlaces a 0.875rem/500; el enlace activo toma la tinta del tema. En móvil, menú de hamburguesa. Selector de tema y de idioma (es/en/de/fr) a la derecha.
 
-### Signal (signature)
-Canvas bajo el hero: una onda que entra con ruido y se limpia en cuatro etapas del pipeline (ingesta, transformación, modelo, servicio) hasta salir como puntos de predicción. Se dibuja de izquierda a derecha al llegar, el puntero cambia su frecuencia y se pausa fuera de pantalla.
+### Hero 3D (signature)
+Desde el 2026-12-08 (Roberto pidió algo interactivo en el inicio, "interesante para un portafolio de tecnología"): una malla 3D de puntos en perspectiva cubre todo el hero, detrás del contenido (WebGL sin librerías, `#hero-field`, 160×110 puntos). Ondula sola y el puntero deja caer ondas que se cruzan; un clic o un toque suelta una más fuerte y la cámara se inclina un poco hacia el puntero. Sin interacción cae una onda sola cada ~3 s. Los puntos usan la tinta del tema (más opacos en oscuro), se desvanecen con la distancia y en los bordes, y los botones con borde del hero llevan el fondo de la página para que no se vean puntos a través del texto. Se pausa fuera de pantalla, aparece al cerrarse la intro y, sin WebGL, no se dibuja nada. Reemplaza a la señal de ruido → pipeline → predicción.
 
 ### Intro reel (signature)
 Reel de ~4 s en cuatro cortes (cuadrícula de datos → bandas de stack → tiro con rebote g = 9.81 → título) dentro de un marco tipo letterbox con HUD en mono. Siempre en Graphite. Solo la primera visita de la sesión, nunca con un enlace a sección ni con reduced-motion; un clic, una tecla o "Saltar intro" la cierran con una barrida hacia arriba.
@@ -235,13 +235,13 @@ Reel de ~4 s en cuatro cortes (cuadrícula de datos → bandas de stack → tiro
 - Dentro del carrusel las animaciones de proyecto se ligan a la posición horizontal de la tarjeta (`view-timeline: --pcard inline`, `cover 50%` = centrada): el pipeline de vuelos se arma y las barras crecen al llegar al centro. Las imágenes ya no se revelan con `clip-path` dentro del carrusel.
 - Micro-interacciones en controles (ease-out `cubic-bezier(0.23,1,0.32,1)`, ≤ 0.3s): tema sol ↔ luna (mordida en el núcleo y rayos que giran), menú ☰ → ✕, "Copiar" → "✓ Copiado", enviar avión → spinner → check (o un leve vaivén si falla), "Descargar CV" flecha → check. Solo `transform`, `opacity` y trazo.
 - Evidencia animada, siempre con datos reales: el diagrama del pipeline de vuelos es SVG en línea y se dibuja con el scroll (`animation-timeline: --pcard`); las barras base → validación cruzada crecen al entrar (`view()`). Con reduced-motion se mantienen el trazo y las barras, y las cajas solo se funden.
-- Física como ilustración: speckle en vivo en la tarjeta de PINN (WebGL, 24 ondas con fase aleatoria, una sola tinta sobre `--bg-card`). Se pausa fuera de pantalla, va más lento con reduced-motion (como la señal del hero) y se oculta si no hay WebGL. Nunca como fondo decorativo.
+- Física como ilustración: speckle en vivo en la tarjeta de PINN (WebGL, 24 ondas con fase aleatoria, una sola tinta sobre `--bg-card`). Se pausa fuera de pantalla, va más lento con reduced-motion (como la malla del hero) y se oculta si no hay WebGL. Nunca como fondo decorativo.
 - Experiencia como línea de tiempo (2026-12-08): el marcador persigue el centro de la pantalla con un lerp (scripts.js) y se estira como una gota cuando va rápido. La tinta del riel lo sigue más lenta, como un líquido que baja, y cada nodo se enciende con un pulso (escala y anillo) cuando la tinta lo alcanza. Las tarjetas suben 14px y se funden al entrar (`view-timeline: --expc`). En modo suave el seguimiento es más rápido, el pulso más corto y las tarjetas solo se funden.
 - Cinta de tecnologías entre el hero y Proyectos: lista duplicada que avanza en bucle (`translate: -50%`, 60 s, lineal). Los íconos son siluetas del color de `--text-muted`. Se pausa con hover y con el botón ⏸ (WCAG 2.2.2). Con reduced-motion sigue corriendo a mitad de velocidad (120 s), con el mismo botón: Roberto pidió que se moviera.
 - Mapa en Contacto: iframe de OpenStreetMap (sin cookies, sin clave), con solo la ciudad. En oscuro se invierte con `filter`. Nunca la ubicación exacta. La barra de OSM se recorta (el iframe mide 44px más que su marco) y en su lugar va un crédito propio, «© OpenStreetMap», que la licencia ODbL exige.
 - Hero: el nombre va en una sola línea cuando cabe (`text-wrap: balance` lo parte en dos en móvil), con la foto a 360px como máximo. La etiqueta de la foto dice solo los roles: «Data Engineer | MLOps | Technology Mentor» (Roberto, 2026-12-08), sin «busco rol».
 - QA antes de publicar: `python tools/qa.py` (escritorio/móvil, oscuro/claro, reduced-motion: consola, imágenes, scroll lateral, contraste WCAG y foco).
-- Con `prefers-reduced-motion: reduce` todo sigue en una versión suave (transiciones de 0.15s, señal más lenta, intro con fundido).
+- Con `prefers-reduced-motion: reduce` todo sigue en una versión suave (transiciones de 0.15s, malla del hero más lenta y solo con ondas al hacer clic, intro con fundido).
 
 ## Do's and Don'ts
 
