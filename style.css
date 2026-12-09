@@ -1601,6 +1601,12 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
 .view-grid .projects-grid > .project-card { view-timeline: --pcard block; animation: none; }
 .view-grid .projects-grid > .project-card--featured { display: grid; grid-column: 1 / -1; }
 .view-grid .projects-grid > .project-card.is-ghost { display: none; }
+/* Si la última tarjeta queda sola en su fila (número par de proyectos), se centra con el ancho de una columna */
+@media (min-width: 761px) {
+  .view-grid .projects-grid > .project-card:nth-child(even of :not(.is-ghost)):nth-last-child(1 of :not(.is-ghost)) {
+    grid-column: 1 / -1; justify-self: center; width: calc((100% - 1.5rem) / 2);
+  }
+}
 /* rangos de antes del carrusel: se arman al entrar en pantalla */
 .view-grid .pipe-node:nth-of-type(1) { animation-range: entry 0% entry 45%; }
 .view-grid .pipe-node:nth-of-type(2) { animation-range: entry 30% entry 75%; }
