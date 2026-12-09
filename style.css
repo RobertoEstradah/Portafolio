@@ -19,8 +19,6 @@
   --text-faint:    #959391;
   --color-success: #F8F7F4;
   --success-rgb:   248,247,244;
-  --tile:          #F8F7F4;  /* fondo claro de logos de terceros (graphite-50) */
-  --tile-ink:      #1F1E1C;
 
   --font-display: 'Schibsted Grotesk', system-ui, sans-serif;
   --font-body:    'Schibsted Grotesk', system-ui, sans-serif;
@@ -66,8 +64,6 @@
   --text-faint:    #615D56;
   --color-success: #27241D;
   --success-rgb:   39,36,29;
-  --tile:          #FBF6ED;  /* stone-50 */
-  --tile-ink:      #27241D;
 
   --shadow-card:    0 1px 3px rgba(39,36,29,0.08), 0 4px 20px rgba(39,36,29,0.07);
   --shadow-glow:    0 10px 30px rgba(39,36,29,0.10);
@@ -518,10 +514,11 @@ nav#main-nav ul {
   filter: brightness(0) invert(1);
 }
 
-/* Íconos de skills en escala de grises: solo los tonos de la paleta, sin colores de marca (Roberto, 2026-12-08).
-   Power BI es negro de origen: en oscuro se invierte como los demás íconos negros. */
-.skill-icon { filter: grayscale(1); }
-[data-theme="dark"] .skill-icon-powerbi { filter: brightness(0) invert(1); }
+/* Logos de marca y mapa conservan sus colores; la paleta es solo para la interfaz (Roberto, 2026-12-09).
+   Power BI — convierte SVG negro a #F2C811 (amarillo oficial) */
+.skill-icon-powerbi {
+  filter: brightness(0) saturate(100%) invert(85%) sepia(80%) saturate(600%) hue-rotate(5deg) brightness(105%);
+}
 
 
 .exp-timeline {
@@ -560,8 +557,7 @@ nav#main-nav ul {
   border-radius: var(--radius-sm);
   margin-left: auto;
   flex-shrink: 0;
-  background: var(--tile);
-  filter: grayscale(1);
+  background: #fff;
   padding: 3px;
 }
 
@@ -659,16 +655,30 @@ nav#main-nav ul {
   display: flex; align-items: center; justify-content: center;
   font-size: 0.7rem; font-weight: 800;
   letter-spacing: 0.03em;
+  color: #fff;
   flex-shrink: 0;
-  /* todas iguales: ficha clara de la paleta y el logo en tinta o en grises (Roberto, 2026-12-08: solo la paleta) */
-  background: var(--tile);
-  color: var(--tile-ink);
-  border: 1px solid var(--border);
 }
-.cert-issuer-logo img { filter: grayscale(1); }
-.cert-issuer-logo.codigofacilito { padding: 2px; }
-.cert-issuer-logo.rpc, .cert-issuer-logo.carlosslim, .cert-issuer-logo.certiprof, .cert-issuer-logo.datacamp { padding: 4px; }
-.cert-issuer-logo.tecnm { padding: 3px; }
+.cert-issuer-logo.google {
+  background: #fff;
+  border: 1px solid rgba(39,36,29,0.1);
+}
+.cert-issuer-logo.microsoft {
+  background: #fff;
+  border: 1px solid rgba(39,36,29,0.08);
+}
+.cert-issuer-logo.ibm   { background: #1F70C1; }
+.cert-issuer-logo.umich { background: #00274C; }
+.cert-issuer-logo.ucal  { background: #003262; }
+.cert-issuer-logo.smf          { background: #8B0000; }
+.cert-issuer-logo.anthropic    { background: #CC785C; color: #fff; font-weight: 700; font-size: 0.7rem; }
+.cert-issuer-logo.codigofacilito { background: #1D1D2C; padding: 2px; }
+.cert-issuer-logo.platzi       { background: #1a1a2e; }
+.cert-issuer-logo.rpc          { background: #fff; border: 1px solid rgba(39,36,29,0.08); padding: 4px; }
+.cert-issuer-logo.carlosslim   { background: #fff; border: 1px solid rgba(39,36,29,0.08); padding: 4px; }
+.cert-issuer-logo.certiprof    { background: #fff; border: 1px solid rgba(39,36,29,0.08); padding: 4px; }
+.cert-issuer-logo.linkedin     { background: #0A66C2; }
+.cert-issuer-logo.datacamp     { background: #05192D; padding: 4px; }
+.cert-issuer-logo.tecnm        { background: #fff; border: 1px solid rgba(39,36,29,0.08); padding: 3px; }
 
 .cert-list {
   list-style: none;
@@ -1714,13 +1724,14 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
   border: 1px solid var(--border); border-radius: var(--radius-md);
 }
 /* ponytail: la barra de OSM (1–2 líneas) se recorta dejando el iframe 44px más alto que el marco */
-.contact-map iframe { display: block; width: 100%; height: calc(100% + 44px); border: 0; filter: grayscale(1) sepia(0.08); }
+.contact-map iframe { display: block; width: 100%; height: calc(100% + 44px); border: 0; }
 .map-credit {
   position: absolute; right: 0.4rem; bottom: 0.4rem; padding: 0.1rem 0.4rem; border-radius: 4px;
   font-size: 0.68rem; color: var(--text-muted); background: var(--bg-card);
 }
 .map-credit:hover { color: var(--text); }
-:root:not([data-theme="light"]) .contact-map iframe { filter: invert(0.9) grayscale(1) brightness(0.95); }
+/* el mapa conserva sus colores (Roberto, 2026-12-09); en oscuro solo se invierte la luz: hue-rotate devuelve los tonos */
+:root:not([data-theme="light"]) .contact-map iframe { filter: invert(0.9) hue-rotate(180deg) brightness(0.95); }
 
 /* Escritorio al 90 % (Roberto prefiere cómo se ve con el zoom del navegador al 90 %, 2026-12-08).
    Textos y espacios en rem bajan con la raíz; lo que está en px se ajusta aquí a mano (×0.9).

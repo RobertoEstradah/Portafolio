@@ -41,7 +41,7 @@ The full visual system (palette, type, motion, rules) lives in [DESIGN.md](DESIG
 
 Key variables defined in `:root` (and overridden in `[data-theme="light"]`):
 
-- `--accent` — the action ink, taken from the theme's own scale: graphite-50 (#F8F7F4) in dark, stone-900 (#27241D) in light. No hue anywhere: each theme uses only its palette (Graphite / Stone); third-party logos go grayscale.
+- `--accent` — the action ink, taken from the theme's own scale: graphite-50 (#F8F7F4) in dark, stone-900 (#27241D) in light. No hue in the UI: each theme uses only its palette (Graphite / Stone). Brand logos (Google, Microsoft, LinkedIn, GitHub, skills, certs) and the contact map keep their own colors.
 - `--bg-primary` / `--bg-secondary` / `--bg-tertiary` — layered backgrounds.
 - `--text-primary` / `--text-secondary` / `--text-muted` — text hierarchy.
 - Spacing via `clamp()` for fluid responsive sizing.
