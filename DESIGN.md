@@ -111,21 +111,21 @@ components:
 
 **Creative North Star: "El cuaderno de laboratorio"**
 
-El sitio se lee como el cuaderno de un físico que se volvió ingeniero de datos: superficies sobrias en grafito o piedra, ningún color fuera de esa escala (la tinta de acción es su tono más contrastado) y números medidos en monoespaciada. La decoración no existe por sí misma; lo que se mueve o brilla es un dato, una ecuación o una etapa del pipeline (la pelota con g = 9.81 de la intro, las métricas que cuentan hasta su valor real).
+El sitio se lee como el cuaderno de un físico que se volvió ingeniero de datos: superficies sobrias en grafito o piedra, ningún color de interfaz fuera de esa escala (la tinta de acción es su tono más contrastado; los logos de marca y el mapa conservan sus colores) y números medidos en monoespaciada. La decoración no existe por sí misma; lo que se mueve o brilla es un dato, una ecuación o una etapa del pipeline (la pelota con g = 9.81 de la intro, las métricas que cuentan hasta su valor real).
 
 La densidad es de portafolio: mucho aire entre secciones, contenido agrupado de forma compacta dentro de cada tarjeta. La evidencia va antes que el adjetivo: un proyecto se presenta con su métrica (AUC 0.7729, 307,511 solicitudes) y una imagen real del trabajo, nunca con un icono genérico.
 
 El sitio tiene dos temas con el mismo carácter: **Graphite** (oscuro, por defecto en la intro) y **Stone** (claro, papel cálido). Se rechazan explícitamente los degradados púrpura-azul, Inter como fuente única, las etiquetas tipo "kicker" sobre los títulos, los números de sección (01/02/03) y las barras de color en un solo lado de una tarjeta.
 
 **Key Characteristics:**
-- Sin color de acento: cada tema usa solo su escala, Graphite en oscuro y Stone en claro (Roberto, 2026-12-08).
+- Sin color de acento: cada tema usa solo su escala, Graphite en oscuro y Stone en claro (Roberto, 2026-12-08). Los logos de marca y el mapa no se tocan (2026-12-09).
 - Datos en IBM Plex Mono con cifras tabulares; prosa en Schibsted Grotesk.
 - La física y los datos son la ilustración: canvas animado, no dibujos.
 - Motion con un momento de autor por superficie y siempre desactivable.
 
 ## Colors
 
-Solo neutros: la escala Graphite en el tema oscuro y la Stone en el claro, sin ningún tono de color (Roberto, 2026-12-08: "solo usa para cada uno los que incorpora la paleta"). Hasta ese día el acento era cian (#3FB6CF) en oscuro y verde azulado (#0F5F72) en claro, con verde musgo para el éxito.
+Solo neutros: la escala Graphite en el tema oscuro y la Stone en el claro, sin ningún tono de color (Roberto, 2026-12-08: "solo usa para cada uno los que incorpora la paleta"). La regla es para la interfaz: los logos de marca y el mapa conservan sus colores (Roberto, 2026-12-09: "no quiero que la paleta de colores se aplique al mapa ni a los logos"). Hasta ese día el acento era cian (#3FB6CF) en oscuro y verde azulado (#0F5F72) en claro, con verde musgo para el éxito.
 
 ### Primary
 - **Tinta de acción**: graphite-50 en oscuro (hover graphite-200) y stone-900 en claro (hover stone-800), el tono más contrastado de cada escala (`--accent`). Botón principal invertido, enlace activo de navegación, enlaces, riel y marcador de la experiencia, malla del hero, barras y nodo final del pipeline, banda y pelota de la intro. Las claves del perfil en mono van en gris secundario para separarlas de los valores.
@@ -141,7 +141,7 @@ Solo neutros: la escala Graphite en el tema oscuro y la Stone en el claro, sin n
 - **Stone 900 / 700** (stone-900, stone-700): texto principal y secundario del tema claro.
 - **Escalas completas** (las de Roberto, 2026-12-08). Graphite: 50 #F8F7F4 · 100 #ECEBE8 · 200 #D9D7D4 · 300 #BFBDBB · 400 #A3A19F · 500 #878683 · 600 #6D6C69 · 700 #535250 · 800 #3B3A38 · 900 #1F1E1C. Stone: 50 #FBF6ED · 100 #EFEBE2 · 200 #DAD6CD · 300 #C1BDB5 · 400 #A5A199 · 500 #89867E · 600 #6F6B63 · 700 #56524B · 800 #3D3A33 · 900 #27241D. Graphite 875/850/825 son mezclas entre 900 y 800 para las capas elevadas del oscuro (800 puro se ve demasiado claro para una tarjeta); `--text-faint` (#959391 en oscuro, #615D56 en claro) queda entre dos pasos para cumplir AA sobre el fondo.
 - **Éxito** (insignia "Actual", formulario enviado): la misma tinta del tema; lo distinguen la etiqueta y el borde, no un color.
-- **Logos de terceros** (certificaciones, experiencia, skills): en grises (`grayscale(1)`) o en la tinta sobre una ficha clara `--tile` (graphite-50 / stone-50). El mapa de Contacto también va en grises. Las fotos y capturas de proyectos conservan su color: son el trabajo, no la interfaz.
+- **Logos de marca** (Google, Microsoft, IBM, LinkedIn, WhatsApp, certificaciones, experiencia, skills): conservan sus colores de marca, con sus fichas originales (blanca o del color de la marca). GitHub va en negro o blanco, que es su marca. LinkedIn va en su azul #0A66C2 también en el hero y en Contacto. Excepción: la cinta de tecnologías usa siluetas en `--text-muted`. Las fotos y capturas de proyectos conservan su color: son el trabajo, no la interfaz.
 
 ### Named Rules
 **The One Ink Rule.** Solo hay una tinta por tema y sale de su propia escala (graphite-50 / stone-900). Si algo nuevo necesita destacar, usa peso, tamaño, subrayado o esa tinta; nunca un color.
@@ -236,7 +236,7 @@ Reel de ~4 s en cuatro cortes (cuadrícula de datos → bandas de stack → tiro
 - Física como ilustración: speckle en vivo en la tarjeta de PINN (WebGL, 24 ondas con fase aleatoria, una sola tinta sobre `--bg-card`). Se pausa fuera de pantalla, va más lento con reduced-motion (como la malla del hero) y se oculta si no hay WebGL. Nunca como fondo decorativo.
 - Experiencia como línea de tiempo (2026-12-08): el marcador persigue el centro de la pantalla con un lerp (scripts.js) y se estira como una gota cuando va rápido. La tinta del riel lo sigue más lenta, como un líquido que baja, y cada nodo se enciende con un pulso (escala y anillo) cuando la tinta lo alcanza. Las tarjetas suben 14px y se funden al entrar (`view-timeline: --expc`). En modo suave el seguimiento es más rápido, el pulso más corto y las tarjetas solo se funden.
 - Cinta de tecnologías entre el hero y Proyectos: lista duplicada que avanza en bucle (`translate: -50%`, 20 s, lineal; Roberto la pidió al triple de velocidad el 2026-12-08, antes 60 s). Los íconos son siluetas del color de `--text-muted`. Se pausa con hover y con el botón ⏸ (WCAG 2.2.2). Con reduced-motion sigue corriendo a mitad de velocidad (40 s), con el mismo botón: Roberto pidió que se moviera.
-- Mapa en Contacto: iframe de OpenStreetMap (sin cookies, sin clave), con solo la ciudad. En oscuro se invierte con `filter`. Nunca la ubicación exacta. La barra de OSM se recorta (el iframe mide 44px más que su marco) y en su lugar va un crédito propio, «© OpenStreetMap», que la licencia ODbL exige.
+- Mapa en Contacto: iframe de OpenStreetMap (sin cookies, sin clave), con solo la ciudad. Conserva los colores de OSM; en oscuro solo se invierte la luz (`invert(0.9) hue-rotate(180deg)`) y los tonos quedan iguales. Nunca la ubicación exacta. La barra de OSM se recorta (el iframe mide 44px más que su marco) y en su lugar va un crédito propio, «© OpenStreetMap», que la licencia ODbL exige.
 - Hero: el nombre va en una sola línea cuando cabe (`text-wrap: balance` lo parte en dos en móvil), con la foto a 360px como máximo. La etiqueta de la foto dice solo los roles: «Data Engineer | MLOps | Technology Mentor» (Roberto, 2026-12-08), sin «busco rol».
 - QA antes de publicar: `python tools/qa.py` (escritorio/móvil, oscuro/claro, reduced-motion: consola, imágenes, scroll lateral, contraste WCAG y foco).
 - Con `prefers-reduced-motion: reduce` todo sigue en una versión suave (transiciones de 0.15s, malla del hero más lenta y solo con ondas al hacer clic, intro con fundido).
