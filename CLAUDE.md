@@ -41,7 +41,7 @@ The full visual system (palette, type, motion, rules) lives in [DESIGN.md](DESIG
 
 Key variables defined in `:root` (and overridden in `[data-theme="light"]`):
 
-- `--accent` (#2563EB) — primary blue used for highlights, glows, and CTAs.
+- `--accent` — the action ink, taken from the theme's own scale: graphite-50 (#F8F7F4) in dark, stone-900 (#27241D) in light. No hue anywhere: each theme uses only its palette (Graphite / Stone); third-party logos go grayscale.
 - `--bg-primary` / `--bg-secondary` / `--bg-tertiary` — layered backgrounds.
 - `--text-primary` / `--text-secondary` / `--text-muted` — text hierarchy.
 - Spacing via `clamp()` for fluid responsive sizing.

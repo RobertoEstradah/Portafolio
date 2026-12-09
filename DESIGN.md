@@ -2,23 +2,20 @@
 name: Portafolio Roberto Estrada
 description: Data Engineer & MLOps con formación en física; la señal de datos y la física son el motivo visual.
 colors:
-  signal-cyan: "#3FB6CF"
-  signal-cyan-soft: "#7FD0E0"
   graphite-900: "#1F1E1C"
   graphite-875: "#262523"
   graphite-850: "#2B2A28"
   graphite-825: "#333230"
   graphite-800: "#3B3A38"
   graphite-50: "#F8F7F4"
+  graphite-200: "#D9D7D4"
   graphite-400: "#A3A19F"
-  deep-teal: "#0F5F72"
-  deep-teal-dark: "#0B4A59"
   stone-100: "#EFEBE2"
   stone-200: "#DAD6CD"
   stone-50: "#FBF6ED"
   stone-900: "#27241D"
+  stone-800: "#3D3A33"
   stone-700: "#56524B"
-  moss: "#8FBF7A"
 typography:
   display:
     fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
@@ -68,13 +65,13 @@ spacing:
   container-narrow: "800px (720px en escritorio ≥901px)"
 components:
   button-primary:
-    backgroundColor: "{colors.signal-cyan}"
+    backgroundColor: "{colors.graphite-50}"
     textColor: "{colors.graphite-900}"
     rounded: "{rounded.lg}"
     padding: "0.65rem 1.4rem"
     typography: "{typography.body}"
   button-primary-hover:
-    backgroundColor: "{colors.signal-cyan-soft}"
+    backgroundColor: "{colors.graphite-200}"
     textColor: "{colors.graphite-900}"
   button-secondary:
     backgroundColor: "transparent"
@@ -114,28 +111,27 @@ components:
 
 **Creative North Star: "El cuaderno de laboratorio"**
 
-El sitio se lee como el cuaderno de un físico que se volvió ingeniero de datos: superficies sobrias en grafito o piedra, una sola tinta cian para lo que es señal y números medidos en monoespaciada. La decoración no existe por sí misma; lo que se mueve o brilla es un dato, una ecuación o una etapa del pipeline (la pelota con g = 9.81 de la intro, las métricas que cuentan hasta su valor real).
+El sitio se lee como el cuaderno de un físico que se volvió ingeniero de datos: superficies sobrias en grafito o piedra, ningún color fuera de esa escala (la tinta de acción es su tono más contrastado) y números medidos en monoespaciada. La decoración no existe por sí misma; lo que se mueve o brilla es un dato, una ecuación o una etapa del pipeline (la pelota con g = 9.81 de la intro, las métricas que cuentan hasta su valor real).
 
 La densidad es de portafolio: mucho aire entre secciones, contenido agrupado de forma compacta dentro de cada tarjeta. La evidencia va antes que el adjetivo: un proyecto se presenta con su métrica (AUC 0.7729, 307,511 solicitudes) y una imagen real del trabajo, nunca con un icono genérico.
 
 El sitio tiene dos temas con el mismo carácter: **Graphite** (oscuro, por defecto en la intro) y **Stone** (claro, papel cálido). Se rechazan explícitamente los degradados púrpura-azul, Inter como fuente única, las etiquetas tipo "kicker" sobre los títulos, los números de sección (01/02/03) y las barras de color en un solo lado de una tarjeta.
 
 **Key Characteristics:**
-- Una sola tinta de acento (cian en Graphite, verde azulado profundo en Stone).
+- Sin color de acento: cada tema usa solo su escala, Graphite en oscuro y Stone en claro (Roberto, 2026-12-08).
 - Datos en IBM Plex Mono con cifras tabulares; prosa en Schibsted Grotesk.
 - La física y los datos son la ilustración: canvas animado, no dibujos.
 - Motion con un momento de autor por superficie y siempre desactivable.
 
 ## Colors
 
-Neutros cálidos de grafito o piedra con una única tinta fría para la señal.
+Solo neutros: la escala Graphite en el tema oscuro y la Stone en el claro, sin ningún tono de color (Roberto, 2026-12-08: "solo usa para cada uno los que incorpora la paleta"). Hasta ese día el acento era cian (#3FB6CF) en oscuro y verde azulado (#0F5F72) en claro, con verde musgo para el éxito.
 
 ### Primary
-- **Signal Cyan** (signal-cyan): acento del tema Graphite. Botón principal, enlaces activos de navegación, la línea de la señal del hero, la banda central y la pelota de la intro, el punto final de "ROBERTO ESTRADA.". Hover: **Signal Cyan Soft** (signal-cyan-soft).
-- **Deep Teal** (deep-teal): el mismo papel en el tema Stone, oscurecido para mantener contraste AA sobre papel. Hover: **Deep Teal Dark** (deep-teal-dark).
+- **Tinta de acción**: graphite-50 en oscuro (hover graphite-200) y stone-900 en claro (hover stone-800), el tono más contrastado de cada escala (`--accent`). Botón principal invertido, enlace activo de navegación, enlaces, riel y marcador de la experiencia, malla del hero, barras y nodo final del pipeline, banda y pelota de la intro. Las claves del perfil en mono van en gris secundario para separarlas de los valores.
 
 ### Neutral
-- **Graphite 900** (graphite-900): fondo del tema oscuro y de la intro; también el texto sobre el botón cian.
+- **Graphite 900** (graphite-900): fondo del tema oscuro y de la intro; también el texto sobre el botón principal.
 - **Graphite 875** (graphite-875): fondo de secciones alternas.
 - **Graphite 850 / 825** (graphite-850, graphite-825): tarjetas y su hover.
 - **Graphite 800** (graphite-800): marcos, reglas y celdas apagadas en la intro.
@@ -144,12 +140,13 @@ Neutros cálidos de grafito o piedra con una única tinta fría para la señal.
 - **Stone 200 / 100 / 50** (stone-200, stone-100, stone-50): fondo, sección alterna (Proyectos, pie y campos del formulario) y tarjeta del tema claro. El fondo es stone-200 desde el 2026-12-08, como en la tarjeta de paleta que eligió Roberto (antes era stone-100 y la alterna stone-200).
 - **Stone 900 / 700** (stone-900, stone-700): texto principal y secundario del tema claro.
 - **Escalas completas** (las de Roberto, 2026-12-08). Graphite: 50 #F8F7F4 · 100 #ECEBE8 · 200 #D9D7D4 · 300 #BFBDBB · 400 #A3A19F · 500 #878683 · 600 #6D6C69 · 700 #535250 · 800 #3B3A38 · 900 #1F1E1C. Stone: 50 #FBF6ED · 100 #EFEBE2 · 200 #DAD6CD · 300 #C1BDB5 · 400 #A5A199 · 500 #89867E · 600 #6F6B63 · 700 #56524B · 800 #3D3A33 · 900 #27241D. Graphite 875/850/825 son mezclas entre 900 y 800 para las capas elevadas del oscuro (800 puro se ve demasiado claro para una tarjeta); `--text-faint` (#959391 en oscuro, #615D56 en claro) queda entre dos pasos para cumplir AA sobre el fondo.
-- **Moss** (moss): solo estado de éxito (insignia "Actual", formulario enviado).
+- **Éxito** (insignia "Actual", formulario enviado): la misma tinta del tema; lo distinguen la etiqueta y el borde, no un color.
+- **Logos de terceros** (certificaciones, experiencia, skills): en grises (`grayscale(1)`) o en la tinta sobre una ficha clara `--tile` (graphite-50 / stone-50). El mapa de Contacto también va en grises. Las fotos y capturas de proyectos conservan su color: son el trabajo, no la interfaz.
 
 ### Named Rules
-**The One Ink Rule.** Solo hay un color de acento por tema. Si algo nuevo necesita destacar, usa peso, tamaño o la tinta existente; nunca un segundo color de marca.
+**The One Ink Rule.** Solo hay una tinta por tema y sale de su propia escala (graphite-50 / stone-900). Si algo nuevo necesita destacar, usa peso, tamaño, subrayado o esa tinta; nunca un color.
 
-**The Signal Rule.** El cian marca lo que es dato o acción (señal, métrica, CTA, estado activo). Nunca se usa como fondo de una sección ni como decoración.
+**The Signal Rule.** La tinta marca lo que es dato o acción (señal, métrica, CTA, estado activo). Nunca se usa como fondo de una sección ni como decoración.
 
 ## Typography
 
@@ -202,7 +199,7 @@ Esquinas generosas pero no infladas: 8px en tags y controles pequeños, 16px en 
 
 ### Buttons
 - **Shape:** redondeado amplio (24px).
-- **Primary:** fondo Signal Cyan con texto grafito, 600 a 0.9rem. Hover a Signal Cyan Soft.
+- **Primary:** invertido: fondo con la tinta del tema (graphite-50 / stone-900) y texto en el tono del fondo (graphite-900 / stone-50), 600 a 0.9rem. Hover a graphite-200 / stone-800.
 - **Secondary:** transparente con borde de 1px y texto principal.
 - **Ghost:** transparente, texto secundario, padding menor; para acciones terciarias (Contáctame).
 - **Press:** `translateY(1px)` al presionar; transiciones de 0.25s `cubic-bezier(0.4,0,0.2,1)`.
@@ -248,7 +245,7 @@ Reel de ~4 s en cuatro cortes (cuadrícula de datos → bandas de stack → tiro
 
 ### Do:
 - **Do** presentar cada proyecto con una imagen real del trabajo y, cuando exista, una métrica medida en mono con cifras tabulares.
-- **Do** usar la tinta del tema (signal-cyan / deep-teal) solo para dato, acción o estado activo.
+- **Do** usar la tinta del tema (graphite-50 / stone-900) solo para dato, acción o estado activo.
 - **Do** mantener todo el contenido visible sin hover; las animaciones parten de un estado ya legible.
 - **Do** añadir cada texto nuevo en los cuatro idiomas (es, en, de, fr) con `data-i18n`.
 - **Do** dar a cada animación nueva una salida con `prefers-reduced-motion`.
