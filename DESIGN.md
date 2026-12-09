@@ -63,9 +63,9 @@ rounded:
 spacing:
   section-y: "clamp(4rem, 8vw, 7rem)"
   section-x: "clamp(1.5rem, 5vw, 4rem)"
-  container: "1024px"
-  container-wide: "1024px"
-  container-narrow: "800px"
+  container: "1024px (920px en escritorio ≥901px)"
+  container-wide: "1024px (920px en escritorio ≥901px)"
+  container-narrow: "800px (720px en escritorio ≥901px)"
 components:
   button-primary:
     backgroundColor: "{colors.signal-cyan}"
@@ -173,7 +173,7 @@ Neutros cálidos de grafito o piedra con una única tinta fría para la señal.
 
 ## Layout
 
-Una sola columna centrada con contenedor de 1024px para cabecera, hero, secciones y pie (Roberto pidió todo más centrado, 2026-12-08; 800px en las estrechas). El carrusel desvanece las tarjetas laterales en el borde del contenedor y padding de sección fluido (clamp 4–7rem vertical, 1.5–4rem horizontal). El orden de la página es evidencia primero: hero → proyectos → sobre mí → experiencia → stack → formación → contacto.
+Una sola columna centrada con contenedor de 1024px para cabecera, hero, secciones y pie (Roberto pidió todo más centrado, 2026-12-08; 800px en las estrechas). En escritorio (≥901px) el sitio se ve como con el zoom del navegador al 90 %, que Roberto prefiere (2026-12-08): raíz al 90 % (los rem bajan solos) y las medidas en px ×0.9 en un bloque al final de `style.css` (contenedor 920px, estrecho 720px, cabecera 63px, imágenes y carrusel). Si se agrega una medida en px visible en escritorio, ajustarla también ahí. Tableta y móvil siguen al 100 %. El carrusel desvanece las tarjetas laterales en el borde del contenedor y padding de sección fluido (clamp 4–7rem vertical, 1.5–4rem horizontal). El orden de la página es evidencia primero: hero → proyectos → sobre mí → experiencia → stack → formación → contacto.
 
 "Sobre mí" cuenta una historia con datos, no un resumen del CV: sin retrato (Roberto pidió quitar `robertoestradah_perfil.jpg` el 2026-12-08 y no volver a usarla), texto en primera persona como los ejemplos que mandó Roberto (2026-12-08): saludo «Hola, soy Roberto.», un párrafo principal grande (qué hace hoy y el hábito de medir) y uno de apoyo (docencia en Algonova). Sin barra de acento al costado. Los títulos y los idiomas viven en Formación, en el bloque «Educación e idiomas», ordenado como tabla para quitar fatiga visual (Roberto, 2026-12-08): dos columnas (Títulos, Idiomas) de filas con la misma línea fina y alineadas entre sí con `subgrid`; cada título lleva nombre en 600 y dos líneas grises (universidad · años; tesis o cartel). Idiomas: nombre a la izquierda y nivel a la derecha, sin barras. Solo dos estilos de texto, sin líneas verticales ni acento. Debajo, una bitácora de errores reales del proyecto de scoring en filas tipo cuaderno: `#01` en mono y acento, título, una frase y la cifra a la derecha en mono. Nada de tarjetas con ícono genérico ni etiquetas que repitan Skills.
 
