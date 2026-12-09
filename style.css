@@ -298,7 +298,7 @@ nav#main-nav ul {
   gap: clamp(2.5rem, 5vw, 5rem);
   align-items: center;
   width: 100%;
-  padding-top: 70px;
+  padding-top: var(--header-h);
 }
 
 .hero-image-wrap {
@@ -1126,7 +1126,7 @@ footer {
   nav#main-nav {
     display: none;
     position: absolute;
-    top: 70px; right: 0;
+    top: var(--header-h); right: 0;
     width: 220px;
     background: rgba(var(--bg-rgb),0.97);
     border: 1px solid var(--border);
@@ -1721,3 +1721,27 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
 }
 .map-credit:hover { color: var(--text); }
 :root:not([data-theme="light"]) .contact-map iframe { filter: invert(0.9) hue-rotate(180deg) grayscale(0.35) brightness(0.95); }
+
+/* Escritorio al 90 % (Roberto prefiere cómo se ve con el zoom del navegador al 90 %, 2026-12-08).
+   Textos y espacios en rem bajan con la raíz; lo que está en px se ajusta aquí a mano (×0.9).
+   Tableta y móvil (≤900px) se quedan al 100 % para no achicar la letra. */
+@media (min-width: 901px) {
+  html { font-size: 90%; }
+  :root { --max-w: 920px; --max-w-narrow: 720px; --header-h: 63px; }
+  .theme-toggle { width: 36px; height: 36px; }
+  .hero-photo { width: clamp(198px, 22vw, 288px); height: clamp(198px, 22vw, 288px); }
+  .hero-signal { height: clamp(108px, 22vh, 171px); }
+  .skill-icon { width: 40px; height: 40px; }
+  .certs-grid { grid-template-columns: repeat(auto-fit, minmax(252px, 1fr)); }
+  .projects-lead { max-width: 576px; }
+  .projects-grid { --slide: min(558px, 84vw); }
+  .project-img-link img { height: 180px; }
+  .projects-grid .project-card--featured .project-img-link img { height: 234px; }
+  .view-grid .projects-grid .project-card--featured .project-img-link img { height: 100%; min-height: 288px; }
+  .pipe { height: 180px; }
+  .speckle canvas { height: 108px; }
+  .carousel-btn { width: 40px; height: 40px; }
+  .stack-list img { width: 18px; height: 18px; }
+  .contact-aside { min-width: 243px; }
+  .map-frame { height: clamp(216px, 32vw, 306px); }
+}
