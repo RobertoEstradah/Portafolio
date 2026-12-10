@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav.skills": "Skills", "nav.certs": "Certificaciones", "nav.projects": "Proyectos", "nav.contact": "Contacto",
       "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Hola, soy",
       "hero.role": "Físico de formación: construyo pipelines y llevo modelos a producción.",
-      "hero.cv": "Descargar CV", "hero.contact": "Contáctame", "hero.projects": "Ver proyectos", "stack.pause": "Pausar la cinta de tecnologías",
+      "hero.cv": "Descargar CV", "hero.contact": "Contáctame", "hero.projects": "Ver proyectos", "video.open": "Ver video · 37 s", "video.title": "Video de presentación: mis proyectos en 37 segundos", "video.close": "Cerrar video", "stack.pause": "Pausar la cinta de tecnologías",
       "about.label": "Conoce más", "about.title.pre": "Sobre", "about.title.em": "mí",
       "about.hello": "Hola, soy Roberto.", "about.lead": "Soy físico de formación y hoy trabajo en ingeniería de datos y MLOps: construyo pipelines con PySpark y SQL y llevo modelos a producción con FastAPI, Docker y CI. Del laboratorio traigo un hábito: medir antes de afirmar.",
       "about.body": "También enseño programación y matemáticas en Algonova, de Scratch y Python a Lua en Roblox Studio. Si no puedo explicarle una decisión técnica a alguien que apenas empieza, es que todavía no la entiendo.",
@@ -133,7 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav.skills": "Skills", "nav.certs": "Certifications", "nav.projects": "Projects", "nav.contact": "Contact",
       "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Hi, I'm",
       "hero.role": "Physicist by training: I build pipelines and take models to production.",
-      "hero.cv": "Download CV", "hero.contact": "Contact me", "hero.projects": "View projects", "stack.pause": "Pause the tech strip",
+      "hero.cv": "Download CV", "hero.contact": "Contact me", "hero.projects": "View projects", "video.open": "Video in Spanish · 37 s", "video.title": "Intro video: my projects in 37 seconds (in Spanish)", "video.close": "Close video", "stack.pause": "Pause the tech strip",
       "about.label": "Get to know me", "about.title.pre": "About", "about.title.em": "me",
       "about.hello": "Hi, I'm Roberto.", "about.lead": "I'm a physicist by training and today I work in data engineering and MLOps: I build pipelines with PySpark and SQL and take models to production with FastAPI, Docker and CI. From the lab I kept one habit: measure before you claim.",
       "about.body": "I also teach programming and math at Algonova, from Scratch and Python to Lua in Roblox Studio. If I can't explain a technical decision to someone who's just starting, I don't understand it yet.",
@@ -243,7 +243,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav.skills": "Skills", "nav.certs": "Zertifikate", "nav.projects": "Projekte", "nav.contact": "Kontakt",
       "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Hallo, ich bin",
       "hero.role": "Physiker von Haus aus: Ich baue Pipelines und bringe Modelle in Produktion.",
-      "hero.cv": "Lebenslauf herunterladen", "hero.contact": "Kontakt aufnehmen", "hero.projects": "Projekte ansehen", "stack.pause": "Technologie-Laufband anhalten",
+      "hero.cv": "Lebenslauf herunterladen", "hero.contact": "Kontakt aufnehmen", "hero.projects": "Projekte ansehen", "video.open": "Video auf Spanisch · 37 s", "video.title": "Vorstellungsvideo: meine Projekte in 37 Sekunden (auf Spanisch)", "video.close": "Video schließen", "stack.pause": "Technologie-Laufband anhalten",
       "about.label": "Lerne mich kennen", "about.title.pre": "Über", "about.title.em": "mich",
       "about.hello": "Hallo, ich bin Roberto.", "about.lead": "Ich bin Physiker von Haus aus und arbeite heute in Data Engineering und MLOps: Ich baue Pipelines mit PySpark und SQL und bringe Modelle mit FastAPI, Docker und CI in Produktion. Aus dem Labor habe ich eine Gewohnheit mitgenommen: erst messen, dann behaupten.",
       "about.body": "Außerdem unterrichte ich Programmieren und Mathematik bei Algonova, von Scratch und Python bis Lua in Roblox Studio. Wenn ich eine technische Entscheidung jemandem, der gerade anfängt, nicht erklären kann, habe ich sie selbst noch nicht verstanden.",
@@ -353,7 +353,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav.skills": "Compétences", "nav.certs": "Certifications", "nav.projects": "Projets", "nav.contact": "Contact",
       "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Bonjour, je suis",
       "hero.role": "Physicien de formation : je construis des pipelines et je mets des modèles en production.",
-      "hero.cv": "Télécharger CV", "hero.contact": "Me contacter", "hero.projects": "Voir les projets", "stack.pause": "Mettre en pause le bandeau technologique",
+      "hero.cv": "Télécharger CV", "hero.contact": "Me contacter", "hero.projects": "Voir les projets", "video.open": "Vidéo en espagnol · 37 s", "video.title": "Vidéo de présentation : mes projets en 37 secondes (en espagnol)", "video.close": "Fermer la vidéo", "stack.pause": "Mettre en pause le bandeau technologique",
       "about.label": "Apprenez à me connaître", "about.title.pre": "À propos de", "about.title.em": "moi",
       "about.hello": "Bonjour, je suis Roberto.", "about.lead": "Je suis physicien de formation et je travaille aujourd'hui en data engineering et MLOps : je construis des pipelines avec PySpark et SQL et je mets des modèles en production avec FastAPI, Docker et CI. Du labo, j'ai gardé une habitude : mesurer avant d'affirmer.",
       "about.body": "J'enseigne aussi la programmation et les maths chez Algonova, de Scratch et Python jusqu'à Lua dans Roblox Studio. Si je ne peux pas expliquer une décision technique à quelqu'un qui débute, c'est que je ne la comprends pas encore.",
@@ -631,6 +631,18 @@ document.addEventListener("DOMContentLoaded", () => {
     a.classList.add("done"); clearTimeout(a._t);
     a._t = setTimeout(() => a.classList.remove("done"), 2000);
   }));
+
+  // Video de presentación: solo se abre con el botón del hero (Roberto, 2026-12-09). Escape y foco los da el <dialog>;
+  // también se cierra con la ×, con un clic fuera del video (el clic en ::backdrop llega al <dialog>) y al terminar.
+  const vd = document.getElementById("video-dialog");
+  if (vd) {
+    const vid = vd.querySelector("video");
+    document.querySelector(".video-open").addEventListener("click", () => { vd.showModal(); vid.play().catch(() => {}); });
+    vd.querySelector(".video-close").addEventListener("click", () => vd.close());
+    vd.addEventListener("click", e => { if (e.target === vd) vd.close(); });
+    vd.addEventListener("close", () => vid.pause());
+    vid.addEventListener("ended", () => vd.close());
+  }
 
   // Hero: malla 3D de puntos que ondula (WebGL, sin librerías; Roberto pidió algo interactivo en el inicio, 2026-12-08).
   // El puntero deja caer ondas que se cruzan, un clic o un toque suelta una más fuerte y la cámara se inclina un poco
