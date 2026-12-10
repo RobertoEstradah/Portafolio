@@ -640,13 +640,13 @@ document.addEventListener("DOMContentLoaded", () => {
     a._t = setTimeout(() => a.classList.remove("done"), 2000);
   }));
 
-  // Video de presentación: se abre con un clic en cualquier cara del cubo 3D del hero (Roberto, 2026-12-10; antes,
-  // con un botón junto a LinkedIn y GitHub que Roberto quitó). Con teclado, con la cara del video (la única enfocable). Escape y foco los da el <dialog>; también se cierra con la ×, con un clic fuera del video
-  // (el clic en ::backdrop llega al <dialog>) y al terminar.
+  // Video de presentación: se abre con «Ver video · 37 s» bajo el cubo 3D del hero o con un clic en cualquier cara
+  // (Roberto, 2026-12-10: sin texto nadie sabía que el cubo tenía un video). Escape y foco los da el <dialog>; también
+  // se cierra con la ×, con un clic fuera del video (el clic en ::backdrop llega al <dialog>) y al terminar.
   const vd = document.getElementById("video-dialog");
   if (vd) {
     const vid = vd.querySelector("video");
-    document.querySelectorAll(".cubo3d-cara").forEach(b => b.addEventListener("click", () => { vd.showModal(); vid.play().catch(() => {}); }));
+    document.querySelectorAll(".cubo3d-cara, .cubo-video").forEach(b => b.addEventListener("click", () => { vd.showModal(); vid.play().catch(() => {}); }));
     vd.querySelector(".video-close").addEventListener("click", () => vd.close());
     vd.addEventListener("click", e => { if (e.target === vd) vd.close(); });
     vd.addEventListener("close", () => vid.pause());
@@ -656,7 +656,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Hero: cubo 3D de proyectos (CSS 3D, sin librerías; Roberto, 2026-12-10, como el de olyviatweets.vercel.app).
   // Mientras nadie lo toca gira sin parar (24°/s, una vuelta cada 15 s); se puede arrastrar y, al soltarlo, su inercia
   // se funde otra vez con ese giro y vuelve a su inclinación (Roberto, 2026-12-10). Un arrastre no cuenta como clic.
-  // Con Tab se enfoca la cara del video y el cubo la pone de frente. Se pausa fuera de pantalla; con reduced-motion no gira solo.
+  // Con «Ver video» enfocado o bajo el puntero, el cubo pone de frente la cara del video. Se pausa fuera de pantalla; con reduced-motion no gira solo.
   const cubo3d = document.querySelector(".cubo3d");
   if (cubo3d) {
     const escena = cubo3d.querySelector(".cubo3d-escena"), cubo = cubo3d.querySelector(".cubo3d-cubo");
@@ -700,8 +700,13 @@ document.addEventListener("DOMContentLoaded", () => {
     addEventListener("pointercancel", suelta);                                     // móvil: el navegador tomó el scroll
     cubo.addEventListener("click", (e) => { if (arrastro) { e.preventDefault(); e.stopPropagation(); } }, true);
     cubo.addEventListener("dragstart", (e) => e.preventDefault());
-    cubo.addEventListener("focusin", (e) => { const c = e.target.closest(".cubo3d-cara"); if (c && c.matches(":focus-visible")) { meta = FRENTE; } });
-    cubo.addEventListener("focusout", () => { meta = null; });
+    // «Ver video» con el puntero encima o con Tab: el cubo pone de frente la cara del video, por la vuelta más corta
+    const ver = cubo3d.querySelector(".cubo-video");
+    const deFrente = () => { meta = [FRENTE[0], FRENTE[1] + 360 * Math.round((ry - FRENTE[1]) / 360)]; };
+    ver.addEventListener("pointerenter", deFrente);
+    ver.addEventListener("pointerleave", () => { meta = null; });
+    ver.addEventListener("focus", () => { if (ver.matches(":focus-visible")) deFrente(); });
+    ver.addEventListener("blur", () => { meta = null; });
     // dibujos de dos caras, en la tinta del tema: histograma de simulaciones y onda de Helmholtz 2D en malla
     const barras = cubo3d.querySelector(".c-barras");
     for (let k = 0; k < 22; k++) { const z = (k - 9) / 4.5, i = document.createElement("i"); i.style.height = (8 + 92 * Math.exp(-z * z / 2)) + "%"; barras.appendChild(i); }
