@@ -22,19 +22,19 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav.home": "Inicio", "nav.about": "Sobre mí", "nav.experience": "Experiencia",
       "nav.skills": "Skills", "nav.certs": "Certificaciones", "nav.projects": "Proyectos", "nav.contact": "Contacto",
       "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Hola, soy",
-      "hero.role": "Físico de formación: construyo pipelines y llevo modelos a producción.",
-      "hero.cv": "Descargar CV", "hero.contact": "Contáctame", "hero.projects": "Ver proyectos", "video.open": "Ver video · 37 s", "video.title": "Video de presentación: mis proyectos en 37 segundos", "video.close": "Cerrar video", "stack.pause": "Pausar la cinta de tecnologías",
+      "hero.role": "Ingeniería de datos y machine learning con formación en física: soluciones medibles, confiables y listas para producción.",
+      "hero.cv": "Descargar CV", "hero.contact": "Contáctame", "hero.projects": "Ver proyectos", "video.open": "Ver video · 37 s", "video.title": "Video de presentación: mis proyectos en 37 segundos", "video.close": "Cerrar video", "cube.aria": "Proyectos en un cubo 3D: arrastra para girar", "cube.scoring": "Scoring crediticio", "cube.flights": "Vuelos con PySpark", "cube.records": "registros procesados", "cube.l2": "error L2 relativo medio", "cube.hiper": "Hipertensión · ENSANUT", "cube.churn": "Rotación de personal", "cube.sims": "simulaciones por persona", "stack.pause": "Pausar la cinta de tecnologías",
       "about.label": "Conoce más", "about.title.pre": "Sobre", "about.title.em": "mí",
-      "about.hello": "Hola, soy Roberto.", "about.lead": "Soy físico de formación y hoy trabajo en ingeniería de datos y MLOps: construyo pipelines con PySpark y SQL y llevo modelos a producción con FastAPI, Docker y CI. Del laboratorio traigo un hábito: medir antes de afirmar.",
+      "about.hello": "Hola, soy Roberto.", "about.lead": "Soy físico de formación y me dedico a la ingeniería de datos y MLOps. Construyo pipelines con PySpark y SQL, y llevo modelos a producción con FastAPI, Docker y CI. Del laboratorio traigo un hábito: medir antes de afirmar.",
       "about.body": "También enseño programación y matemáticas en Algonova, de Scratch y Python a Lua en Roblox Studio. Si no puedo explicarle una decisión técnica a alguien que apenas empieza, es que todavía no la entiendo.",
-      "about.edu.title": "Educación e idiomas", "about.edu.degrees": "Títulos", "about.edu.msc": "Maestría en Ciencias Computacionales", "about.edu.mscMeta": "2025 – en curso", "about.edu.mscNote": "Deep learning y visión artificial · tesis sobre PINNs para simular speckle óptico", "about.edu.bscNote": "Cartel como primer autor en el Congreso Nacional de Física 2023", "about.edu.bsc": "Licenciatura en Física", "about.edu.langs": "Idiomas", "about.edu.es": "Español", "about.edu.esLvl": "Nativo", "about.edu.en": "Inglés",
+      "about.edu.title": "Educación e idiomas", "about.edu.degrees": "Títulos", "about.edu.msc": "Maestría en Ciencias Computacionales", "about.edu.mscMeta": "2025 – en curso", "about.edu.mscNote": "Deep learning y visión artificial · tesis sobre PINNs para simular speckle óptico", "about.edu.bscNote": "Cartel como autor en el Congreso Nacional de Física 2023", "about.edu.bsc": "Licenciatura en Física", "about.edu.langs": "Idiomas", "about.edu.es": "Español", "about.edu.esLvl": "Nativo", "about.edu.en": "Inglés",
       "about.log.title": "Bitácora: tres errores que encontré midiendo",
       "about.log.sub": "Sistema de scoring crediticio, 307,511 solicitudes",
       "about.log.link": "Ver el repositorio",
       "about.log1.title": "Un AUC alto no garantiza probabilidades confiables",
       "about.log1.desc": "Con class_weight=\"balanced\", el Brier score era peor que predecir siempre la tasa base (0.0742). Lo quité y la calibración quedó excelente sin perder poder predictivo.",
       "about.log2.title": "17 tests en verde no bastaban",
-      "about.log2.desc": "Probé el modelo desde mi propia interfaz, como lo haría un usuario, y apareció un error de producción: la API recibía None donde pandas esperaba NaN.",
+      "about.log2.desc": "Probé el modelo desde mi propia interfaz, como lo haría un usuario, y apareció un error que ningún test había cubierto: la API recibía None donde pandas esperaba NaN.",
       "about.log3.title": "SQL no es pandas",
       "about.log3.desc": "Reescribí las agregaciones en DuckDB con un test de equivalencia, y el test expuso una diferencia real: SUM() sobre un grupo de puros nulos da 0 en pandas y NULL en SQL.",
       "skills.label": "Habilidades obtenidas", "skills.title.pre": "Stack",
@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "skills.soft.s5": "Resolución de problemas", "skills.soft.s6": "Adaptabilidad",
       "skills.soft.s7": "Aprendizaje continuo", "skills.soft.s8": "Pensamiento crítico",
       "skills.soft.s9": "Pensamiento analítico",
-      "exp.label": "Trayectoria profesional", "exp.title.pre": "Experiencia", "exp.title.em": "Profesional",
+      "exp.label": "Trayectoria profesional", "exp.title.pre": "Experiencia", "exp.title.em": "profesional",
       "certs.label": "En continuo progreso", "certs.title.pre": "Formación y", "certs.title.em": "certificaciones",
       "projects.label": "Trabajo selecto", "projects.title.pre": "Proyectos", "projects.title.em": "destacados",
       "projects.lead": "Pipelines de datos, modelos en producción y física computacional aplicada a problemas reales.",
@@ -68,11 +68,11 @@ document.addEventListener("DOMContentLoaded", () => {
       "proj.scoring.title": "Sistema de Scoring Crediticio con Explicabilidad",
       "proj.scoring.desc": "Sistema end-to-end de riesgo crediticio (Kaggle Home Credit, 307K solicitudes) con LightGBM, calibración de probabilidades y explicabilidad SHAP; decisión de negocio optimizada por matriz de costos FN/FP. Servido con FastAPI, Docker y CI en GitHub Actions.",
       "proj.flights.title": "Pipeline de 2.7 M de vuelos con PySpark",
-      "proj.flights.desc": "Procesamiento con Spark de 2,702,218 registros de vuelos: auditoría de esquema, nulos y duplicados (5,561 filas eliminadas), datos por etapas (crudo → limpio y etiquetado) y un pipeline de Spark ML que entrena con 2.16 M de filas para predecir retrasos de más de 15 minutos.",
+      "proj.flights.desc": "Procesamiento con Spark de 2,702,218 registros de vuelos: auditoría de esquema, nulos y duplicados (5,561 filas eliminadas). Datos por etapas (crudo → limpio y etiquetado). Un pipeline de Spark ML entrena con 2.16 M de filas para predecir retrasos de más de 15 minutos.",
       "pipe.raw": "Vuelos crudos",
       "pipe.quality": "Calidad",
       "pipe.dups": "−5,561 dupl.",
-      "bars.cap": "En test (539,176 filas): modelo base (gris) → con validación cruzada (color)",
+      "bars.cap": "En el conjunto de prueba (539,176 filas): modelo base (gris) → con validación cruzada (color)",
       "speckle.cap": "Speckle en vivo: interferencia de 24 ondas con fase aleatoria, calculada en tu navegador con WebGL.",
       "proj.carousel": "Proyectos",
       "proj.prev": "Proyecto anterior",
@@ -90,25 +90,25 @@ document.addEventListener("DOMContentLoaded", () => {
       "exp.1.b1": "Diseño e imparto clases de programación (Scratch, Python, Roblox/Lua) y matemáticas para estudiantes jóvenes con metodologías internacionales.",
       "exp.1.b2": "Desarrollo material didáctico y proyectos prácticos que fomentan lógica computacional, creatividad y pensamiento algorítmico.",
       "exp.2.period": "Octubre 2025",
-      "exp.2.role": "Apoyo en Investigación · Asistente Académico",
+      "exp.2.role": "Apoyo en investigación · Asistente académico",
       "exp.2.company": "Congreso Nacional de Física LXVIII · Sociedad Mexicana de Física · Toluca, Estado de México",
       "exp.2.b1": "Participación en sesiones plenarias y simposios especializados en óptica computacional y materiales avanzados.",
       "exp.2.b2": "Actualización académica en tendencias actuales de la física experimental y teórica en México.",
       "exp.3.period": "Agosto 2022 – Diciembre 2024",
-      "exp.3.role": "Instructor · Asesor Técnico",
+      "exp.3.role": "Instructor · Asesor técnico",
       "exp.3.company": "Tutorías de Ciencias Exactas, Matemáticas y Computacionales · Cunduacán, Tabasco",
-      "exp.3.b1": "Instrucción personalizada en algoritmos y estructuras de datos con Python para resolución de problemas de ingeniería.",
+      "exp.3.b1": "Instrucción personalizada en algoritmos y estructuras de datos con Python para resolver problemas de ingeniería.",
       "exp.3.b2": "Asesoría en librerías científicas (NumPy, Pandas, Matplotlib) para análisis y visualización de fenómenos físicos.",
       "exp.4.period": "Octubre 2023",
-      "exp.4.role": "Investigador · Análisis de Datos",
+      "exp.4.role": "Autor · Investigación experimental",
       "exp.4.company": "Congreso Nacional de Física LXVI · Sociedad Mexicana de Física · Morelia, Michoacán",
-      "exp.4.b1": "Investigación sobre generación de sonido mediante efecto termoacústico empleando sensores de temperatura y sonido.",
-      "exp.4.b2": "Análisis de datos de sensores para predicción de anomalías. Constancia SMF ID LXVI-007129, área estado sólido.",
+      "exp.4.b1": "Póster sobre generación de sonido por efecto termoacústico: diseño y construcción de un dispositivo de óxido de grafeno (método de Hummers) entre dos electrodos coplanares.",
+      "exp.4.b2": "Medición con osciloscopios: las frecuencias acústicas fueron cerca del doble de la frecuencia de excitación. Constancia SMF ID LXVI-007129, área estado sólido.",
       "exp.5.period": "Octubre 2022",
-      "exp.5.role": "Soporte en Análisis y Visualización de Datos",
+      "exp.5.role": "Autor y ponente · Divulgación científica",
       "exp.5.company": "Semana de Divulgación Científica · UJAT · Cunduacán, Tabasco",
-      "exp.5.b1": "Desarrollo de scripts en Python para análisis de datos y generación de reportes automatizados.",
-      "exp.5.b2": "Análisis y comparación de colores mediante visualizaciones con Matplotlib y Seaborn.",
+      "exp.5.b1": "Póster «Los colores están por todos lados» en el XXXII Foro de Física (DACB-UJAT): las teorías del color, de los experimentos de Newton a la teoría de Young-Helmholtz.",
+      "exp.5.b2": "Por qué el cielo es azul y el atardecer naranja: dispersión de la luz y percepción del color en el ojo humano.",
       "skills.config": "Ver mi perfil como config",
       "skills.copy": "Copiar",
       "skills.copied": "Copiado",
@@ -132,19 +132,19 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav.home": "Home", "nav.about": "About", "nav.experience": "Experience",
       "nav.skills": "Skills", "nav.certs": "Certifications", "nav.projects": "Projects", "nav.contact": "Contact",
       "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Hi, I'm",
-      "hero.role": "Physicist by training: I build pipelines and take models to production.",
-      "hero.cv": "Download CV", "hero.contact": "Contact me", "hero.projects": "View projects", "video.open": "Video in Spanish · 37 s", "video.title": "Intro video: my projects in 37 seconds (in Spanish)", "video.close": "Close video", "stack.pause": "Pause the tech strip",
+      "hero.role": "Data engineering and machine learning with a physics background: measurable, reliable, production-ready solutions.",
+      "hero.cv": "Download CV", "hero.contact": "Contact me", "hero.projects": "View projects", "video.open": "Video in Spanish · 37 s", "video.title": "Intro video: my projects in 37 seconds (in Spanish)", "video.close": "Close video", "cube.aria": "Projects on a 3D cube: drag to spin", "cube.scoring": "Credit scoring", "cube.flights": "Flights with PySpark", "cube.records": "records processed", "cube.l2": "mean relative L2 error", "cube.hiper": "Hypertension · ENSANUT", "cube.churn": "Employee attrition", "cube.sims": "simulations per person", "stack.pause": "Pause the tech strip",
       "about.label": "Get to know me", "about.title.pre": "About", "about.title.em": "me",
-      "about.hello": "Hi, I'm Roberto.", "about.lead": "I'm a physicist by training and today I work in data engineering and MLOps: I build pipelines with PySpark and SQL and take models to production with FastAPI, Docker and CI. From the lab I kept one habit: measure before you claim.",
+      "about.hello": "Hi, I'm Roberto.", "about.lead": "I'm a physicist by training and I focus on data engineering and MLOps. I build pipelines with PySpark and SQL, and take models to production with FastAPI, Docker and CI. From the lab I kept one habit: measure before you claim.",
       "about.body": "I also teach programming and math at Algonova, from Scratch and Python to Lua in Roblox Studio. If I can't explain a technical decision to someone who's just starting, I don't understand it yet.",
-      "about.edu.title": "Education and languages", "about.edu.degrees": "Degrees", "about.edu.msc": "M.Sc. in Computer Science", "about.edu.mscMeta": "2025 – present", "about.edu.mscNote": "Deep learning and computer vision · thesis on PINNs to simulate optical speckle", "about.edu.bscNote": "First-author poster at the 2023 Mexican National Physics Congress", "about.edu.bsc": "B.Sc. in Physics", "about.edu.langs": "Languages", "about.edu.es": "Spanish", "about.edu.esLvl": "Native", "about.edu.en": "English",
+      "about.edu.title": "Education and languages", "about.edu.degrees": "Degrees", "about.edu.msc": "M.Sc. in Computer Science", "about.edu.mscMeta": "2025 – present", "about.edu.mscNote": "Deep learning and computer vision · thesis on PINNs to simulate optical speckle", "about.edu.bscNote": "Poster author at the 2023 Mexican National Physics Congress", "about.edu.bsc": "B.Sc. in Physics", "about.edu.langs": "Languages", "about.edu.es": "Spanish", "about.edu.esLvl": "Native", "about.edu.en": "English",
       "about.log.title": "Lab log: three bugs I found by measuring",
       "about.log.sub": "Credit scoring system, 307,511 applications",
       "about.log.link": "View the repository",
       "about.log1.title": "A high AUC doesn't mean trustworthy probabilities",
       "about.log1.desc": "With class_weight=\"balanced\", the Brier score was worse than always predicting the base rate (0.0742). I removed it and calibration became excellent without losing predictive power.",
       "about.log2.title": "17 green tests weren't enough",
-      "about.log2.desc": "I tried the model from my own interface, the way a user would, and a production bug showed up: the API received None where pandas expected NaN.",
+      "about.log2.desc": "I tried the model from my own interface, the way a user would, and a bug showed up that no test had covered: the API received None where pandas expected NaN.",
       "about.log3.title": "SQL is not pandas",
       "about.log3.desc": "I rewrote the aggregations in DuckDB with an equivalence test, and it exposed a real difference: SUM() over an all-null group returns 0 in pandas and NULL in SQL.",
       "skills.label": "Acquired skills", "skills.title.pre": "Stack",
@@ -182,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "pipe.raw": "Raw flights",
       "pipe.quality": "Quality",
       "pipe.dups": "−5,561 dups",
-      "bars.cap": "On test (539,176 rows): base model (grey) → with cross-validation (colour)",
+      "bars.cap": "On the test set (539,176 rows): base model (grey) → with cross-validation (colour)",
       "speckle.cap": "Live speckle: interference of 24 waves with random phase, computed in your browser with WebGL.",
       "proj.carousel": "Projects",
       "proj.prev": "Previous project",
@@ -210,15 +210,15 @@ document.addEventListener("DOMContentLoaded", () => {
       "exp.3.b1": "One-on-one instruction in algorithms and data structures with Python for solving engineering problems.",
       "exp.3.b2": "Guidance on scientific libraries (NumPy, Pandas, Matplotlib) for analyzing and visualizing physical phenomena.",
       "exp.4.period": "October 2023",
-      "exp.4.role": "Researcher · Data Analysis",
+      "exp.4.role": "Author · Experimental research",
       "exp.4.company": "66th National Physics Congress · Mexican Physical Society · Morelia, Michoacán",
-      "exp.4.b1": "Research on sound generation through the thermoacoustic effect using temperature and sound sensors.",
-      "exp.4.b2": "Sensor data analysis for anomaly prediction. SMF certificate ID LXVI-007129, solid-state area.",
+      "exp.4.b1": "Poster on sound generation through the thermoacoustic effect: design and construction of a graphene oxide device (Hummers method) between two coplanar electrodes.",
+      "exp.4.b2": "Oscilloscope measurements: the acoustic frequencies were about twice the excitation frequency. SMF certificate ID LXVI-007129, solid-state area.",
       "exp.5.period": "October 2022",
-      "exp.5.role": "Data Analysis & Visualization Support",
+      "exp.5.role": "Author & speaker · Science outreach",
       "exp.5.company": "Science Outreach Week · UJAT · Cunduacán, Tabasco",
-      "exp.5.b1": "Built Python scripts for data analysis and automated report generation.",
-      "exp.5.b2": "Color analysis and comparison through Matplotlib and Seaborn visualizations.",
+      "exp.5.b1": "Poster “Colors are everywhere” at the 32nd Physics Forum (DACB-UJAT): theories of color, from Newton's experiments to the Young-Helmholtz theory.",
+      "exp.5.b2": "Why the sky is blue and sunsets are orange: light scattering and how the human eye perceives color.",
       "skills.config": "View my profile as config",
       "skills.copy": "Copy",
       "skills.copied": "Copied",
@@ -242,19 +242,19 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav.home": "Start", "nav.about": "Über mich", "nav.experience": "Erfahrung",
       "nav.skills": "Skills", "nav.certs": "Zertifikate", "nav.projects": "Projekte", "nav.contact": "Kontakt",
       "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Hallo, ich bin",
-      "hero.role": "Physiker von Haus aus: Ich baue Pipelines und bringe Modelle in Produktion.",
-      "hero.cv": "Lebenslauf herunterladen", "hero.contact": "Kontakt aufnehmen", "hero.projects": "Projekte ansehen", "video.open": "Video auf Spanisch · 37 s", "video.title": "Vorstellungsvideo: meine Projekte in 37 Sekunden (auf Spanisch)", "video.close": "Video schließen", "stack.pause": "Technologie-Laufband anhalten",
+      "hero.role": "Data Engineering und Machine Learning mit physikalischem Hintergrund: messbare, zuverlässige und produktionsreife Lösungen.",
+      "hero.cv": "Lebenslauf herunterladen", "hero.contact": "Kontakt aufnehmen", "hero.projects": "Projekte ansehen", "video.open": "Video auf Spanisch · 37 s", "video.title": "Vorstellungsvideo: meine Projekte in 37 Sekunden (auf Spanisch)", "video.close": "Video schließen", "cube.aria": "Projekte auf einem 3D-Würfel: zum Drehen ziehen", "cube.scoring": "Kredit-Scoring", "cube.flights": "Flüge mit PySpark", "cube.records": "verarbeitete Datensätze", "cube.l2": "mittlerer relativer L2-Fehler", "cube.hiper": "Bluthochdruck · ENSANUT", "cube.churn": "Mitarbeiterfluktuation", "cube.sims": "Simulationen pro Person", "stack.pause": "Technologie-Laufband anhalten",
       "about.label": "Lerne mich kennen", "about.title.pre": "Über", "about.title.em": "mich",
-      "about.hello": "Hallo, ich bin Roberto.", "about.lead": "Ich bin Physiker von Haus aus und arbeite heute in Data Engineering und MLOps: Ich baue Pipelines mit PySpark und SQL und bringe Modelle mit FastAPI, Docker und CI in Produktion. Aus dem Labor habe ich eine Gewohnheit mitgenommen: erst messen, dann behaupten.",
+      "about.hello": "Hallo, ich bin Roberto.", "about.lead": "Ich bin Physiker von Haus aus und widme mich Data Engineering und MLOps. Ich baue Pipelines mit PySpark und SQL und bringe Modelle mit FastAPI, Docker und CI in Produktion. Aus dem Labor habe ich eine Gewohnheit mitgenommen: erst messen, dann behaupten.",
       "about.body": "Außerdem unterrichte ich Programmieren und Mathematik bei Algonova, von Scratch und Python bis Lua in Roblox Studio. Wenn ich eine technische Entscheidung jemandem, der gerade anfängt, nicht erklären kann, habe ich sie selbst noch nicht verstanden.",
-      "about.edu.title": "Ausbildung und Sprachen", "about.edu.degrees": "Abschlüsse", "about.edu.msc": "M.Sc. Informatik", "about.edu.mscMeta": "2025 – heute", "about.edu.mscNote": "Deep Learning und Computer Vision · Abschlussarbeit über PINNs zur Simulation optischer Speckle-Muster", "about.edu.bscNote": "Poster als Erstautor auf dem Nationalen Physikkongress Mexikos 2023", "about.edu.bsc": "B.Sc. Physik", "about.edu.langs": "Sprachen", "about.edu.es": "Spanisch", "about.edu.esLvl": "Muttersprache", "about.edu.en": "Englisch",
+      "about.edu.title": "Ausbildung und Sprachen", "about.edu.degrees": "Abschlüsse", "about.edu.msc": "M.Sc. Informatik", "about.edu.mscMeta": "2025 – heute", "about.edu.mscNote": "Deep Learning und Computer Vision · Abschlussarbeit über PINNs zur Simulation optischer Speckle-Muster", "about.edu.bscNote": "Poster als Autor auf dem Nationalen Physikkongress Mexikos 2023", "about.edu.bsc": "B.Sc. Physik", "about.edu.langs": "Sprachen", "about.edu.es": "Spanisch", "about.edu.esLvl": "Muttersprache", "about.edu.en": "Englisch",
       "about.log.title": "Laborbuch: drei Fehler, die ich durch Messen gefunden habe",
       "about.log.sub": "Kredit-Scoring-System, 307.511 Anträge",
       "about.log.link": "Zum Repository",
       "about.log1.title": "Eine hohe AUC heißt nicht, dass die Wahrscheinlichkeiten stimmen",
       "about.log1.desc": "Mit class_weight=\"balanced\" war der Brier-Score schlechter, als immer die Basisrate (0,0742) vorherzusagen. Ich habe es entfernt, und die Kalibrierung wurde ausgezeichnet, ohne Vorhersagekraft zu verlieren.",
       "about.log2.title": "17 grüne Tests reichten nicht",
-      "about.log2.desc": "Ich habe das Modell über meine eigene Oberfläche getestet, wie es ein Nutzer tun würde, und dabei kam ein Produktionsfehler zum Vorschein: Die API erhielt None, wo pandas NaN erwartete.",
+      "about.log2.desc": "Ich habe das Modell über meine eigene Benutzeroberfläche getestet, wie es ein Nutzer tun würde, und dabei kam ein Fehler zum Vorschein, den kein Test abgedeckt hatte: Die API erhielt None, wo pandas NaN erwartete.",
       "about.log3.title": "SQL ist nicht pandas",
       "about.log3.desc": "Ich habe die Aggregationen in DuckDB neu geschrieben und mit einem Äquivalenztest abgesichert. Der Test zeigte einen echten Unterschied: SUM() über eine Gruppe, die nur NULL-Werte enthält, ergibt in pandas 0 und in SQL NULL.",
       "skills.label": "Erworbene Fähigkeiten", "skills.title.pre": "Stack",
@@ -292,7 +292,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "pipe.raw": "Rohdaten",
       "pipe.quality": "Qualität",
       "pipe.dups": "−5.561 Dupl.",
-      "bars.cap": "Im Test (539.176 Zeilen): Basismodell (grau) → mit Kreuzvalidierung (farbig)",
+      "bars.cap": "Im Testdatensatz (539.176 Zeilen): Basismodell (grau) → mit Kreuzvalidierung (farbig)",
       "speckle.cap": "Live-Speckle: Interferenz von 24 Wellen mit zufälliger Phase, in deinem Browser mit WebGL berechnet.",
       "proj.carousel": "Projekte",
       "proj.prev": "Vorheriges Projekt",
@@ -320,15 +320,15 @@ document.addEventListener("DOMContentLoaded", () => {
       "exp.3.b1": "Einzelunterricht in Algorithmen und Datenstrukturen mit Python zur Lösung technischer Probleme.",
       "exp.3.b2": "Beratung zu wissenschaftlichen Bibliotheken (NumPy, Pandas, Matplotlib) für die Analyse und Visualisierung physikalischer Phänomene.",
       "exp.4.period": "Oktober 2023",
-      "exp.4.role": "Forscher · Datenanalyse",
+      "exp.4.role": "Autor · Experimentelle Forschung",
       "exp.4.company": "66. Nationaler Physikkongress · Mexikanische Physikalische Gesellschaft · Morelia, Michoacán",
-      "exp.4.b1": "Forschung zur Schallerzeugung durch den thermoakustischen Effekt mit Temperatur- und Schallsensoren.",
-      "exp.4.b2": "Analyse von Sensordaten zur Anomalievorhersage. SMF-Bescheinigung ID LXVI-007129, Bereich Festkörperphysik.",
+      "exp.4.b1": "Poster zur Schallerzeugung durch den thermoakustischen Effekt: Entwurf und Bau eines Bauteils aus Graphenoxid (Hummers-Methode) zwischen zwei koplanaren Elektroden.",
+      "exp.4.b2": "Messung mit Oszilloskopen: Die akustischen Frequenzen lagen bei etwa dem Doppelten der Anregungsfrequenz. SMF-Bescheinigung ID LXVI-007129, Bereich Festkörperphysik.",
       "exp.5.period": "Oktober 2022",
-      "exp.5.role": "Unterstützung bei Datenanalyse und -visualisierung",
+      "exp.5.role": "Autor und Referent · Wissenschaftskommunikation",
       "exp.5.company": "Woche der Wissenschaftskommunikation · UJAT · Cunduacán, Tabasco",
-      "exp.5.b1": "Entwicklung von Python-Skripten für Datenanalyse und automatisierte Berichte.",
-      "exp.5.b2": "Analyse und Vergleich von Farben mit Visualisierungen in Matplotlib und Seaborn.",
+      "exp.5.b1": "Poster „Farben sind überall“ beim XXXII. Physikforum (DACB-UJAT): Farbtheorien von Newtons Experimenten bis zur Young-Helmholtz-Theorie.",
+      "exp.5.b2": "Warum der Himmel blau und der Sonnenuntergang orange ist: Lichtstreuung und Farbwahrnehmung des menschlichen Auges.",
       "skills.config": "Mein Profil als Config ansehen",
       "skills.copy": "Kopieren",
       "skills.copied": "Kopiert",
@@ -352,19 +352,19 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav.home": "Accueil", "nav.about": "À propos", "nav.experience": "Expérience",
       "nav.skills": "Compétences", "nav.certs": "Certifications", "nav.projects": "Projets", "nav.contact": "Contact",
       "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Bonjour, je suis",
-      "hero.role": "Physicien de formation : je construis des pipelines et je mets des modèles en production.",
-      "hero.cv": "Télécharger CV", "hero.contact": "Me contacter", "hero.projects": "Voir les projets", "video.open": "Vidéo en espagnol · 37 s", "video.title": "Vidéo de présentation : mes projets en 37 secondes (en espagnol)", "video.close": "Fermer la vidéo", "stack.pause": "Mettre en pause le bandeau technologique",
+      "hero.role": "Ingénierie des données et machine learning, avec une formation en physique : des solutions mesurables, fiables et prêtes pour la production.",
+      "hero.cv": "Télécharger CV", "hero.contact": "Me contacter", "hero.projects": "Voir les projets", "video.open": "Vidéo en espagnol · 37 s", "video.title": "Vidéo de présentation : mes projets en 37 secondes (en espagnol)", "video.close": "Fermer la vidéo", "cube.aria": "Projets sur un cube 3D : glisser pour tourner", "cube.scoring": "Scoring de crédit", "cube.flights": "Vols avec PySpark", "cube.records": "enregistrements traités", "cube.l2": "erreur L2 relative moyenne", "cube.hiper": "Hypertension · ENSANUT", "cube.churn": "Rotation du personnel", "cube.sims": "simulations par personne", "stack.pause": "Mettre en pause le bandeau technologique",
       "about.label": "Apprenez à me connaître", "about.title.pre": "À propos de", "about.title.em": "moi",
-      "about.hello": "Bonjour, je suis Roberto.", "about.lead": "Je suis physicien de formation et je travaille aujourd'hui en data engineering et MLOps : je construis des pipelines avec PySpark et SQL et je mets des modèles en production avec FastAPI, Docker et CI. Du labo, j'ai gardé une habitude : mesurer avant d'affirmer.",
+      "about.hello": "Bonjour, je suis Roberto.", "about.lead": "Je suis physicien de formation et je me consacre au data engineering et au MLOps. Je construis des pipelines avec PySpark et SQL, et je mets des modèles en production avec FastAPI, Docker et CI. Du labo, j'ai gardé une habitude : mesurer avant d'affirmer.",
       "about.body": "J'enseigne aussi la programmation et les maths chez Algonova, de Scratch et Python jusqu'à Lua dans Roblox Studio. Si je ne peux pas expliquer une décision technique à quelqu'un qui débute, c'est que je ne la comprends pas encore.",
-      "about.edu.title": "Formation et langues", "about.edu.degrees": "Diplômes", "about.edu.msc": "Master en informatique", "about.edu.mscMeta": "2025 – en cours", "about.edu.mscNote": "Deep learning et vision par ordinateur · mémoire sur les PINNs pour simuler le speckle optique", "about.edu.bscNote": "Poster en premier auteur au Congrès national de physique du Mexique 2023", "about.edu.bsc": "Licence de physique", "about.edu.langs": "Langues", "about.edu.es": "Espagnol", "about.edu.esLvl": "Natif", "about.edu.en": "Anglais",
+      "about.edu.title": "Formation et langues", "about.edu.degrees": "Diplômes", "about.edu.msc": "Master en informatique", "about.edu.mscMeta": "2025 – en cours", "about.edu.mscNote": "Deep learning et vision par ordinateur · mémoire sur les PINNs pour simuler le speckle optique", "about.edu.bscNote": "Poster en tant qu'auteur au Congrès national de physique du Mexique 2023", "about.edu.bsc": "Licence de physique", "about.edu.langs": "Langues", "about.edu.es": "Espagnol", "about.edu.esLvl": "Natif", "about.edu.en": "Anglais",
       "about.log.title": "Carnet de labo : trois bugs trouvés en mesurant",
       "about.log.sub": "Système de scoring de crédit, 307 511 demandes",
       "about.log.link": "Voir le dépôt",
       "about.log1.title": "Une AUC élevée ne garantit pas des probabilités fiables",
       "about.log1.desc": "Avec class_weight=\"balanced\", le score de Brier était pire que de toujours prédire le taux de base (0,0742). Je l'ai retiré et la calibration est devenue excellente sans perte de pouvoir prédictif.",
       "about.log2.title": "17 tests au vert ne suffisaient pas",
-      "about.log2.desc": "J'ai testé le modèle depuis ma propre interface, comme le ferait un utilisateur, et un bug de production est apparu : l'API recevait None là où pandas attendait NaN.",
+      "about.log2.desc": "J'ai testé le modèle depuis ma propre interface, comme le ferait un utilisateur, et un bug qu'aucun test ne couvrait est apparu : l'API recevait None là où pandas attendait NaN.",
       "about.log3.title": "SQL n'est pas pandas",
       "about.log3.desc": "J'ai réécrit les agrégations dans DuckDB avec un test d'équivalence, qui a révélé une vraie différence : SUM() sur un groupe composé uniquement de valeurs NULL renvoie 0 dans pandas et NULL en SQL.",
       "skills.label": "Compétences acquises", "skills.title.pre": "Stack",
@@ -379,7 +379,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "skills.soft.s5": "Résolution de problèmes", "skills.soft.s6": "Adaptabilité",
       "skills.soft.s7": "Apprentissage continu", "skills.soft.s8": "Pensée critique",
       "skills.soft.s9": "Pensée analytique",
-      "exp.label": "Parcours professionnel", "exp.title.pre": "Expérience", "exp.title.em": "Professionnelle",
+      "exp.label": "Parcours professionnel", "exp.title.pre": "Expérience", "exp.title.em": "professionnelle",
       "certs.label": "Progrès continu", "certs.title.pre": "Formation et", "certs.title.em": "certifications",
       "projects.label": "Travaux sélectionnés", "projects.title.pre": "Projets", "projects.title.em": "en vedette",
       "projects.lead": "Pipelines de données, modèles en production et physique computationnelle appliqués à des problèmes réels.",
@@ -402,7 +402,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "pipe.raw": "Vols bruts",
       "pipe.quality": "Qualité",
       "pipe.dups": "−5 561 doublons",
-      "bars.cap": "En test (539 176 lignes) : modèle de base (gris) → avec validation croisée (couleur)",
+      "bars.cap": "Sur le jeu de test (539 176 lignes) : modèle de base (gris) → avec validation croisée (couleur)",
       "speckle.cap": "Speckle en direct : interférence de 24 ondes à phase aléatoire, calculée dans votre navigateur avec WebGL.",
       "proj.carousel": "Projets",
       "proj.prev": "Projet précédent",
@@ -430,15 +430,15 @@ document.addEventListener("DOMContentLoaded", () => {
       "exp.3.b1": "Enseignement individuel des algorithmes et structures de données en Python pour résoudre des problèmes d'ingénierie.",
       "exp.3.b2": "Accompagnement sur les bibliothèques scientifiques (NumPy, Pandas, Matplotlib) pour analyser et visualiser des phénomènes physiques.",
       "exp.4.period": "Octobre 2023",
-      "exp.4.role": "Chercheur · Analyse de données",
+      "exp.4.role": "Auteur · Recherche expérimentale",
       "exp.4.company": "66e Congrès national de physique · Société mexicaine de physique · Morelia, Michoacán",
-      "exp.4.b1": "Recherche sur la génération de son par effet thermoacoustique à l'aide de capteurs de température et de son.",
-      "exp.4.b2": "Analyse de données de capteurs pour la prédiction d'anomalies. Attestation SMF ID LXVI-007129, domaine état solide.",
+      "exp.4.b1": "Poster sur la génération de son par effet thermoacoustique : conception et fabrication d'un dispositif en oxyde de graphène (méthode de Hummers) entre deux électrodes coplanaires.",
+      "exp.4.b2": "Mesures à l'oscilloscope : les fréquences acoustiques valaient environ le double de la fréquence d'excitation. Attestation SMF ID LXVI-007129, domaine état solide.",
       "exp.5.period": "Octobre 2022",
-      "exp.5.role": "Appui en analyse et visualisation de données",
+      "exp.5.role": "Auteur et intervenant · Vulgarisation scientifique",
       "exp.5.company": "Semaine de vulgarisation scientifique · UJAT · Cunduacán, Tabasco",
-      "exp.5.b1": "Développement de scripts Python pour l'analyse de données et la génération automatisée de rapports.",
-      "exp.5.b2": "Analyse et comparaison de couleurs avec des visualisations Matplotlib et Seaborn.",
+      "exp.5.b1": "Poster « Les couleurs sont partout » au XXXIIe Forum de physique (DACB-UJAT) : les théories de la couleur, des expériences de Newton à la théorie de Young-Helmholtz.",
+      "exp.5.b2": "Pourquoi le ciel est bleu et le coucher de soleil orange : diffusion de la lumière et perception des couleurs par l'œil humain.",
       "skills.config": "Voir mon profil en config",
       "skills.copy": "Copier",
       "skills.copied": "Copié",
@@ -614,7 +614,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const lang = localStorage.getItem("lang") || "es";
       const t = translations[lang] || translations.es;
       try {
-        await navigator.clipboard.writeText(document.querySelector(".profile-config code").innerText);
+        await navigator.clipboard.writeText(document.querySelector(".profile-config code").textContent);
         const swap = (txt, done) => {
           copyBtn.classList.add("swap");
           setTimeout(() => { copyBtn.textContent = txt; copyBtn.classList.toggle("done", done); copyBtn.classList.remove("swap"); }, 120);
@@ -632,124 +632,84 @@ document.addEventListener("DOMContentLoaded", () => {
     a._t = setTimeout(() => a.classList.remove("done"), 2000);
   }));
 
-  // Video de presentación: solo se abre con el botón del hero (Roberto, 2026-12-09). Escape y foco los da el <dialog>;
-  // también se cierra con la ×, con un clic fuera del video (el clic en ::backdrop llega al <dialog>) y al terminar.
+  // Video de presentación: se abre con un clic en cualquier cara del cubo 3D del hero (Roberto, 2026-12-10; antes,
+  // con un botón junto a LinkedIn y GitHub que Roberto quitó). Con teclado, con la cara del video (la única enfocable). Escape y foco los da el <dialog>; también se cierra con la ×, con un clic fuera del video
+  // (el clic en ::backdrop llega al <dialog>) y al terminar.
   const vd = document.getElementById("video-dialog");
   if (vd) {
     const vid = vd.querySelector("video");
-    document.querySelector(".video-open").addEventListener("click", () => { vd.showModal(); vid.play().catch(() => {}); });
+    document.querySelectorAll(".cubo3d-cara").forEach(b => b.addEventListener("click", () => { vd.showModal(); vid.play().catch(() => {}); }));
     vd.querySelector(".video-close").addEventListener("click", () => vd.close());
     vd.addEventListener("click", e => { if (e.target === vd) vd.close(); });
     vd.addEventListener("close", () => vid.pause());
     vid.addEventListener("ended", () => vd.close());
   }
 
-  // Hero: malla 3D de puntos que ondula (WebGL, sin librerías; Roberto pidió algo interactivo en el inicio, 2026-12-08).
-  // El puntero deja caer ondas que se cruzan, un clic o un toque suelta una más fuerte y la cámara se inclina un poco
-  // hacia el puntero. Sin interacción cae una onda sola cada pocos segundos. Se pausa fuera de pantalla; con
-  // reduced-motion va más lenta, sin ondas al mover ni cámara que siga al puntero (los clics sí responden).
-  (() => {
-    const cv = document.getElementById("hero-field"), hero = document.getElementById("home");
-    const gl = cv && cv.getContext("webgl", { premultipliedAlpha: false });
-    if (!gl || !hero) return;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, RN = 10;
-    const prog = gl.createProgram();
-    const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s); };
-    shader(gl.VERTEX_SHADER, `
-      attribute vec2 a; uniform mat4 m; uniform float t, ps, fade, hx, gain; uniform vec4 rp[${RN}]; varying float v;
-      void main() {
-        float y = 0.16 * sin(0.5 * a.x + 0.6 * t) * cos(0.4 * a.y + 0.45 * t) + 0.07 * sin(1.2 * a.x - 0.8 * t + 0.7 * a.y);
-        for (int i = 0; i < ${RN}; i++) {           // onda i: centro (x, z), instante en que cayó y amplitud
-          float age = t - rp[i].z, r = distance(a, rp[i].xy), f = 2.4 * age - r;
-          if (age > 0.0 && age < 9.0) y += rp[i].w * sin(2.6 * f) * smoothstep(0.0, 0.8, f) * exp(-0.5 * age) / (1.0 + 0.35 * r);
-        }
-        vec4 c = m * vec4(a.x, y, a.y, 1.0);
-        gl_Position = c;
-        gl_PointSize = max(1.0, ps * (1.0 + 0.8 * y) / c.w);
-        v = gain * fade * (1.0 - smoothstep(7.0, 24.0, c.w)) * (1.0 - smoothstep(0.7, 1.0, abs(a.x) / hx)) * (0.5 + 1.2 * clamp(y, 0.0, 0.45));
-      }`);
-    shader(gl.FRAGMENT_SHADER, `
-      precision mediump float; uniform vec3 col; varying float v;
-      void main() { vec2 d = gl_PointCoord - 0.5; if (dot(d, d) > 0.25) discard; gl_FragColor = vec4(col, v); }`);
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
-    gl.useProgram(prog);
-    const U = {}; ["m", "t", "ps", "fade", "hx", "gain", "rp", "col"].forEach((k) => { U[k] = gl.getUniformLocation(prog, k); });
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    const loc = gl.getAttribLocation(prog, "a");
-    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-
-    // Cámara: perspectiva de 50° mirando la malla desde arriba; matrices en orden de columnas, como las pide WebGL.
-    const sub = (p, q) => [p[0] - q[0], p[1] - q[1], p[2] - q[2]], dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
-    const cross = (p, q) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
-    const unit = (p) => { const l = Math.hypot(...p); return p.map((c) => c / l); };
-    const TAN = Math.tan((50 * Math.PI) / 360);
-    let W = 1, H = 1, n = 0, hx = 16, eye = [0, 0, 0], bx = [1, 0, 0], by = [0, 1, 0], bz = [0, 0, 1];
-    const matrix = (cx, cy) => {
-      eye = [cx, 3.4 + cy, 6.5];
-      bz = unit(sub(eye, [cx * 0.4, 0, -6])); bx = unit(cross([0, 1, 0], bz)); by = cross(bz, bx);
-      const asp = W / H, near = 0.1, far = 60, k = 1 / TAN;
-      const P = [k / asp, 0, 0, 0, 0, k, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, (2 * far * near) / (near - far), 0];
-      const V = [bx[0], by[0], bz[0], 0, bx[1], by[1], bz[1], 0, bx[2], by[2], bz[2], 0, -dot(bx, eye), -dot(by, eye), -dot(bz, eye), 1];
-      const M = new Float32Array(16);
-      for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let q = 0; q < 4; q++) M[c * 4 + r] += P[q * 4 + r] * V[c * 4 + q];
-      return M;
+  // Hero: cubo 3D de proyectos (CSS 3D, sin librerías; Roberto, 2026-12-10, como el de olyviatweets.vercel.app).
+  // Mientras nadie lo toca gira sin parar (24°/s, una vuelta cada 15 s); se puede arrastrar y, al soltarlo, su inercia
+  // se funde otra vez con ese giro y vuelve a su inclinación (Roberto, 2026-12-10). Un arrastre no cuenta como clic.
+  // Con Tab se enfoca la cara del video y el cubo la pone de frente. Se pausa fuera de pantalla; con reduced-motion no gira solo.
+  const cubo3d = document.querySelector(".cubo3d");
+  if (cubo3d) {
+    const escena = cubo3d.querySelector(".cubo3d-escena"), cubo = cubo3d.querySelector(".cubo3d-cubo");
+    const lento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const FRENTE = [-18, -28];                                                      // vista de la cara del video
+    const GIRO = lento ? 0 : 24;                                                    // grados por segundo
+    const INCL = matchMedia("(max-width: 600px)").matches ? -12 : -22;              // en celular menos inclinado: se ve de frente la cara del video
+    let rx = INCL, ry = -35, vx = 0, vy = GIRO, ant = 0, arr = null, meta = null, visible = false, corre = false, arrastro = false;
+    const cuadro = (ahora) => {
+      const dt = Math.min(0.05, (ahora - ant) / 1000); ant = ahora;
+      if (meta) { rx += (meta[0] - rx) * Math.min(1, dt * 8); ry += (meta[1] - ry) * Math.min(1, dt * 8); }
+      else if (!arr) {
+        const f = Math.pow(0.04, dt); vx *= f; vy = GIRO + (vy - GIRO) * f;          // la inercia vuelve al giro en ~1 s
+        rx += vx * dt + (INCL - rx) * dt * 0.8; ry += vy * dt;
+      }
+      rx = Math.max(-85, Math.min(85, rx));
+      cubo.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      if (visible) requestAnimationFrame(cuadro); else corre = false;
     };
-    // Del puntero al punto de la malla (plano y = 0) que tiene debajo; null si apunta por encima del horizonte.
-    const hit = (e) => {
-      const r = cv.getBoundingClientRect(), nx = ((e.clientX - r.left) / r.width) * 2 - 1, ny = 1 - ((e.clientY - r.top) / r.height) * 2;
-      const d = [0, 1, 2].map((i) => -bz[i] + nx * TAN * (W / H) * bx[i] + ny * TAN * by[i]);
-      return d[1] < -0.01 ? [eye[0] - (eye[1] / d[1]) * d[0], eye[2] - (eye[1] / d[1]) * d[2], nx, ny] : null;
-    };
-
-    const size = () => {
-      const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
-      W = r.width || 1; H = r.height || 1; cv.width = W * dpr; cv.height = H * dpr; gl.viewport(0, 0, cv.width, cv.height);
-      hx = Math.min(16, Math.max(6, (9 * W) / H));   // ancho de la malla según la pantalla: 16 en 16:9, 6 en un móvil vertical
-      const cols = 160, rows = 110, pts = new Float32Array(cols * rows * 2);
-      for (let j = 0, k = 0; j < rows; j++) for (let i = 0; i < cols; i++) { pts[k++] = -hx + (2 * hx * i) / (cols - 1); pts[k++] = 3 - (23 * j) / (rows - 1); }
-      gl.bufferData(gl.ARRAY_BUFFER, pts, gl.STATIC_DRAW); n = cols * rows;
-      gl.uniform1f(U.ps, 19 * dpr); gl.uniform1f(U.hx, hx);
-    };
-    const color = () => {   // la tinta del tema (graphite-50 o stone-900) con una opacidad que no compita con el texto
-      gl.uniform3fv(U.col, getComputedStyle(document.documentElement).getPropertyValue("--accent-rgb").split(",").map((c) => c / 255));
-      gl.uniform1f(U.gain, document.documentElement.dataset.theme === "light" ? 0.85 : 1.15);
-    };
-
-    const rp = new Float32Array(RN * 4).fill(-99);
-    let t = 0, ri = 0, fade = 0, cx = 0, cy = 0, tcx = 0, tcy = 0, last = null, lastIn = -9, lastIdle = 0, running = false, visible = true;
-    const drop = (x, z, amp) => { rp.set([x, z, t, amp], ri * 4); ri = (ri + 1) % RN; };
-    const frame = () => {
-      if (!document.documentElement.classList.contains("intro")) fade += (1 - fade) * 0.03;
-      if (!reduce && t - lastIn > 3.5 && t - lastIdle > 2.8) { lastIdle = t; drop((Math.random() - 0.5) * hx, -2 - Math.random() * 9, 0.35); }
-      cx += (tcx - cx) * 0.05; cy += (tcy - cy) * 0.05;
-      gl.uniformMatrix4fv(U.m, false, matrix(cx, cy));
-      gl.uniform1f(U.t, t); gl.uniform1f(U.fade, fade); gl.uniform4fv(U.rp, rp);
-      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, n);
-    };
-    const loop = () => {
-      if (!visible || document.hidden) { running = false; return; }
-      t += reduce ? 0.006 : 0.016; frame(); requestAnimationFrame(loop);
-    };
-    const start = () => { if (!running) { running = true; requestAnimationFrame(loop); } };
-
-    hero.addEventListener("pointermove", (e) => {
-      const h = hit(e);
-      if (reduce || !h) return;
-      tcx = h[2] * 1.2; tcy = h[3] * 0.5; lastIn = t;
-      if (!last || (Math.hypot(h[0] - last[0], h[1] - last[1]) > 1.2 && t - last[2] > 0.12)) { drop(h[0], h[1], 0.22); last = [h[0], h[1], t]; }
+    const arranca = () => { if (!corre) { corre = true; ant = performance.now(); requestAnimationFrame(cuadro); } };
+    // la primera vez que se ve, el ▶ late una vez: pista de que el cubo abre el video (Roberto, comité 2026-12-10)
+    let pulso = false;
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting; if (visible) arranca();
+      if (visible && !pulso && !lento) { pulso = true; setTimeout(() => cubo3d.classList.add("pulsa"), 900); }
+    }, { threshold: 0.6 }).observe(cubo3d);
+    escena.addEventListener("pointerdown", (e) => { arr = { x: e.clientX, y: e.clientY, t: performance.now(), mov: 0 }; meta = null; vx = vy = 0; });
+    addEventListener("pointermove", (e) => {
+      if (!arr) return;
+      const dx = e.clientX - arr.x, dy = e.clientY - arr.y, t = performance.now(), dt = Math.max(0.008, (t - arr.t) / 1000);
+      ry += dx * 0.45; rx -= dy * 0.45; vy = dx * 0.45 / dt; vx = -dy * 0.45 / dt;
+      arr.mov += Math.abs(dx) + Math.abs(dy); arr.x = e.clientX; arr.y = e.clientY; arr.t = t;
     });
-    hero.addEventListener("pointerdown", (e) => { const h = hit(e); if (h) { drop(h[0], h[1], 0.6); lastIn = t; } });
-    hero.addEventListener("pointerleave", () => { tcx = 0; tcy = 0; });
-
-    size(); color(); drop(0, -4, 0.45);
-    new ResizeObserver(size).observe(cv);
-    new MutationObserver(color).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(cv);
-    document.addEventListener("visibilitychange", start);
-    start();
-  })();
+    const suelta = () => {
+      if (!arr) return;
+      arrastro = arr.mov > 6; setTimeout(() => { arrastro = false; });             // el clic llega justo después
+      if (performance.now() - arr.t > 80) vx = vy = 0;                             // se detuvo antes de soltar
+      arr = null;
+    };
+    addEventListener("pointerup", suelta);
+    addEventListener("pointercancel", suelta);                                     // móvil: el navegador tomó el scroll
+    cubo.addEventListener("click", (e) => { if (arrastro) { e.preventDefault(); e.stopPropagation(); } }, true);
+    cubo.addEventListener("dragstart", (e) => e.preventDefault());
+    cubo.addEventListener("focusin", (e) => { const c = e.target.closest(".cubo3d-cara"); if (c && c.matches(":focus-visible")) { meta = FRENTE; } });
+    cubo.addEventListener("focusout", () => { meta = null; });
+    // dibujos de dos caras, en la tinta del tema: histograma de simulaciones y onda de Helmholtz 2D en malla
+    const barras = cubo3d.querySelector(".c-barras");
+    for (let k = 0; k < 22; k++) { const z = (k - 9) / 4.5, i = document.createElement("i"); i.style.height = (8 + 92 * Math.exp(-z * z / 2)) + "%"; barras.appendChild(i); }
+    const N = 26, S = 190, yaw = 0.8, pt = (i, j) => {
+      const x = -1 + 2 * i / (N - 1), y = -1 + 2 * j / (N - 1), z = 0.3 * Math.sin(2 * Math.PI * x) * Math.sin(1.5 * Math.PI * y);
+      const xr = x * Math.cos(yaw) - y * Math.sin(yaw), yr = x * Math.sin(yaw) + y * Math.cos(yaw);
+      return [300 + xr * S, 160 + yr * S * 0.42 - z * S, yr];
+    };
+    let malla = "";
+    for (let d = 0; d < 2; d++) for (let a = 0; a < N; a++) {
+      let p = 0; const xy = [];
+      for (let k = 0; k < N; k++) { const [x, y, yr] = d ? pt(k, a) : pt(a, k); p += yr; xy.push(x.toFixed(1) + "," + y.toFixed(1)); }
+      malla += `<polyline points="${xy.join(" ")}" fill="none" stroke="currentColor" stroke-width="2" opacity="${(0.2 + 0.55 * Math.min(1, Math.max(0, (p / N + 1.4) / 2.8))).toFixed(2)}"/>`;
+    }
+    cubo3d.querySelector(".c-onda").innerHTML = malla;
+  }
 
   // Métricas del caso destacado: cuentan hasta su valor real al entrar en pantalla (una vez).
   const dds = document.querySelectorAll(".proj-metrics dd");
@@ -780,7 +740,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const cv = intro.querySelector("canvas"), c = cv.getContext("2d");
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const T = translations[localStorage.getItem("lang") || "es"] || translations.es;
-    const BG = "#1F1E1C", BG2 = "#262523", FG = "#F8F7F4", MU = "#A3A19F", AC = "#F8F7F4", LN = "#3B3A38";
+    // la intro usa la paleta del tema guardado, así no hay salto de oscuro a claro al terminar (comité, 2026-12-10)
+    const claro = document.documentElement.getAttribute("data-theme") === "light";
+    const [BG, BG2, FG, MU, AC, LN, CE] = claro
+      ? ["#DAD6CD", "#EFEBE2", "#27241D", "#56524B", "#27241D", "#BDB8AD", "#C9C4B9"]
+      : ["#1F1E1C", "#262523", "#F8F7F4", "#A3A19F", "#F8F7F4", "#3B3A38", "#333230"];
     const CUTS = [0, 800, 1600, 2500, 3900];   // inicio de cada escena y fin del reel (ms)
     const rnd = Array.from({ length: 512 }, () => Math.random());
     const eo = (k) => 1 - Math.pow(2, -10 * Math.min(1, Math.max(0, k)));   // ease-out expo
@@ -818,7 +782,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (a <= 0) continue;
         const q = rnd[(i * 37 + j * 101 + tick * 13) % 512], s = cell * 0.62 * (0.5 + 0.5 * a);
         c.globalAlpha = a;
-        c.fillStyle = q > 0.9 ? AC : q > 0.85 ? FG : "#333230";
+        c.fillStyle = q > 0.9 ? AC : q > 0.85 ? FG : CE;
         c.beginPath(); c.roundRect(ox + i * cell + (cell - s) / 2, oy + j * cell + (cell - s) / 2, s, s, s * 0.22); c.fill();
       }
       c.globalAlpha = 1;
