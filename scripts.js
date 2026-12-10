@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav.skills": "Skills", "nav.certs": "Certificaciones", "nav.projects": "Proyectos", "nav.contact": "Contacto",
       "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Hola, soy",
       "hero.role": "Ingeniería de datos y machine learning con formación en física: soluciones medibles, confiables y listas para producción.",
-      "hero.cv": "Descargar CV", "hero.contact": "Contáctame", "hero.projects": "Ver proyectos", "video.open": "Ver video · 37 s", "video.title": "Video de presentación: mis proyectos en 37 segundos", "video.close": "Cerrar video", "cube.aria": "Proyectos en un cubo 3D: arrastra para girar", "cube.scoring": "Scoring crediticio", "cube.flights": "Vuelos con PySpark", "cube.records": "registros procesados", "cube.l2": "error L2 relativo medio", "cube.hiper": "Hipertensión · ENSANUT", "cube.churn": "Rotación de personal", "cube.sims": "simulaciones por persona", "stack.pause": "Pausar la cinta de tecnologías",
+      "hero.cv": "Descargar CV", "hero.contact": "Contáctame", "hero.projects": "Ver proyectos", "video.open": "Ver video · 37 s", "video.sound": "Ver con sonido", "cube.video": "Video · 37 s", "video.title": "Video de presentación: mis proyectos en 37 segundos", "video.close": "Cerrar video", "cube.aria": "Proyectos en un cubo 3D: arrastra para girar", "cube.scoring": "Scoring crediticio", "cube.flights": "Vuelos con PySpark", "cube.records": "registros procesados", "cube.l2": "error L2 relativo medio", "cube.hiper": "Hipertensión · ENSANUT", "cube.churn": "Rotación de personal", "cube.sims": "simulaciones por persona", "stack.pause": "Pausar la cinta de tecnologías",
       "about.label": "Conoce más", "about.title.pre": "Sobre", "about.title.em": "mí",
       "about.hello": "Hola, soy Roberto.", "about.lead": "Soy físico de formación y me dedico a la ingeniería de datos y MLOps. Construyo pipelines con PySpark y SQL, y llevo modelos a producción con FastAPI, Docker y CI. Del laboratorio traigo un hábito: medir antes de afirmar.",
       "about.body": "También enseño programación y matemáticas en Algonova, de Scratch y Python a Lua en Roblox Studio. Si no puedo explicarle una decisión técnica a alguien que apenas empieza, es que todavía no la entiendo.",
@@ -133,7 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav.skills": "Skills", "nav.certs": "Certifications", "nav.projects": "Projects", "nav.contact": "Contact",
       "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Hi, I'm",
       "hero.role": "Data engineering and machine learning with a physics background: measurable, reliable, production-ready solutions.",
-      "hero.cv": "Download CV", "hero.contact": "Contact me", "hero.projects": "View projects", "video.open": "Video in Spanish · 37 s", "video.title": "Intro video: my projects in 37 seconds (in Spanish)", "video.close": "Close video", "cube.aria": "Projects on a 3D cube: drag to spin", "cube.scoring": "Credit scoring", "cube.flights": "Flights with PySpark", "cube.records": "records processed", "cube.l2": "mean relative L2 error", "cube.hiper": "Hypertension · ENSANUT", "cube.churn": "Employee attrition", "cube.sims": "simulations per person", "stack.pause": "Pause the tech strip",
+      "hero.cv": "Download CV", "hero.contact": "Contact me", "hero.projects": "View projects", "video.open": "Video in Spanish · 37 s", "video.sound": "Watch with sound", "cube.video": "Video in Spanish · 37 s", "video.title": "Intro video: my projects in 37 seconds (in Spanish)", "video.close": "Close video", "cube.aria": "Projects on a 3D cube: drag to spin", "cube.scoring": "Credit scoring", "cube.flights": "Flights with PySpark", "cube.records": "records processed", "cube.l2": "mean relative L2 error", "cube.hiper": "Hypertension · ENSANUT", "cube.churn": "Employee attrition", "cube.sims": "simulations per person", "stack.pause": "Pause the tech strip",
       "about.label": "Get to know me", "about.title.pre": "About", "about.title.em": "me",
       "about.hello": "Hi, I'm Roberto.", "about.lead": "I'm a physicist by training and I focus on data engineering and MLOps. I build pipelines with PySpark and SQL, and take models to production with FastAPI, Docker and CI. From the lab I kept one habit: measure before you claim.",
       "about.body": "I also teach programming and math at Algonova, from Scratch and Python to Lua in Roblox Studio. If I can't explain a technical decision to someone who's just starting, I don't understand it yet.",
@@ -243,7 +243,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav.skills": "Skills", "nav.certs": "Zertifikate", "nav.projects": "Projekte", "nav.contact": "Kontakt",
       "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Hallo, ich bin",
       "hero.role": "Data Engineering und Machine Learning mit physikalischem Hintergrund: messbare, zuverlässige und produktionsreife Lösungen.",
-      "hero.cv": "Lebenslauf herunterladen", "hero.contact": "Kontakt aufnehmen", "hero.projects": "Projekte ansehen", "video.open": "Video auf Spanisch · 37 s", "video.title": "Vorstellungsvideo: meine Projekte in 37 Sekunden (auf Spanisch)", "video.close": "Video schließen", "cube.aria": "Projekte auf einem 3D-Würfel: zum Drehen ziehen", "cube.scoring": "Kredit-Scoring", "cube.flights": "Flüge mit PySpark", "cube.records": "verarbeitete Datensätze", "cube.l2": "mittlerer relativer L2-Fehler", "cube.hiper": "Bluthochdruck · ENSANUT", "cube.churn": "Mitarbeiterfluktuation", "cube.sims": "Simulationen pro Person", "stack.pause": "Technologie-Laufband anhalten",
+      "hero.cv": "Lebenslauf herunterladen", "hero.contact": "Kontakt aufnehmen", "hero.projects": "Projekte ansehen", "video.open": "Video auf Spanisch · 37 s", "video.sound": "Mit Ton ansehen", "cube.video": "Video auf Spanisch · 37 s", "video.title": "Vorstellungsvideo: meine Projekte in 37 Sekunden (auf Spanisch)", "video.close": "Video schließen", "cube.aria": "Projekte auf einem 3D-Würfel: zum Drehen ziehen", "cube.scoring": "Kredit-Scoring", "cube.flights": "Flüge mit PySpark", "cube.records": "verarbeitete Datensätze", "cube.l2": "mittlerer relativer L2-Fehler", "cube.hiper": "Bluthochdruck · ENSANUT", "cube.churn": "Mitarbeiterfluktuation", "cube.sims": "Simulationen pro Person", "stack.pause": "Technologie-Laufband anhalten",
       "about.label": "Lerne mich kennen", "about.title.pre": "Über", "about.title.em": "mich",
       "about.hello": "Hallo, ich bin Roberto.", "about.lead": "Ich bin Physiker von Haus aus und widme mich Data Engineering und MLOps. Ich baue Pipelines mit PySpark und SQL und bringe Modelle mit FastAPI, Docker und CI in Produktion. Aus dem Labor habe ich eine Gewohnheit mitgenommen: erst messen, dann behaupten.",
       "about.body": "Außerdem unterrichte ich Programmieren und Mathematik bei Algonova, von Scratch und Python bis Lua in Roblox Studio. Wenn ich eine technische Entscheidung jemandem, der gerade anfängt, nicht erklären kann, habe ich sie selbst noch nicht verstanden.",
@@ -353,7 +353,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav.skills": "Compétences", "nav.certs": "Certifications", "nav.projects": "Projets", "nav.contact": "Contact",
       "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Bonjour, je suis",
       "hero.role": "Ingénierie des données et machine learning, avec une formation en physique : des solutions mesurables, fiables et prêtes pour la production.",
-      "hero.cv": "Télécharger CV", "hero.contact": "Me contacter", "hero.projects": "Voir les projets", "video.open": "Vidéo en espagnol · 37 s", "video.title": "Vidéo de présentation : mes projets en 37 secondes (en espagnol)", "video.close": "Fermer la vidéo", "cube.aria": "Projets sur un cube 3D : glisser pour tourner", "cube.scoring": "Scoring de crédit", "cube.flights": "Vols avec PySpark", "cube.records": "enregistrements traités", "cube.l2": "erreur L2 relative moyenne", "cube.hiper": "Hypertension · ENSANUT", "cube.churn": "Rotation du personnel", "cube.sims": "simulations par personne", "stack.pause": "Mettre en pause le bandeau technologique",
+      "hero.cv": "Télécharger CV", "hero.contact": "Me contacter", "hero.projects": "Voir les projets", "video.open": "Vidéo en espagnol · 37 s", "video.sound": "Voir avec le son", "cube.video": "Vidéo en espagnol · 37 s", "video.title": "Vidéo de présentation : mes projets en 37 secondes (en espagnol)", "video.close": "Fermer la vidéo", "cube.aria": "Projets sur un cube 3D : glisser pour tourner", "cube.scoring": "Scoring de crédit", "cube.flights": "Vols avec PySpark", "cube.records": "enregistrements traités", "cube.l2": "erreur L2 relative moyenne", "cube.hiper": "Hypertension · ENSANUT", "cube.churn": "Rotation du personnel", "cube.sims": "simulations par personne", "stack.pause": "Mettre en pause le bandeau technologique",
       "about.label": "Apprenez à me connaître", "about.title.pre": "À propos de", "about.title.em": "moi",
       "about.hello": "Bonjour, je suis Roberto.", "about.lead": "Je suis physicien de formation et je me consacre au data engineering et au MLOps. Je construis des pipelines avec PySpark et SQL, et je mets des modèles en production avec FastAPI, Docker et CI. Du labo, j'ai gardé une habitude : mesurer avant d'affirmer.",
       "about.body": "J'enseigne aussi la programmation et les maths chez Algonova, de Scratch et Python jusqu'à Lua dans Roblox Studio. Si je ne peux pas expliquer une décision technique à quelqu'un qui débute, c'est que je ne la comprends pas encore.",
@@ -640,13 +640,13 @@ document.addEventListener("DOMContentLoaded", () => {
     a._t = setTimeout(() => a.classList.remove("done"), 2000);
   }));
 
-  // Video de presentación: se abre con «Ver video · 37 s» bajo el cubo 3D del hero o con un clic en cualquier cara
-  // (Roberto, 2026-12-10: sin texto nadie sabía que el cubo tenía un video). Escape y foco los da el <dialog>; también
-  // se cierra con la ×, con un clic fuera del video (el clic en ::backdrop llega al <dialog>) y al terminar.
+  // Video de presentación: se abre con un clic en cualquier cara del cubo 3D del hero; con teclado, con la cara del video
+  // (la única enfocable). Escape y foco los da el <dialog>; también se cierra con la ×, con un clic fuera del video
+  // (el clic en ::backdrop llega al <dialog>) y al terminar.
   const vd = document.getElementById("video-dialog");
   if (vd) {
     const vid = vd.querySelector("video");
-    document.querySelectorAll(".cubo3d-cara, .cubo-video").forEach(b => b.addEventListener("click", () => { vd.showModal(); vid.play().catch(() => {}); }));
+    document.querySelectorAll(".cubo3d-cara").forEach(b => b.addEventListener("click", () => { vd.showModal(); vid.play().catch(() => {}); }));
     vd.querySelector(".video-close").addEventListener("click", () => vd.close());
     vd.addEventListener("click", e => { if (e.target === vd) vd.close(); });
     vd.addEventListener("close", () => vid.pause());
@@ -654,36 +654,53 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Hero: cubo 3D de proyectos (CSS 3D, sin librerías; Roberto, 2026-12-10, como el de olyviatweets.vercel.app).
-  // Mientras nadie lo toca gira sin parar (24°/s, una vuelta cada 15 s); se puede arrastrar y, al soltarlo, su inercia
-  // se funde otra vez con ese giro y vuelve a su inclinación (Roberto, 2026-12-10). Un arrastre no cuenta como clic.
-  // Con «Ver video» enfocado o bajo el puntero, el cubo pone de frente la cara del video. Se pausa fuera de pantalla; con reduced-motion no gira solo.
+  // Mientras nadie lo toca gira (24°/s) y en cada vuelta se detiene 3 s con la cara del video de frente, que se mueve sin
+  // sonido (Roberto, 2026-12-10, propuesta 4 de 4: con el ▶ quieto nadie sabía que había un video). Se puede arrastrar y,
+  // al soltarlo, su inercia se funde otra vez con el giro y vuelve a su inclinación. Un arrastre no cuenta como clic.
+  // Con Tab se enfoca la cara del video y el cubo la pone de frente. Se pausa fuera de pantalla; con reduced-motion ni
+  // gira solo ni se mueve el video de la cara.
   const cubo3d = document.querySelector(".cubo3d");
   if (cubo3d) {
     const escena = cubo3d.querySelector(".cubo3d-escena"), cubo = cubo3d.querySelector(".cubo3d-cubo");
     const lento = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const FRENTE = [-18, -28];                                                      // vista de la cara del video
+    const PARADA = 3000;                                                            // ms detenido en la cara del video, cada vuelta
     const GIRO = lento ? 0 : 24;                                                    // grados por segundo
     const INCL = matchMedia("(max-width: 600px)").matches ? -12 : -22;              // en celular menos inclinado: se ve de frente la cara del video
-    let rx = INCL, ry = -35, vx = 0, vy = GIRO, ant = 0, arr = null, meta = null, visible = false, corre = false, arrastro = false;
+    // con la intro (1ª visita) arranca más atrás, para llegar a la cara del video y detenerse justo cuando ella se desvanece
+    // (3.4 s); sin intro, la primera parada llega de inmediato
+    const conIntro = GIRO && document.documentElement.classList.contains("intro");
+    let rx = INCL, ry = conIntro ? FRENTE[1] - 3 - GIRO * 3.4 : -35, vx = 0, vy = GIRO, ant = 0, arr = null, meta = null, parada = 0, porFoco = false, visible = false, corre = false, arrastro = false;
     const cuadro = (ahora) => {
       const dt = Math.min(0.05, (ahora - ant) / 1000); ant = ahora;
       if (meta) { rx += (meta[0] - rx) * Math.min(1, dt * 8); ry += (meta[1] - ry) * Math.min(1, dt * 8); }
       else if (!arr) {
         const f = Math.pow(0.04, dt); vx *= f; vy = GIRO + (vy - GIRO) * f;          // la inercia vuelve al giro en ~1 s
         rx += vx * dt + (INCL - rx) * dt * 0.8; ry += vy * dt;
+        // girando solo (no tras un arrastre), a 3° de tener de frente la cara del video frena en ella: a esa distancia el
+        // acercamiento (8 × distancia por segundo) va a 24°/s, la velocidad del giro, así que no hay salto
+        const falta = ((FRENTE[1] - ry) % 360 + 360) % 360;
+        if (GIRO && falta < 3 && Math.abs(vy - GIRO) < 0.5 && Math.abs(vx) < 0.5) {
+          meta = [INCL, ry + falta]; parada = ahora + PARADA; mueve();
+          cubo3d.classList.add("pulsa");   // en la primera parada «Ver con sonido» late una vez: pista de clic (comité 2026-12-10)
+        }
       }
+      if (parada && ahora > parada) { parada = 0; meta = null; vy = 0; mueve(); }  // sigue desde quieto: la inercia lo lleva al giro
       rx = Math.max(-85, Math.min(85, rx));
       cubo.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
       if (visible) requestAnimationFrame(cuadro); else corre = false;
     };
+    cubo.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;                  // la intro lee de aquí el giro desde su primer cuadro
     const arranca = () => { if (!corre) { corre = true; ant = performance.now(); requestAnimationFrame(cuadro); } };
-    // la primera vez que se ve, el ▶ late una vez: pista de que el cubo abre el video (Roberto, comité 2026-12-10)
-    let pulso = false;
-    new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting; if (visible) arranca();
-      if (visible && !pulso && !lento) { pulso = true; setTimeout(() => cubo3d.classList.add("pulsa"), 900); }
-    }, { threshold: 0.6 }).observe(cubo3d);
-    escena.addEventListener("pointerdown", (e) => { arr = { x: e.clientX, y: e.clientY, t: performance.now(), mov: 0 }; meta = null; vx = vy = 0; });
+    // el video de la cara se mueve (sin sonido) solo mientras el cubo está detenido en ella o la tiene enfocada, en pantalla
+    // y sin el video grande abierto; cada parada sigue donde se quedó la anterior. Con reduced-motion no se mueve.
+    const prev = cubo3d.querySelector(".c-prev");
+    if (!lento) prev.preload = "auto";                                              // listo para la primera parada, que llega enseguida
+    const mueve = () => { if ((parada || porFoco) && visible && !lento && !(vd && vd.open)) prev.play().catch(() => {}); else prev.pause(); };
+    cubo.addEventListener("click", mueve);                                         // el clic ya abrió el video grande en la cara
+    if (vd) vd.addEventListener("close", mueve);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) arranca(); mueve(); }, { threshold: 0.6 }).observe(cubo3d);
+    escena.addEventListener("pointerdown", (e) => { arr = { x: e.clientX, y: e.clientY, t: performance.now(), mov: 0 }; meta = null; parada = 0; vx = vy = 0; mueve(); });
     addEventListener("pointermove", (e) => {
       if (!arr) return;
       const dx = e.clientX - arr.x, dy = e.clientY - arr.y, t = performance.now(), dt = Math.max(0.008, (t - arr.t) / 1000);
@@ -700,13 +717,12 @@ document.addEventListener("DOMContentLoaded", () => {
     addEventListener("pointercancel", suelta);                                     // móvil: el navegador tomó el scroll
     cubo.addEventListener("click", (e) => { if (arrastro) { e.preventDefault(); e.stopPropagation(); } }, true);
     cubo.addEventListener("dragstart", (e) => e.preventDefault());
-    // «Ver video» con el puntero encima o con Tab: el cubo pone de frente la cara del video, por la vuelta más corta
-    const ver = cubo3d.querySelector(".cubo-video");
-    const deFrente = () => { meta = [FRENTE[0], FRENTE[1] + 360 * Math.round((ry - FRENTE[1]) / 360)]; };
-    ver.addEventListener("pointerenter", deFrente);
-    ver.addEventListener("pointerleave", () => { meta = null; });
-    ver.addEventListener("focus", () => { if (ver.matches(":focus-visible")) deFrente(); });
-    ver.addEventListener("blur", () => { meta = null; });
+    // con Tab, la cara del video se pone de frente (por la vuelta más corta) mientras tenga el foco
+    cubo.addEventListener("focusin", (e) => {
+      if (!e.target.matches(":focus-visible")) return;
+      porFoco = true; parada = 0; meta = [FRENTE[0], FRENTE[1] + 360 * Math.round((ry - FRENTE[1]) / 360)]; mueve();
+    });
+    cubo.addEventListener("focusout", () => { if (porFoco) { porFoco = false; meta = null; vy = 0; mueve(); } });
     // dibujos de dos caras, en la tinta del tema: histograma de simulaciones y onda de Helmholtz 2D en malla
     const barras = cubo3d.querySelector(".c-barras");
     for (let k = 0; k < 22; k++) { const z = (k - 9) / 4.5, i = document.createElement("i"); i.style.height = (8 + 92 * Math.exp(-z * z / 2)) + "%"; barras.appendChild(i); }
@@ -799,6 +815,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const CARD = getComputedStyle(document.documentElement).getPropertyValue("--bg-card").trim() || BG;
     const BORDE = claro ? "rgba(39,36,29,0.18)" : "rgba(248,247,244,0.10)";
     const poster = new Image(); poster.src = "assets/video/portafolio-poster.jpg";
+    const prev = document.querySelector(".c-prev");   // el video de la cara: ya empezado, se dibuja su cuadro, como en la cara real
     const L = (cuboEl && cuboEl.offsetWidth) || 261, HZ = L / 2 + 18, PERS = 1200, D2R = Math.PI / 180;
     const rem = parseFloat(getComputedStyle(document.body).fontSize) || 16, PAD = rem;
     const CARAS = {   // cara: [etiqueta, etiqueta del dato, dato, título, tamaño del dato] (como en el HTML del cubo)
@@ -828,13 +845,17 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     const contenido = (f) => {   // en coordenadas de la cara (0..L)
       const fet = `500 ${0.7 * rem}px "IBM Plex Mono", monospace`, ftit = `600 ${0.95 * rem}px "Schibsted Grotesk", sans-serif`;
-      if (f === "frente") {
-        const n = poster.naturalWidth, h = poster.naturalHeight, s = Math.min(n, h);
-        if (poster.complete && n) c.drawImage(poster, (n - s) / 2, (h - s) / 2, s, s, 0, 0, L, L);
-        else { c.fillStyle = "#1F1E1C"; c.fillRect(0, 0, L, L); }
-        const px = PAD + 28, py = L - PAD - 28;
-        c.fillStyle = "#27241D"; c.beginPath(); c.arc(px, py, 28, 0, 6.283); c.fill();
-        c.fillStyle = "#FBF6ED"; c.beginPath(); c.moveTo(px - 6, py - 9); c.lineTo(px + 10, py); c.lineTo(px - 6, py + 9); c.fill();
+      if (f === "frente") {   // como en CSS: fondo del video, etiqueta, video 16:9 al centro de orilla a orilla y «▶ Ver con sonido»
+        c.fillStyle = "#FAF6ED"; c.fillRect(0, 0, L, L);
+        const img = prev && prev.currentTime > 0 && prev.readyState >= 2 ? prev : poster.complete && poster.naturalWidth ? poster : null;
+        if (img) c.drawImage(img, 0, L * 7 / 32, L, L * 9 / 16);
+        c.textAlign = "left"; c.textBaseline = "top"; c.font = fet; c.fillStyle = "rgba(39,36,29,0.68)"; c.fillText(T["cube.video"], PAD, PAD);
+        c.font = `500 ${0.78 * rem}px "Schibsted Grotesk", sans-serif`;
+        const ph = 26 + 0.6 * rem, pw = 1.6 * rem + 26 + c.measureText(T["video.sound"]).width, y0 = L - PAD - ph, px = PAD + 0.3 * rem + 13, py = y0 + ph / 2;
+        c.fillStyle = "#27241D"; c.beginPath(); c.roundRect ? c.roundRect(PAD, y0, pw, ph, ph / 2) : c.rect(PAD, y0, pw, ph); c.fill();
+        c.fillStyle = "#FBF6ED"; c.beginPath(); c.arc(px, py, 13, 0, 6.283); c.fill();
+        c.textBaseline = "middle"; c.fillText(T["video.sound"], px + 13 + 0.45 * rem, py);
+        c.fillStyle = "#27241D"; c.beginPath(); c.moveTo(px - 3, py - 5); c.lineTo(px + 6, py); c.lineTo(px - 3, py + 5); c.fill();
         return;
       }
       c.textAlign = "left"; c.textBaseline = "top"; c.fillStyle = MU; c.font = fet;
