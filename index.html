@@ -41,7 +41,7 @@
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
   </noscript>
-  <link rel="stylesheet" href="style.css?v=ce754581" />
+  <link rel="stylesheet" href="style.css?v=9189b2d9" />
   <!-- Aplica tema antes de render para evitar flash -->
   <script>
     (function() {
@@ -152,14 +152,17 @@
         </div>
 
         <div class="hero-image-wrap">
-          <!-- Cubo 3D de proyectos: gira solo y se arrastra; un clic en cualquier cara abre el video de presentación.
-               Las caras son decorativas (sus datos están en Proyectos); el video se abre con teclado desde «Ver video» de abajo. -->
+          <!-- Cubo 3D de proyectos: gira solo, en cada vuelta se detiene en la cara del video (que se mueve, sin sonido) y se
+               arrastra; un clic en cualquier cara abre el video de presentación. Solo la cara del video se enfoca con Tab; las de
+               proyectos son decorativas (sus datos están en Proyectos). -->
           <div class="cubo3d" role="group" aria-label="Proyectos en un cubo 3D: arrastra para girar" data-i18n-aria="cube.aria">
             <div class="cubo3d-escena">
               <div class="cubo3d-cubo">
-                <div class="cubo3d-cara c-video" data-cara="frente" aria-hidden="true">
-                  <span class="c-play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></span>
-                </div>
+                <button type="button" class="cubo3d-cara c-video" data-cara="frente" aria-haspopup="dialog" aria-label="Ver video · 37 s" data-i18n-aria="video.open">
+                  <span class="c-et" data-i18n="cube.video">Video · 37 s</span>
+                  <video class="c-prev" src="assets/video/portafolio-preview.mp4" poster="assets/video/portafolio-poster.jpg" width="480" height="270" muted loop playsinline preload="none"></video>
+                  <span class="c-sonido"><span class="c-play"><svg width="11" height="11" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></span><span data-i18n="video.sound">Ver con sonido</span></span>
+                </button>
                 <div class="cubo3d-cara" data-cara="derecha" aria-hidden="true">
                   <span class="c-et" data-i18n="cube.scoring">Scoring crediticio</span>
                   <span><span class="c-et" data-i18n="proj.m.auc">AUC holdout</span><span class="c-num">0.7729</span></span>
@@ -187,10 +190,6 @@
                 </div>
               </div>
             </div>
-            <button type="button" class="cubo-video" aria-haspopup="dialog">
-              <span class="cubo-video-play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></span>
-              <span data-i18n="video.open">Ver video · 37 s</span>
-            </button>
           </div>
         </div>
       </div>
@@ -1081,7 +1080,7 @@
     </div>
   </footer>
 
-  <script src="scripts.js?v=a7a51ff9" defer></script>
+  <script src="scripts.js?v=34c262c9" defer></script>
   <script data-goatcounter="https://robertoestradah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

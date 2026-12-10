@@ -362,6 +362,7 @@ nav#main-nav ul {
   cursor: pointer;
   overflow: hidden;
 }
+.cubo3d-cara:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .cubo3d-cara[data-cara="frente"]    { transform: translateZ(calc(var(--l) / 2 + 18px)); }
 .cubo3d-cara[data-cara="derecha"]   { transform: rotateY(90deg) translateZ(calc(var(--l) / 2 + 18px)); }
 .cubo3d-cara[data-cara="atras"]     { transform: rotateY(180deg) translateZ(calc(var(--l) / 2 + 18px)); }
@@ -372,56 +373,52 @@ nav#main-nav ul {
 .cubo3d .c-num { display: block; font-size: calc(var(--l) * 0.2); font-weight: 600; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
 .cubo3d .c-num--chica { font-size: calc(var(--l) * 0.145); }
 .cubo3d .c-tit { font-weight: 600; font-size: 0.95rem; letter-spacing: -0.01em; }
-.cubo3d .c-video { justify-content: flex-end; background: #1F1E1C url("assets/video/portafolio-poster.jpg") center / cover no-repeat; }
+/* Cara del video (Roberto, 2026-12-10, propuesta 4 de 4): el video se mueve en la cara, sin sonido, de orilla a orilla y
+   centrado; arriba su etiqueta y abajo «▶ Ver con sonido». Fondo del color del video (#FAF6ED) para que no se vean sus bordes.
+   En cada vuelta el cubo se detiene 3 s en esta cara (scripts.js). */
+.cubo3d .c-video { background: #FAF6ED; color: #27241D; }
+.cubo3d .c-video .c-et { color: rgba(39, 36, 29, 0.68); }
+.cubo3d .c-prev {
+  position: absolute;
+  left: 0; top: 50%;
+  width: 100%; height: auto;
+  aspect-ratio: 16 / 9;
+  transform: translateY(-50%);
+  object-fit: cover;
+  background: #FAF6ED;
+  pointer-events: none;
+}
+.cubo3d .c-sonido {
+  position: relative;            /* encima del video cuando se tocan (caras chicas) */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: flex-start;
+  padding: 0.3rem 0.85rem 0.3rem 0.3rem;
+  border-radius: 999px;
+  background: #27241D; color: #FBF6ED;
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(39, 36, 29, 0.3);
+  transition: transform 0.25s var(--ease-out);
+}
 .cubo3d .c-play {
   position: relative;
-  width: 56px; height: 56px;
-  transition: transform 0.25s var(--ease-out);
+  width: 26px; height: 26px;
   border-radius: 50%;
   display: grid; place-items: center;
-  background: #27241D; color: #FBF6ED;
-  box-shadow: 0 8px 20px rgba(39,36,29,0.3);
+  background: #FBF6ED; color: #27241D;
 }
-/* pista de clic sin texto: el ▶ crece al pasar el puntero y late una vez la primera vez que el cubo se ve (clase .pulsa, scripts.js) */
-.cubo3d-escena:hover .c-play { transform: scale(1.08); }
-.cubo3d .c-play::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #FBF6ED; opacity: 0; pointer-events: none; }
-.cubo3d.pulsa .c-play::after { animation: cubo-pulso 1.4s var(--ease-out); }
-@keyframes cubo-pulso { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(1.9); opacity: 0; } }
-/* «▶ Ver video · 37 s» bajo el cubo (Roberto, 2026-12-10: con el ▶ sin texto nadie sabía que había un video). No gira
-   con el cubo; con el puntero encima o con Tab, el cubo pone de frente la cara del video (scripts.js). Late con el ▶. */
-.cubo-video {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  width: max-content;
-  margin: 0.5rem auto 0;   /* justo bajo la escena: el cubo, de frente, llega hasta su borde */
-  padding: 0.35rem 1rem 0.35rem 0.35rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: border-color 0.2s ease, transform 0.16s var(--ease-out);
+.cubo3d .c-play svg { margin-left: 2px; }   /* el triángulo se ve centrado si se corre a la derecha */
+/* pista de clic: «Ver con sonido» crece al pasar el puntero y, en la primera parada del cubo, late una vez con un anillo
+   que se abre sobre la cara (clase .pulsa, scripts.js; con reduced-motion no hay paradas, así que no late) */
+.cubo3d-escena:hover .c-sonido { transform: scale(1.05); }
+.cubo3d.pulsa .c-sonido { animation: cubo-pulso 1.4s var(--ease-out); }
+@keyframes cubo-pulso {
+  from { box-shadow: 0 8px 20px rgba(39, 36, 29, 0.3), 0 0 0 0 rgba(39, 36, 29, 0.55); }
+  to   { box-shadow: 0 8px 20px rgba(39, 36, 29, 0.3), 0 0 0 14px rgba(39, 36, 29, 0); }
 }
-.cubo-video:hover, .cubo3d-escena:hover + .cubo-video { border-color: var(--border-hover); }
-.cubo-video:active { transform: scale(0.97); }
-.cubo-video:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.cubo-video-play {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 28px; height: 28px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--on-accent);
-}
-.cubo-video-play svg { margin-left: 2px; }   /* el triángulo se ve centrado si se corre a la derecha */
-.cubo-video-play::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; pointer-events: none; }
-.cubo3d.pulsa .cubo-video-play::after { animation: cubo-pulso 1.4s var(--ease-out); }
 [data-theme="light"] .cubo3d-cara { border-color: rgba(39, 36, 29, 0.18); box-shadow: 0 10px 30px rgba(39, 36, 29, 0.16); }
 .cubo3d .c-barras { display: flex; align-items: flex-end; gap: 3px; height: 38%; }
 .cubo3d .c-barras i { flex: 1; background: var(--text); border-radius: 2px 2px 0 0; }
