@@ -126,7 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "contact.form.ok": "Mensaje enviado. Te respondo pronto.",
       "contact.form.error": "No se pudo enviar. Escríbeme por LinkedIn o intenta de nuevo.",
       "intro.skip": "Saltar intro",
-      "intro.avail": "Disponible · presencial / híbrido"
+      "intro.avail": "Disponible · remoto / híbrido / presencial"
     },
     en: {
       "nav.home": "Home", "nav.about": "About", "nav.experience": "Experience",
@@ -236,7 +236,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "contact.form.ok": "Message sent. I'll reply soon.",
       "contact.form.error": "Couldn't send. Message me on LinkedIn or try again.",
       "intro.skip": "Skip intro",
-      "intro.avail": "Available · on-site / hybrid"
+      "intro.avail": "Available · remote / hybrid / on-site"
     },
     de: {
       "nav.home": "Start", "nav.about": "Über mich", "nav.experience": "Erfahrung",
@@ -346,7 +346,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "contact.form.ok": "Nachricht gesendet. Ich melde mich bald.",
       "contact.form.error": "Senden fehlgeschlagen. Schreib mir auf LinkedIn oder versuch es erneut.",
       "intro.skip": "Intro überspringen",
-      "intro.avail": "Verfügbar · vor Ort / hybrid"
+      "intro.avail": "Verfügbar · remote / hybrid / vor Ort"
     },
     fr: {
       "nav.home": "Accueil", "nav.about": "À propos", "nav.experience": "Expérience",
@@ -456,7 +456,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "contact.form.ok": "Message envoyé. Je réponds bientôt.",
       "contact.form.error": "Échec de l'envoi. Écrivez-moi sur LinkedIn ou réessayez.",
       "intro.skip": "Passer l'intro",
-      "intro.avail": "Disponible · sur site / hybride"
+      "intro.avail": "Disponible · à distance / hybride / sur site"
     }
   };
 
@@ -561,6 +561,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const expanded = toggleBtn.getAttribute("aria-expanded") === "true";
       toggleBtn.setAttribute("aria-expanded", !expanded);
       nav.classList.toggle("show");
+      // el menú va antes del ☰ en el HTML (en escritorio queda al centro): al abrirlo, el foco salta a la primera sección
+      if (!expanded) nav.querySelector("a").focus({ preventScroll: true });
+    });
+    // Escape cierra el menú y devuelve el foco al ☰
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && nav.classList.contains("show")) {
+        nav.classList.remove("show"); toggleBtn.setAttribute("aria-expanded", "false"); toggleBtn.focus();
+      }
     });
 
     document.querySelectorAll("#main-nav a").forEach(link => {
@@ -731,8 +739,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  // Intro: reel de ~4 s en cuatro cortes (datos → stack → física → título) dibujado en canvas.
-  // Se activa desde el <head> (1ª visita de la sesión, sin hash). Con reduced-motion las bandas casi no se desplazan.
+  // Intro: ~3 s dibujados en canvas con los colores del tema: el ruido se ordena en una onda y la onda forma el cubo del inicio.
+  // Se activa desde el <head> (1ª visita de la sesión, sin hash). Con reduced-motion los puntos no tiemblan y el nombre no vuela.
   // Cualquier clic o tecla la salta.
   const intro = document.getElementById("intro");
   if (intro && document.documentElement.classList.contains("intro")) {
@@ -742,10 +750,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const T = translations[localStorage.getItem("lang") || "es"] || translations.es;
     // la intro usa la paleta del tema guardado, así no hay salto de oscuro a claro al terminar (comité, 2026-12-10)
     const claro = document.documentElement.getAttribute("data-theme") === "light";
-    const [BG, BG2, FG, MU, AC, LN, CE] = claro
-      ? ["#DAD6CD", "#EFEBE2", "#27241D", "#56524B", "#27241D", "#BDB8AD", "#C9C4B9"]
-      : ["#1F1E1C", "#262523", "#F8F7F4", "#A3A19F", "#F8F7F4", "#3B3A38", "#333230"];
-    const CUTS = [0, 800, 1600, 2500, 3900];   // inicio de cada escena y fin del reel (ms)
+    const [BG, FG, MU, AC, LN] = claro
+      ? ["#DAD6CD", "#27241D", "#56524B", "#27241D", "#BDB8AD"]
+      : ["#1F1E1C", "#F8F7F4", "#A3A19F", "#F8F7F4", "#3B3A38"];
     const rnd = Array.from({ length: 512 }, () => Math.random());
     const eo = (k) => 1 - Math.pow(2, -10 * Math.min(1, Math.max(0, k)));   // ease-out expo
     const mono = (s) => `500 ${s}px "IBM Plex Mono", ui-monospace, monospace`;
@@ -764,7 +771,7 @@ document.addEventListener("DOMContentLoaded", () => {
       c.fillStyle = LN; c.fillRect(0, sh, W, 1); c.fillRect(0, H - sh, W, 1);
       c.font = mono(11); c.fillStyle = MU; c.textBaseline = "alphabetic";
       c.textAlign = "left"; c.fillText(W > 520 ? "ROBERTO ESTRADA · SHOWREEL 2026" : "R.E. · 2026", m, m + 6);
-      c.textAlign = "right"; c.fillText(`0${scene} / 04`, W - m, m + 6);
+      c.textAlign = "right"; c.fillText(`0${scene} / 0${CUTS.length - 1}`, W - m, m + 6);
       c.textAlign = "left"; c.fillText(`FRAME ${String(Math.floor(ms / 16.67)).padStart(3, "0")}`, m, H - m);
       c.strokeStyle = LN; c.lineWidth = 1;
       [[p, p, 1, 1], [W - p, p, -1, 1], [p, H - p, 1, -1], [W - p, H - p, -1, -1]].forEach(([x, y, sx, sy]) => {
@@ -772,82 +779,177 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     };
 
-    // 1 · Datos: cuadrícula que se enciende desde el centro; las celdas cian cambian como un flujo
-    const scene1 = (k) => {
-      const cell = Math.max(24, Math.min(W, H) / 14), cols = Math.ceil(W / cell) + 1, rows = Math.ceil(H / cell) + 1;
-      const ox = (W - cols * cell) / 2, oy = (H - rows * cell) / 2, cx = cols / 2, cy = rows / 2, md = Math.hypot(cx, cy);
-      const tick = Math.floor(k * 14);
-      for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
-        const a = eo((k * 1.7 - (Math.hypot(i - cx, j - cy) / md) * 0.9) * 2.5);
-        if (a <= 0) continue;
-        const q = rnd[(i * 37 + j * 101 + tick * 13) % 512], s = cell * 0.62 * (0.5 + 0.5 * a);
-        c.globalAlpha = a;
-        c.fillStyle = q > 0.9 ? AC : q > 0.85 ? FG : CE;
-        c.beginPath(); c.roundRect(ox + i * cell + (cell - s) / 2, oy + j * cell + (cell - s) / 2, s, s, s * 0.22); c.fill();
+    // Escenas (Roberto, 2026-12-10, mezcla de dos propuestas): 1 · el ruido (datos crudos) se ordena en una onda;
+    // 2 · la onda vuela a dibujar las aristas del cubo del inicio, justo donde está y con su mismo giro; se llenan las caras
+    // y aparece el nombre. Al terminar, el cubo dibujado sigue al real durante el fundido y el nombre vuela a su <h1>.
+    const CUTS = [0, 1200, 3000];   // inicio de cada escena y fin del reel (ms)
+    // dónde se muestra el nombre antes de volar: a la izquierda del cubo (escritorio) o arriba (≤900px, el cubo va abajo)
+    const FLY = innerWidth > 900 ? { cx: 0.3, cy: 0.5, sw: 0.42, sh: 0.3 } : { cx: 0.5, cy: 0.3, sw: 0.84, sh: 0.2 };
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const cl = (x) => Math.min(1, Math.max(0, x));
+    const io = (x) => { x = cl(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };   // ease-in-out
+
+    // Cubo en canvas: mismo tamaño, separación de caras (18px), perspectiva (1200px) y contenido que .cubo3d
+    const cuboEl = document.querySelector(".cubo3d-cubo"), escena = document.querySelector(".cubo3d-escena");
+    const CARD = getComputedStyle(document.documentElement).getPropertyValue("--bg-card").trim() || BG;
+    const BORDE = claro ? "rgba(39,36,29,0.18)" : "rgba(248,247,244,0.10)";
+    const poster = new Image(); poster.src = "assets/video/portafolio-poster.jpg";
+    const L = (cuboEl && cuboEl.offsetWidth) || 261, HZ = L / 2 + 18, PERS = 1200, D2R = Math.PI / 180;
+    const rem = parseFloat(getComputedStyle(document.body).fontSize) || 16, PAD = rem;
+    const CARAS = {   // cara: [etiqueta, etiqueta del dato, dato, título, tamaño del dato] (como en el HTML del cubo)
+      derecha: [T["cube.scoring"], T["proj.m.auc"], "0.7729", "LightGBM · SHAP", 0.2],
+      atras: [T["cube.flights"], T["cube.records"], "2,702,218", "PySpark · Spark ML", 0.145],
+      arriba: [T["cube.hiper"], "ROC AUC", "0.909", "Random Forest", 0.2],
+      izquierda: 0, abajo: 0, frente: 0,
+    };
+    const P = (f, u, v) => {   // punto (u, v) de una cara en 3D (ejes de CSS, centro del cubo en 0)
+      if (f === "frente") return [u - L / 2, v - L / 2, HZ];
+      if (f === "derecha") return [HZ, v - L / 2, L / 2 - u];
+      if (f === "izquierda") return [-HZ, v - L / 2, u - L / 2];
+      if (f === "arriba") return [u - L / 2, -HZ, v - L / 2];
+      if (f === "abajo") return [u - L / 2, HZ, L / 2 - v];
+      return [L / 2 - u, v - L / 2, -HZ];   // atrás
+    };
+    const proy = ([x, y, z], o) => {   // rotateX(rx) rotateY(ry) como en CSS y perspectiva centrada en (cx, cy)
+      const a = o.rx * D2R, b = o.ry * D2R;
+      const x1 = x * Math.cos(b) + z * Math.sin(b), z1 = -x * Math.sin(b) + z * Math.cos(b);
+      const y2 = y * Math.cos(a) - z1 * Math.sin(a), z2 = y * Math.sin(a) + z1 * Math.cos(a), k = PERS / (PERS - z2);
+      return [o.cx + x1 * k, o.cy + y2 * k, z2];
+    };
+    const visible = (p0, p1, p2) => (p1[0] - p0[0]) * (p2[1] - p0[1]) - (p1[1] - p0[1]) * (p2[0] - p0[0]) > 0;   // backface-visibility
+    const pose = () => {   // lugar y giro del cubo real en este momento (gira solo)
+      const r = escena.getBoundingClientRect(), m = /rotateX\(([-\d.]+)deg\) rotateY\(([-\d.]+)deg\)/.exec(cuboEl.style.transform);
+      return { rx: m ? +m[1] : -22, ry: m ? +m[2] : -35, cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+    };
+    const contenido = (f) => {   // en coordenadas de la cara (0..L)
+      const fet = `500 ${0.7 * rem}px "IBM Plex Mono", monospace`, ftit = `600 ${0.95 * rem}px "Schibsted Grotesk", sans-serif`;
+      if (f === "frente") {
+        const n = poster.naturalWidth, h = poster.naturalHeight, s = Math.min(n, h);
+        if (poster.complete && n) c.drawImage(poster, (n - s) / 2, (h - s) / 2, s, s, 0, 0, L, L);
+        else { c.fillStyle = "#1F1E1C"; c.fillRect(0, 0, L, L); }
+        const px = PAD + 28, py = L - PAD - 28;
+        c.fillStyle = "#27241D"; c.beginPath(); c.arc(px, py, 28, 0, 6.283); c.fill();
+        c.fillStyle = "#FBF6ED"; c.beginPath(); c.moveTo(px - 6, py - 9); c.lineTo(px + 10, py); c.lineTo(px - 6, py + 9); c.fill();
+        return;
       }
+      c.textAlign = "left"; c.textBaseline = "top"; c.fillStyle = MU; c.font = fet;
+      if (CARAS[f]) {
+        const [et, et2, num, tit, tam] = CARAS[f], y = L / 2 - L * tam * 0.5;
+        c.fillText(et, PAD, PAD); c.fillText(et2, PAD, y - 0.7 * rem - 6);
+        c.font = `600 ${L * tam}px "Schibsted Grotesk", sans-serif`; c.fillStyle = FG; c.fillText(num, PAD, y);
+        c.font = ftit; c.textBaseline = "bottom"; c.fillText(tit, PAD, L - PAD);
+      } else if (f === "izquierda") {
+        c.fillText("PINNs · Helmholtz", PAD, PAD);
+        c.strokeStyle = FG; c.lineWidth = 1.5; c.beginPath();
+        for (let x = 0; x <= L - 2 * PAD; x += 2) c.lineTo(PAD + x, L * 0.45 + Math.sin(x * 0.09) * L * 0.08 * Math.sin((x / (L - 2 * PAD)) * Math.PI));
+        c.stroke();
+        c.textBaseline = "bottom"; c.fillText(T["cube.l2"], PAD, L - PAD - 1.3 * rem);
+        c.font = ftit; c.fillStyle = FG; c.fillText("≤ 0.02 %", PAD, L - PAD);
+      } else {   // abajo
+        c.fillText(T["cube.churn"], PAD, PAD);
+        c.fillStyle = FG;
+        [0.35, 0.6, 0.45, 0.8, 0.55, 0.7].forEach((h, i) => c.fillRect(PAD + (i * (L - 2 * PAD)) / 6, L * 0.62 - L * 0.3 * h, (L - 2 * PAD) / 6 - 6, L * 0.3 * h));
+        c.font = ftit; c.textBaseline = "bottom"; c.fillText("10,000", PAD, L - PAD);
+        const w = c.measureText("10,000 ").width;
+        c.font = fet; c.fillStyle = MU; c.fillText(T["cube.sims"], PAD + w, L - PAD - 1);
+      }
+    };
+    const cubo = (o, alfa) => {   // caras visibles de atrás hacia adelante, cada una con la transformación afín de su proyección
+      const dpr = cv.width / W;
+      Object.keys(CARAS).map((f) => [f, proy(P(f, 0, 0), o), proy(P(f, L, 0), o), proy(P(f, 0, L), o), proy(P(f, L / 2, L / 2), o)[2]])
+        .sort((a, b) => a[4] - b[4])
+        .forEach(([f, p0, p1, p2]) => {
+          if (!visible(p0, p1, p2)) return;
+          c.save(); c.globalAlpha = alfa;
+          c.setTransform((dpr * (p1[0] - p0[0])) / L, (dpr * (p1[1] - p0[1])) / L, (dpr * (p2[0] - p0[0])) / L, (dpr * (p2[1] - p0[1])) / L, dpr * p0[0], dpr * p0[1]);
+          c.beginPath(); c.roundRect(0, 0, L, L, 1.5 * rem); c.fillStyle = CARD; c.fill(); c.clip();
+          contenido(f);
+          c.strokeStyle = BORDE; c.lineWidth = 2; c.beginPath(); c.roundRect(0, 0, L, L, 1.5 * rem); c.stroke();
+          c.restore();
+        });
+    };
+
+    // Onda y nombre
+    const NP = 220;
+    const onda = (k, ph) => {   // k: 0 = ruido, 1 = todos los puntos en la onda; devuelve [x, y, m] por punto
+      const tiembla = calm ? 0 : 7;
+      return Array.from({ length: NP }, (_, i) => {
+        const u = i / (NP - 1), m = io((k - 0.08 - u * 0.25) / 0.45);
+        const nx = W * (0.05 + 0.9 * rnd[(i * 7 + 3) % 512]) + Math.sin(ph * 6 + rnd[i] * 40) * tiembla * (1 - m);
+        const ny = H * (0.17 + 0.62 * rnd[(i * 13 + 5) % 512]) + Math.cos(ph * 5.3 + rnd[i + 250] * 40) * tiembla * (1 - m);
+        const tx = lerp(W * 0.08, W * 0.92, u), ty = H * 0.47 + H * 0.13 * Math.sin(u * Math.PI * 5 + ph) * Math.sin(u * Math.PI);
+        return [lerp(nx, tx, m), lerp(ny, ty, m), m];
+      });
+    };
+    const aristas = (o) => {   // aristas de las caras visibles y NP puntos repartidos sobre ellas
+      const segs = [];
+      Object.keys(CARAS).forEach((f) => {
+        const q = [[0, 0], [L, 0], [L, L], [0, L]].map(([u, v]) => proy(P(f, u, v), o));
+        if (visible(q[0], q[1], q[3])) for (let j = 0; j < 4; j++) segs.push([q[j], q[(j + 1) % 4]]);
+      });
+      const len = segs.map(([a, b]) => Math.hypot(b[0] - a[0], b[1] - a[1])), tot = len.reduce((s, x) => s + x, 0);
+      const pts = Array.from({ length: NP }, (_, i) => {
+        let d = ((i + 0.5) / NP) * tot, j = 0;
+        while (j < len.length - 1 && d > len[j]) d -= len[j++];
+        const [a, b] = segs[j], t = d / len[j];
+        return [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
+      });
+      return { segs, pts };
+    };
+    const traza = (pts, a) => {   // la señal: línea por los puntos que ya están en la onda, de izquierda a derecha
+      if (a <= 0) return;
+      c.globalAlpha = a; c.strokeStyle = AC; c.lineWidth = 1.8; c.lineJoin = "round"; c.beginPath();
+      for (let i = 0; i < NP && pts[i][2] > 0.97; i++) i ? c.lineTo(pts[i][0], pts[i][1]) : c.moveTo(pts[i][0], pts[i][1]);
+      c.stroke(); c.globalAlpha = 1;
+    };
+    const puntos = (pts, a) => {
+      if (a <= 0) return;
+      c.globalAlpha = a;
+      for (const [x, y, m] of pts) { c.fillStyle = m === undefined || m > 0.4 ? FG : MU; c.beginPath(); c.arc(x, y, 2.4, 0, 6.283); c.fill(); }
       c.globalAlpha = 1;
     };
-
-    // 2 · Stack: bandas de texto en direcciones alternas; la central lleva el rol
-    const STACK = "PYTHON · PYSPARK · SQL · FASTAPI · DOCKER · MLFLOW · AZURE · GCP · ";
-    const scene2 = (k) => {
-      const n = 7, bh = H / n, fs = Math.min(bh * 0.6, 90);
-      c.font = sans(fs); c.textBaseline = "middle"; c.textAlign = "left";
-      for (let j = 0; j < n; j++) {
-        const mid = j === 3, y = j * bh, txt = mid ? "DATA ENGINEER & MLOPS · " : STACK;
-        const grow = mid ? eo(k * 3) : 1, hh = bh * grow;
-        c.fillStyle = mid ? AC : j % 2 ? BG2 : BG; c.fillRect(0, y + (bh - hh) / 2, W, hh);
-        if (mid && grow < 0.6) continue;
-        const w = c.measureText(txt).width, dir = j % 2 ? 1 : -1;
-        let x = (((dir * k * W * (calm ? 0.06 : 0.5) + j * 173) % w) + w) % w - w;
-        c.save(); c.beginPath(); c.rect(0, y, W, bh); c.clip();
-        for (; x < W; x += w) {
-          if (mid) { c.fillStyle = BG; c.fillText(txt, x, y + bh / 2); }
-          else if (j % 2) { c.strokeStyle = MU; c.lineWidth = 1.2; c.strokeText(txt, x, y + bh / 2); }
-          else { c.fillStyle = FG; c.fillText(txt, x, y + bh / 2); }
-        }
-        c.restore();
-      }
+    const leyenda = (a1, a2) => {   // la medición es señal + ruido; el ruido se va a cero
+      c.font = mono(Math.max(12, Math.min(15, W * 0.016))); c.textBaseline = "alphabetic"; c.textAlign = "left"; c.fillStyle = MU;
+      c.globalAlpha = a1; c.fillText("x(t) = s(t) + n(t)", W * 0.08, H * 0.24);
+      c.globalAlpha = a2; c.fillText("n(t) → 0", W * 0.08, H * 0.24);
+      c.globalAlpha = 1;
     };
-
-    // 3 · Física: tiro con rebote (g = 9.81, e = 0.72) integrado paso a paso, con su traza y lecturas
-    const scene3 = (k) => {
-      const g = 9.81, e = 0.72, vx = 1.5, ts = k * 1.7, dt = 1 / 240;
-      const x0 = W * 0.1, fy = H * 0.74, sx = (W * 0.78) / (vx * 1.7), sy = (H * 0.46) / 2.2;
-      c.strokeStyle = LN; c.lineWidth = 1;
-      for (let i = 0; i <= 8; i++) { const gx = x0 + (W * 0.78) * (i / 8); c.beginPath(); c.moveTo(gx, fy - H * 0.5); c.lineTo(gx, fy); c.stroke(); }
-      c.strokeStyle = MU; c.beginPath(); c.moveTo(x0 - 10, fy); c.lineTo(W * 0.9, fy); c.stroke();
-      let x = 0, y = 2.2, vy = 0;
-      c.strokeStyle = AC; c.lineWidth = 1.6; c.beginPath(); c.moveTo(x0, fy - y * sy);
-      for (let s = 0; s < ts; s += dt) {
-        vy -= g * dt; y += vy * dt; x += vx * dt;
-        if (y < 0) { y = 0; vy = -vy * e; }
-        c.lineTo(x0 + x * sx, fy - y * sy);
-      }
-      c.stroke();
-      const bx = x0 + x * sx, by = fy - y * sy;
-      c.fillStyle = AC; c.beginPath(); c.arc(bx, by, Math.max(7, H * 0.014), 0, 6.283); c.fill();
-      c.font = mono(Math.max(11, Math.min(14, W * 0.018))); c.fillStyle = FG; c.textAlign = "left"; c.textBaseline = "alphabetic";
-      const ly = fy + Math.max(28, H * 0.06);
-      c.fillText(`t = ${ts.toFixed(2)} s`, x0, ly);
-      c.fillStyle = MU;
-      c.fillText(`y = ${y.toFixed(2)} m   v = ${vy.toFixed(2)} m/s`, x0, ly + 20);
-      c.fillText("g = 9.81 m/s²   e = 0.72", x0, ly + 40);
-    };
-
-    // 4 · Título: el nombre sube detrás de una máscara; regla y etiquetas entran después
-    // 4 · Título: el nombre es un clon del <h1> del hero (ver startFly); aquí solo regla y etiquetas bajo él
-    const scene4 = (k) => {
+    const titulo = (k) => {   // regla y etiquetas bajo el nombre (el nombre es un clon del <h1>, ver startFly)
       if (!flyRect) return;
       const x0 = flyRect.x, rw = flyRect.w, ry = flyRect.y + flyRect.h + Math.max(12, H * 0.025);
       c.fillStyle = LN; c.fillRect(x0, ry, rw * eo((k - 0.2) * 2.5), 1);
-      const a = eo((k - 0.3) * 3), fsm = Math.max(11, Math.min(14, W * 0.016));
+      const a = eo((k - 0.4) * 3), fsm = Math.max(11, Math.min(14, W * 0.016));
       c.globalAlpha = a; c.font = mono(fsm); c.textBaseline = "top";
-      c.fillStyle = FG; c.textAlign = "left"; c.fillText("DATA ENGINEER & MLOPS", x0, ry + 14);
-      if (rw >= 420) { c.fillStyle = MU; c.textAlign = "right"; c.fillText("TABASCO, MX · 2026", x0 + rw, ry + 14); }
+      c.fillStyle = FG; c.textAlign = "left"; c.fillText("DATA ENGINEER · MLOPS · PHYSICS", x0, ry + 14);
+      if (rw >= 520) { c.fillStyle = MU; c.textAlign = "right"; c.fillText("TABASCO, MX · 2026", x0 + rw, ry + 14); }
       c.textAlign = "left"; c.fillStyle = AC; c.beginPath(); c.arc(x0 + 4, ry + 24 + fsm * 1.6, 4, 0, 6.283); c.fill();
       c.fillStyle = MU; c.fillText(T["intro.avail"], x0 + 16, ry + 18 + fsm * 1.6);
       c.globalAlpha = 1;
+    };
+
+    // 1 · Del ruido a la señal
+    const senal = (k) => {
+      const pts = onda(k, k * 7);
+      traza(pts, 1);
+      puntos(pts.filter((p) => p[2] <= 0.97), cl(k / 0.08));
+      leyenda(cl(k / 0.1) * (1 - cl((k - 0.45) / 0.08)), cl((k - 0.52) / 0.08));
+    };
+    // 2 · La onda forma el cubo: los puntos vuelan a sus aristas, se dibujan las aristas, se llenan las caras
+    const formar = (k) => {
+      const w = onda(1, 7 + k * 10);
+      traza(w, 1 - cl(k / 0.12));
+      leyenda(0, 1 - cl(k / 0.12));
+      if (cuboEl && escena) {
+        const o = pose(), { segs, pts } = aristas(o), caras = io((k - 0.5) / 0.3), arista = cl((k - 0.4) / 0.12) * (1 - caras);
+        if (arista > 0) {
+          c.globalAlpha = arista; c.strokeStyle = FG; c.lineWidth = 1.2; c.beginPath();
+          for (const [a, b] of segs) { c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); }
+          c.stroke(); c.globalAlpha = 1;
+        }
+        if (caras > 0) cubo(o, caras);
+        puntos(w.map(([x, y], i) => { const f = io((k - (i / NP) * 0.15) / 0.4); return [lerp(x, pts[i][0], f), lerp(y, pts[i][1], f)]; }), 1 - io((k - 0.6) / 0.25));
+      } else puntos(w, 1 - cl(k / 0.3));
+      titulo(k);
     };
 
     // Transición compartida: un clon del nombre del hero se muestra grande en la intro y al terminar
@@ -860,8 +962,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const e = name.getBoundingClientRect(), rg = document.createRange();
       rg.selectNodeContents(name);
       const w = rg.getBoundingClientRect().width, h = e.height;
-      const s = Math.min((W * 0.84) / w, (H * 0.42) / h);
-      const tx = (W - w * s) / 2 - e.left, ty = H * 0.44 - (h * s) / 2 - e.top;
+      const s = Math.min((W * FLY.sw) / w, (H * FLY.sh) / h);
+      const tx = W * FLY.cx - (w * s) / 2 - e.left, ty = H * FLY.cy - (h * s) / 2 - e.top;
       fly = name.cloneNode(true);
       fly.setAttribute("aria-hidden", "true");
       fly.querySelectorAll("em").forEach((x) => { x.style.color = "inherit"; });   // .hero-name em fija var(--text)
@@ -877,7 +979,7 @@ document.addEventListener("DOMContentLoaded", () => {
       name.style.visibility = "hidden";
     };
 
-    const scenes = [scene1, scene2, scene3, scene4];
+    const scenes = [senal, formar];
     const done = () => {
       document.documentElement.classList.remove("intro"); intro.remove();
       if (fly) fly.remove();
@@ -898,14 +1000,16 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     const frame = (now) => {
       if (!t0) t0 = now;
-      const ms = now - t0;
-      if (ms >= CUTS[4]) { finish(); return; }
-      const s = CUTS.findIndex((v, i) => ms >= v && ms < CUTS[i + 1]);
-      if (s === 3 && !fly) startFly();
+      const ms = now - t0, n = scenes.length;
+      if (ms >= CUTS[n]) finish();
+      if (!intro.isConnected) return;   // tras el reel se sigue dibujando su último cuadro durante el fundido: el cubo acompaña al real
+      let s = 0;
+      while (s < n - 1 && ms >= CUTS[s + 1]) s++;
+      if (s === n - 1 && !fly && !ended) startFly();
       c.fillStyle = BG; c.fillRect(0, 0, W, H);
-      scenes[s]((ms - CUTS[s]) / (CUTS[s + 1] - CUTS[s]));
+      scenes[s](Math.min(1, (ms - CUTS[s]) / (CUTS[s + 1] - CUTS[s])));
       hud(s + 1, ms);
-      if (!ended) requestAnimationFrame(frame);
+      requestAnimationFrame(frame);
     };
     intro.addEventListener("click", finish);
     addEventListener("keydown", finish, { once: true });
