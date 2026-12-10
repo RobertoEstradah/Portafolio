@@ -297,7 +297,7 @@ nav#main-nav ul {
   max-width: var(--max-w-wide);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: 1fr auto;   /* texto a la izquierda, cubo a la derecha (Roberto, 2026-12-10) */
   gap: clamp(2.5rem, 5vw, 5rem);
   align-items: center;
   width: 100%;
@@ -307,29 +307,90 @@ nav#main-nav ul {
 .hero-image-wrap {
   position: relative;
   flex-shrink: 0;
-}
-.hero-image-ring {
-  position: absolute; inset: -8px;
-  border-radius: calc(var(--radius-xl) + 8px);
-  border: 1px solid var(--border-hover);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
 }
 
-.hero-photo {
-  width: clamp(220px, 22vw, 320px);
-  height: clamp(220px, 22vw, 320px);
-  object-fit: cover;
-  border-radius: var(--radius-xl);
-  position: relative;
-  z-index: 1;
-  border: 3px solid var(--bg-card);
+/* Cubo 3D de proyectos (Roberto, 2026-12-10; reemplaza a la foto). Cada cara es una tarjeta separada del cubo;
+   se arrastra con inercia, gira solo y la cara del video abre el video de presentación (scripts.js). */
+.cubo3d { --l: clamp(190px, 21vw, 290px); }
+.cubo3d-escena {
+  width: calc(var(--l) * 1.62);
+  height: calc(var(--l) * 1.62);
+  display: grid;
+  place-items: center;
+  perspective: 1200px;
+  cursor: grab;
+  touch-action: pan-y;          /* en móvil el gesto vertical sigue haciendo scroll */
+  user-select: none;
+  -webkit-user-select: none;
 }
+.cubo3d-escena:active { cursor: grabbing; }
+.cubo3d-cubo {
+  width: var(--l);
+  height: var(--l);
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(-22deg) rotateY(-35deg);
+}
+.cubo3d-cara {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.4rem;
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-glow);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+.cubo3d-cara:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.cubo3d-cara[data-cara="frente"]    { transform: translateZ(calc(var(--l) / 2 + 18px)); }
+.cubo3d-cara[data-cara="derecha"]   { transform: rotateY(90deg) translateZ(calc(var(--l) / 2 + 18px)); }
+.cubo3d-cara[data-cara="atras"]     { transform: rotateY(180deg) translateZ(calc(var(--l) / 2 + 18px)); }
+.cubo3d-cara[data-cara="izquierda"] { transform: rotateY(-90deg) translateZ(calc(var(--l) / 2 + 18px)); }
+.cubo3d-cara[data-cara="arriba"]    { transform: rotateX(90deg) translateZ(calc(var(--l) / 2 + 18px)); }
+.cubo3d-cara[data-cara="abajo"]     { transform: rotateX(-90deg) translateZ(calc(var(--l) / 2 + 18px)); }
+.cubo3d .c-et { display: block; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.04em; color: var(--text-muted); }
+.cubo3d .c-num { display: block; font-size: calc(var(--l) * 0.2); font-weight: 600; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+.cubo3d .c-num--chica { font-size: calc(var(--l) * 0.145); }
+.cubo3d .c-tit { font-weight: 600; font-size: 0.95rem; letter-spacing: -0.01em; }
+.cubo3d .c-video { justify-content: flex-end; background: #1F1E1C url("assets/video/portafolio-poster.jpg") center / cover no-repeat; }
+.cubo3d .c-play {
+  position: relative;
+  width: 56px; height: 56px;
+  transition: transform 0.25s var(--ease-out);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: #27241D; color: #FBF6ED;
+  box-shadow: 0 8px 20px rgba(39,36,29,0.3);
+}
+/* pista de clic sin texto: el ▶ crece al pasar el puntero y late una vez la primera vez que el cubo se ve (clase .pulsa, scripts.js) */
+.cubo3d-escena:hover .c-play { transform: scale(1.08); }
+.cubo3d .c-play::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #FBF6ED; opacity: 0; pointer-events: none; }
+.cubo3d.pulsa .c-play::after { animation: cubo-pulso 1.4s var(--ease-out); }
+@keyframes cubo-pulso { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(1.9); opacity: 0; } }
+[data-theme="light"] .cubo3d-cara { border-color: rgba(39, 36, 29, 0.18); box-shadow: 0 10px 30px rgba(39, 36, 29, 0.16); }
+.cubo3d .c-barras { display: flex; align-items: flex-end; gap: 3px; height: 38%; }
+.cubo3d .c-barras i { flex: 1; background: var(--text); border-radius: 2px 2px 0 0; }
+.cubo3d .c-onda { width: 100%; height: auto; color: var(--text); }
 
 .hero-badge {
-  position: absolute;
-  bottom: -14px;
-  left: 50%;
-  transform: translateX(-50%);
+  position: relative;
   z-index: 2;
+  margin-bottom: 1.25rem;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
@@ -373,31 +434,8 @@ nav#main-nav ul {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-bottom: 2.5rem;
 }
 
-.hero-socials {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-.social-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  padding: 0.4rem 0.8rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  transition: all var(--transition);
-}
-.social-link:hover {
-  color: var(--accent);
-  border-color: var(--border-hover);
-  background: rgba(var(--accent-rgb),0.07);
-}
 
 
 .section { padding: var(--section-pad); }
@@ -1070,15 +1108,13 @@ footer {
   margin-left: auto;
 }
 .footer-socials { display: flex; gap: 0.75rem; }
+/* íconos de LinkedIn y GitHub (antes «in» y «gh» en texto, que parecían un selector de idioma; comité 2026-12-10) */
 .footer-socials a {
-  font-size: 0.72rem;
-  font-weight: 700;
+  display: grid; place-items: center;
+  width: 40px; height: 40px;
   color: var(--text-faint);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 0.35rem 0.7rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   transition: all var(--transition);
 }
 .footer-socials a:hover { color: var(--accent); border-color: var(--border-hover); }
@@ -1086,10 +1122,6 @@ footer {
 
 [data-theme="light"] #site-header.scrolled {
   background: rgba(var(--bg-rgb),0.88);
-}
-[data-theme="light"] .hero-photo {
-  border-color: var(--bg-card);
-  box-shadow: 0 4px 24px rgba(39,36,29,0.12);
 }
 [data-theme="light"] .cert-group,
 [data-theme="light"] .project-card,
@@ -1165,9 +1197,8 @@ footer {
     justify-items: center;
     gap: 2.5rem;
   }
-  .hero-badge { bottom: -18px; }
   .hero-actions { justify-content: center; }
-  .hero-socials { justify-content: center; }
+  .hero-badge { margin-inline: auto; }
 
   .about-layout { grid-template-columns: 1fr; }
 
@@ -1192,10 +1223,6 @@ footer {
   .project-slide { max-height: none; opacity: 1; margin-top: 0; }
 }
 
-/* Hero: malla 3D de puntos (WebGL) que cubre toda la sección, detrás del contenido */
-.hero-field { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-/* los botones con borde llevan el fondo de la página para que los puntos no se vean a través del texto (el hover manda) */
-:where(.hero) :is(.btn-secondary, .btn-ghost, .social-link) { background-color: var(--bg); }
 
 /* Perfil como config de pipeline */
 .profile-config { margin-top: 2.5rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-card); }
@@ -1345,7 +1372,6 @@ footer {
 .btn-primary:focus-visible,
 .btn-secondary:focus-visible,
 .btn-ghost:focus-visible,
-.social-link:focus-visible,
 .project-img-link:focus-visible,
 .project-link:focus-visible,
 .contact-social:focus-visible,
@@ -1394,8 +1420,8 @@ p, li { text-wrap: pretty; }
 .about-lead, .projects-lead, .contact-lead { max-width: 65ch; }
 .btn-primary:active, .btn-secondary:active, .btn-ghost:active { transform: translateY(1px); }
 
-/* Hero a pantalla completa; el contenido sube y deja abajo la parte cercana de la malla */
-.hero { min-height: 100dvh; padding-bottom: clamp(130px, 24vh, 210px); }
+/* Hero a pantalla completa (sin la malla de puntos desde el 2026-12-10, Roberto la quitó) */
+.hero { min-height: 100dvh; }
 
 /* Contenido visible sin hover ni teclado especial */
 .cert-issuer::after { display: none; }
@@ -1477,6 +1503,10 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 .intro-skip:hover, .intro-skip:focus-visible { border-color: #F8F7F4; color: #F8F7F4; outline: none; }
+/* tema claro: la intro va en Stone, igual que la página que revela */
+[data-theme="light"] #intro { background: #DAD6CD; }
+[data-theme="light"] .intro-skip { color: #27241D; border-color: #BDB8AD; }
+[data-theme="light"] .intro-skip:hover, [data-theme="light"] .intro-skip:focus-visible { border-color: #27241D; color: #27241D; }
 @keyframes img-fade { from { opacity: 0; } to { opacity: 1; } }
 
 /* Vuelos: diagrama del pipeline en SVG (se dibuja con el scroll) */
@@ -1623,8 +1653,12 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
 @media (max-width: 600px) { .view-grid .carousel-nav { display: none; } }
 
 /* Sobre mí: retrato, historia y bitácora de errores reales */
-/* Sobre mí: saludo, párrafo principal y uno de apoyo. */
-.about-layout { display: block; }
+/* Sobre mí: foto, saludo, párrafo principal y uno de apoyo. La foto es la que estaba en el hero hasta el 2026-12-10,
+   cuando el cubo 3D tomó su lugar (Roberto la pidió aquí). Nunca robertoestradah_perfil.jpg: Roberto la prohibió.
+   Va sin loading="lazy" (pesa 43 KB): con lazy, el networkidle de tools/qa.py nunca llegaba. */
+.about-layout { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
+.about-photo { margin: 0; width: clamp(180px, 18vw, 240px); }
+.about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-xl); border: 1px solid var(--border); box-shadow: var(--shadow-card); }
 .about-text-col > p { margin: 0; max-width: 62ch; }
 .about-text-col > .about-hello { font-size: 1rem; color: var(--text-muted); margin-bottom: 0.6rem; }
 .about-text-col > .about-body { font-size: 0.98rem; line-height: 1.7; color: var(--text-muted); margin-top: 1.1rem; }
@@ -1659,6 +1693,7 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
 .log-data { font: 500 0.85rem/1.7 var(--font-mono); color: var(--text); font-variant-numeric: tabular-nums; text-align: right; }
 @media (max-width: 900px) {
   .about-layout { grid-template-columns: 1fr; }
+  .about-photo { width: min(200px, 60vw); }
   .edu-grid { grid-template-columns: 1fr; grid-template-rows: none; }
   .edu-col { display: block; grid-row: auto; }
   .edu-col + .edu-col { margin-top: 2rem; }
@@ -1745,9 +1780,8 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
 /* el mapa conserva sus colores (Roberto, 2026-12-09); en oscuro solo se invierte la luz: hue-rotate devuelve los tonos */
 :root:not([data-theme="light"]) .contact-map iframe { filter: invert(0.9) hue-rotate(180deg) brightness(0.95); }
 
-/* Video de presentación (37 s, hecho en RECORTE). Solo se abre con el botón del hero; la intro de 4 s se queda
+/* Video de presentación (37 s, hecho en RECORTE). Se abre con un clic en el cubo del hero; la intro de 4 s se queda
    (Roberto, 2026-12-09). <dialog> nativo: Escape, foco atrapado y ::backdrop sin JS extra. Única ventana modal del sitio. */
-.video-open { font-family: inherit; line-height: inherit; cursor: pointer; }
 .video-dialog {
   width: min(1100px, 92vw, (100dvh - 7rem) * 16 / 9);
   margin: auto;   /* el reset global quita el margin: auto que centra al <dialog> */
@@ -1788,7 +1822,8 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
   html { font-size: 90%; }
   :root { --max-w: 920px; --max-w-narrow: 720px; --header-h: 63px; }
   .theme-toggle { width: 36px; height: 36px; }
-  .hero-photo { width: clamp(198px, 22vw, 288px); height: clamp(198px, 22vw, 288px); }
+  .cubo3d { --l: clamp(171px, 21vw, 261px); }
+  .about-photo { width: clamp(162px, 18vw, 216px); }
   .skill-icon { width: 40px; height: 40px; }
   .certs-grid { grid-template-columns: repeat(auto-fit, minmax(252px, 1fr)); }
   .projects-lead { max-width: 576px; }
@@ -1802,4 +1837,23 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
   .stack-list img { width: 18px; height: 18px; }
   .contact-aside { min-width: 243px; }
   .map-frame { height: clamp(216px, 32vw, 306px); }
+}
+
+/* Celular (Roberto, 2026-12-10: «ordena el formato en celular, hay escalas que no se ven bien»). Menos aire entre
+   secciones, botones del hero parejos, cubo más grande, etiquetas mono de 12.5px, el perfil config sin líneas cortadas,
+   enlaces con área de toque de 44px y «Enviar mensaje» a todo el ancho. */
+@media (max-width: 600px) {
+  :root { --section-pad: 3.5rem var(--section-pad-x); }
+  .hero-inner { gap: 2rem; }
+  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 340px); }
+  .hero-actions > * { justify-content: center; }
+  .hero-actions > :first-child { grid-column: 1 / -1; }
+  .cubo3d { --l: min(215px, 55vw); }
+  .tag, .skill-cat-label, .exp-period, .exp-badge, .project-tags span, .proj-metrics dt { font-size: 0.78rem; }
+  .project-link { min-height: 44px; }
+  .proj-view button { min-width: 44px; min-height: 44px; }
+  .profile-config pre { white-space: pre-wrap; overflow-wrap: anywhere; padding-top: 3.2rem; }
+  /* sangría colgante: una línea partida sigue bajo su valor, no en la columna 0 (cada línea lleva su --i en index.html) */
+  .profile-config .ln { display: block; padding-left: var(--i, 0ch); text-indent: calc(-1 * var(--i, 0ch)); }
+  .form-submit { width: 100%; justify-content: center; }
 }
