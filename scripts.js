@@ -133,7 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav.skills": "Skills", "nav.certs": "Certifications", "nav.projects": "Projects", "nav.contact": "Contact",
       "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Hi, I'm",
       "hero.role": "Data engineering and machine learning with a physics background: measurable, reliable, production-ready solutions.",
-      "hero.cv": "Download CV", "hero.contact": "Contact me", "hero.projects": "View projects", "video.open": "Video in Spanish · 37 s", "video.sound": "Watch with sound", "cube.video": "Video in Spanish · 37 s", "video.title": "Intro video: my projects in 37 seconds (in Spanish)", "video.close": "Close video", "cube.aria": "Projects on a 3D cube: drag to spin", "cube.scoring": "Credit scoring", "cube.flights": "Flights with PySpark", "cube.records": "records processed", "cube.l2": "mean relative L2 error", "cube.hiper": "Hypertension · ENSANUT", "cube.churn": "Employee attrition", "cube.sims": "simulations per person", "stack.pause": "Pause the tech strip",
+      "hero.cv": "Download CV", "hero.contact": "Contact me", "hero.projects": "View projects", "video.open": "Watch video · 37 s", "video.sound": "Watch with sound", "cube.video": "Video · 37 s", "video.title": "Intro video: my projects in 37 seconds", "video.close": "Close video", "cube.aria": "Projects on a 3D cube: drag to spin", "cube.scoring": "Credit scoring", "cube.flights": "Flights with PySpark", "cube.records": "records processed", "cube.l2": "mean relative L2 error", "cube.hiper": "Hypertension · ENSANUT", "cube.churn": "Employee attrition", "cube.sims": "simulations per person", "stack.pause": "Pause the tech strip",
       "about.label": "Get to know me", "about.title.pre": "About", "about.title.em": "me",
       "about.hello": "Hi, I'm Roberto.", "about.lead": "I'm a physicist by training and I focus on data engineering and MLOps. I build pipelines with PySpark and SQL, and take models to production with FastAPI, Docker and CI. From the lab I kept one habit: measure before you claim.",
       "about.body": "I also teach programming and math at Algonova, from Scratch and Python to Lua in Roblox Studio. If I can't explain a technical decision to someone who's just starting, I don't understand it yet.",
@@ -243,7 +243,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav.skills": "Skills", "nav.certs": "Zertifikate", "nav.projects": "Projekte", "nav.contact": "Kontakt",
       "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Hallo, ich bin",
       "hero.role": "Data Engineering und Machine Learning mit physikalischem Hintergrund: messbare, zuverlässige und produktionsreife Lösungen.",
-      "hero.cv": "Lebenslauf herunterladen", "hero.contact": "Kontakt aufnehmen", "hero.projects": "Projekte ansehen", "video.open": "Video auf Spanisch · 37 s", "video.sound": "Mit Ton ansehen", "cube.video": "Video auf Spanisch · 37 s", "video.title": "Vorstellungsvideo: meine Projekte in 37 Sekunden (auf Spanisch)", "video.close": "Video schließen", "cube.aria": "Projekte auf einem 3D-Würfel: zum Drehen ziehen", "cube.scoring": "Kredit-Scoring", "cube.flights": "Flüge mit PySpark", "cube.records": "verarbeitete Datensätze", "cube.l2": "mittlerer relativer L2-Fehler", "cube.hiper": "Bluthochdruck · ENSANUT", "cube.churn": "Mitarbeiterfluktuation", "cube.sims": "Simulationen pro Person", "stack.pause": "Technologie-Laufband anhalten",
+      "hero.cv": "Lebenslauf herunterladen", "hero.contact": "Kontakt aufnehmen", "hero.projects": "Projekte ansehen", "video.open": "Video auf Englisch · 37 s", "video.sound": "Mit Ton ansehen", "cube.video": "Video auf Englisch · 37 s", "video.title": "Vorstellungsvideo: meine Projekte in 37 Sekunden (auf Englisch)", "video.close": "Video schließen", "cube.aria": "Projekte auf einem 3D-Würfel: zum Drehen ziehen", "cube.scoring": "Kredit-Scoring", "cube.flights": "Flüge mit PySpark", "cube.records": "verarbeitete Datensätze", "cube.l2": "mittlerer relativer L2-Fehler", "cube.hiper": "Bluthochdruck · ENSANUT", "cube.churn": "Mitarbeiterfluktuation", "cube.sims": "Simulationen pro Person", "stack.pause": "Technologie-Laufband anhalten",
       "about.label": "Lerne mich kennen", "about.title.pre": "Über", "about.title.em": "mich",
       "about.hello": "Hallo, ich bin Roberto.", "about.lead": "Ich bin Physiker von Haus aus und widme mich Data Engineering und MLOps. Ich baue Pipelines mit PySpark und SQL und bringe Modelle mit FastAPI, Docker und CI in Produktion. Aus dem Labor habe ich eine Gewohnheit mitgenommen: erst messen, dann behaupten.",
       "about.body": "Außerdem unterrichte ich Programmieren und Mathematik bei Algonova, von Scratch und Python bis Lua in Roblox Studio. Wenn ich eine technische Entscheidung jemandem, der gerade anfängt, nicht erklären kann, habe ich sie selbst noch nicht verstanden.",
@@ -353,7 +353,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav.skills": "Compétences", "nav.certs": "Certifications", "nav.projects": "Projets", "nav.contact": "Contact",
       "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Bonjour, je suis",
       "hero.role": "Ingénierie des données et machine learning, avec une formation en physique : des solutions mesurables, fiables et prêtes pour la production.",
-      "hero.cv": "Télécharger CV", "hero.contact": "Me contacter", "hero.projects": "Voir les projets", "video.open": "Vidéo en espagnol · 37 s", "video.sound": "Voir avec le son", "cube.video": "Vidéo en espagnol · 37 s", "video.title": "Vidéo de présentation : mes projets en 37 secondes (en espagnol)", "video.close": "Fermer la vidéo", "cube.aria": "Projets sur un cube 3D : glisser pour tourner", "cube.scoring": "Scoring de crédit", "cube.flights": "Vols avec PySpark", "cube.records": "enregistrements traités", "cube.l2": "erreur L2 relative moyenne", "cube.hiper": "Hypertension · ENSANUT", "cube.churn": "Rotation du personnel", "cube.sims": "simulations par personne", "stack.pause": "Mettre en pause le bandeau technologique",
+      "hero.cv": "Télécharger CV", "hero.contact": "Me contacter", "hero.projects": "Voir les projets", "video.open": "Vidéo en anglais · 37 s", "video.sound": "Voir avec le son", "cube.video": "Vidéo en anglais · 37 s", "video.title": "Vidéo de présentation : mes projets en 37 secondes (en anglais)", "video.close": "Fermer la vidéo", "cube.aria": "Projets sur un cube 3D : glisser pour tourner", "cube.scoring": "Scoring de crédit", "cube.flights": "Vols avec PySpark", "cube.records": "enregistrements traités", "cube.l2": "erreur L2 relative moyenne", "cube.hiper": "Hypertension · ENSANUT", "cube.churn": "Rotation du personnel", "cube.sims": "simulations par personne", "stack.pause": "Mettre en pause le bandeau technologique",
       "about.label": "Apprenez à me connaître", "about.title.pre": "À propos de", "about.title.em": "moi",
       "about.hello": "Bonjour, je suis Roberto.", "about.lead": "Je suis physicien de formation et je me consacre au data engineering et au MLOps. Je construis des pipelines avec PySpark et SQL, et je mets des modèles en production avec FastAPI, Docker et CI. Du labo, j'ai gardé une habitude : mesurer avant d'affirmer.",
       "about.body": "J'enseigne aussi la programmation et les maths chez Algonova, de Scratch et Python jusqu'à Lua dans Roblox Studio. Si je ne peux pas expliquer une décision technique à quelqu'un qui débute, c'est que je ne la comprends pas encore.",
@@ -483,6 +483,15 @@ document.addEventListener("DOMContentLoaded", () => {
       li.classList.toggle("active", li.getAttribute("data-lang") === lang);
     });
     document.documentElement.setAttribute("lang", lang);
+    // Video de presentación: en español el original; en inglés, alemán y francés, su versión en inglés (Roberto, 2026-12-10)
+    const sfx = lang === "es" ? "" : "-en";
+    document.querySelectorAll(".c-prev, #video-dialog video").forEach(v => {
+      const src = `assets/video/portafolio${v.classList.contains("c-prev") ? "-preview" : ""}${sfx}.mp4`;
+      if (v.getAttribute("src") === src) return;
+      const sigue = !v.paused;
+      v.src = src; v.poster = `assets/video/portafolio-poster${sfx}.jpg`;
+      if (sigue) v.play().catch(() => {});
+    });
     localStorage.setItem("lang", lang);
     // Actualiza aria-label del botón de idioma para lectores de pantalla
     const langBtn = document.getElementById("lang-btn");
@@ -814,8 +823,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const cuboEl = document.querySelector(".cubo3d-cubo"), escena = document.querySelector(".cubo3d-escena");
     const CARD = getComputedStyle(document.documentElement).getPropertyValue("--bg-card").trim() || BG;
     const BORDE = claro ? "rgba(39,36,29,0.18)" : "rgba(248,247,244,0.10)";
-    const poster = new Image(); poster.src = "assets/video/portafolio-poster.jpg";
     const prev = document.querySelector(".c-prev");   // el video de la cara: ya empezado, se dibuja su cuadro, como en la cara real
+    const poster = new Image(); poster.src = prev ? prev.poster : "assets/video/portafolio-poster.jpg";   // la portada del idioma
     const L = (cuboEl && cuboEl.offsetWidth) || 261, HZ = L / 2 + 18, PERS = 1200, D2R = Math.PI / 180;
     const rem = parseFloat(getComputedStyle(document.body).fontSize) || 16, PAD = rem;
     const CARAS = {   // cara: [etiqueta, etiqueta del dato, dato, título, tamaño del dato] (como en el HTML del cubo)
