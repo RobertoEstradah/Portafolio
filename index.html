@@ -41,7 +41,7 @@
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
   </noscript>
-  <link rel="stylesheet" href="style.css?v=84fa590a" />
+  <link rel="stylesheet" href="style.css?v=c4d699b2" />
   <!-- Aplica tema antes de render para evitar flash -->
   <script>
     (function() {
@@ -168,10 +168,21 @@
               <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
               GitHub
             </a>
+            <button type="button" class="social-link video-open" aria-haspopup="dialog">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>
+              <span data-i18n="video.open">Ver video · 37 s</span>
+            </button>
           </div>
         </div>
       </div>
 
+      <dialog id="video-dialog" class="video-dialog" aria-labelledby="video-title">
+        <h2 id="video-title" class="sr-only" data-i18n="video.title">Video de presentación: mis proyectos en 37 segundos</h2>
+        <button type="button" class="video-close" aria-label="Cerrar video" data-i18n-aria="video.close">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <video src="assets/video/portafolio.mp4" poster="assets/video/portafolio-poster.jpg" width="1920" height="1080" controls playsinline preload="none"></video>
+      </dialog>
     </section>
 
     <div class="stack-strip">
@@ -1048,7 +1059,7 @@
     </div>
   </footer>
 
-  <script src="scripts.js?v=2c59253e" defer></script>
+  <script src="scripts.js?v=803e6b53" defer></script>
   <script data-goatcounter="https://robertoestradah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

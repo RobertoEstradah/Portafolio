@@ -378,6 +378,7 @@ nav#main-nav ul {
 
 .hero-socials {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 .social-link {
@@ -1743,6 +1744,42 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
 .map-credit:hover { color: var(--text); }
 /* el mapa conserva sus colores (Roberto, 2026-12-09); en oscuro solo se invierte la luz: hue-rotate devuelve los tonos */
 :root:not([data-theme="light"]) .contact-map iframe { filter: invert(0.9) hue-rotate(180deg) brightness(0.95); }
+
+/* Video de presentación (37 s, hecho en RECORTE). Solo se abre con el botón del hero; la intro de 4 s se queda
+   (Roberto, 2026-12-09). <dialog> nativo: Escape, foco atrapado y ::backdrop sin JS extra. Única ventana modal del sitio. */
+.video-open { font-family: inherit; line-height: inherit; cursor: pointer; }
+.video-dialog {
+  width: min(1100px, 92vw, (100dvh - 7rem) * 16 / 9);
+  margin: auto;   /* el reset global quita el margin: auto que centra al <dialog> */
+  max-width: none; max-height: none; padding: 0; border: 0; background: none; overflow: visible;
+  transition: opacity 0.2s ease, transform 0.25s var(--ease-out), display 0.25s allow-discrete, overlay 0.25s allow-discrete;
+}
+.video-dialog:not([open]) { opacity: 0; transform: scale(0.96); }
+@starting-style { .video-dialog[open] { opacity: 0; transform: scale(0.96); } }
+.video-dialog::backdrop {
+  background: rgb(31 30 28 / 0.8); backdrop-filter: blur(6px);
+  transition: opacity 0.2s ease, display 0.25s allow-discrete, overlay 0.25s allow-discrete;
+}
+.video-dialog:not([open])::backdrop { opacity: 0; }
+@starting-style { .video-dialog[open]::backdrop { opacity: 0; } }
+.video-dialog video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  border: 1px solid var(--border); border-radius: var(--radius-lg); background: #000;
+}
+/* Siempre sobre el fondo oscuro del ::backdrop, en los dos temas: colores fijos de Graphite, como la intro */
+.video-close {
+  position: absolute; top: -3.25rem; right: 0;
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  border: 1px solid rgb(248 247 244 / 0.35); background: rgb(31 30 28 / 0.6); color: #F8F7F4; cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.16s var(--ease-out);
+}
+.video-close:hover { border-color: #F8F7F4; }
+.video-close:active { transform: scale(0.96); }
+.video-close:focus-visible { outline: 2px solid #F8F7F4; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .video-dialog:not([open]) { transform: none; }
+  @starting-style { .video-dialog[open] { transform: none; } }
+}
 
 /* Escritorio al 90 % (Roberto prefiere cómo se ve con el zoom del navegador al 90 %, 2026-12-08).
    Textos y espacios en rem bajan con la raíz; lo que está en px se ajusta aquí a mano (×0.9).
