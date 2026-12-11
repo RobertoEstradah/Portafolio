@@ -7,6 +7,7 @@ scroll lateral, contraste WCAG del texto y foco visible con teclado. Guarda capt
 cuatro idiomas, en una laptop de 1366×720 y en un celular de 390×664 (iPhone con Safari).
 
 Uso:  python tools/qa.py            (sale con código 1 si hay problemas)
+      python tools/qa.py --offline  (bloquea CDN y fuentes externas: sirve sin red o con un CDN caído)
 Requiere: pip install playwright  (usa el Edge instalado, no descarga Chromium)
 """
 import functools
@@ -23,6 +24,13 @@ OUT = Path(tempfile.gettempdir()) / "portafolio-qa"
 VIEWPORTS = {"desktop": (1440, 900), "mobile": (390, 844)}
 RUNS = [(vp, theme, "no-preference") for vp in VIEWPORTS for theme in ("dark", "light")]
 RUNS += [(vp, "dark", "reduce") for vp in VIEWPORTS]
+OFFLINE = "--offline" in sys.argv
+
+
+def local_only(ctx):
+    """Con --offline, aborta todo lo que no sea el servidor local (no cuenta como error de red)."""
+    if OFFLINE:
+        ctx.route(lambda u: not u.startswith("http://127.0.0.1"), lambda r: r.abort())
 
 # Contraste: compone fondos semitransparentes de los ancestros hasta uno opaco.
 CONTRAST_JS = """() => {
@@ -70,7 +78,8 @@ FIT_JS = """() => { const sec = document.querySelector('#proyectos'), bad = [];
 
 def fits(browser, url, w=1366, h=720, mobile=False):
     ctx = browser.new_context(viewport={"width": w, "height": h}, is_mobile=mobile, has_touch=mobile)
-    ctx.add_init_script("sessionStorage.setItem('introSeen','1');")
+    ctx.add_init_script("try { sessionStorage.setItem('introSeen','1'); } catch (e) {}")
+    local_only(ctx)
     page = ctx.new_page()
     page.goto(url + "#proyectos", wait_until="networkidle")
     bad = page.evaluate(FIT_JS)
@@ -93,12 +102,13 @@ def serve():
 def check(browser, url, vp, theme, motion):
     w, h = VIEWPORTS[vp]
     ctx = browser.new_context(viewport={"width": w, "height": h}, reduced_motion=motion, is_mobile=vp == "mobile", has_touch=vp == "mobile")
-    ctx.add_init_script(f"sessionStorage.setItem('introSeen','1'); localStorage.setItem('theme','{theme}');")
+    ctx.add_init_script(f"try {{ sessionStorage.setItem('introSeen','1'); localStorage.setItem('theme','{theme}'); }} catch (e) {{}}")
+    local_only(ctx)
     page = ctx.new_page()
     issues, tag = [], f"{vp}-{theme}-{motion}"
-    page.on("console", lambda m: m.type == "error" and issues.append(f"consola: {m.text[:160]}"))
+    page.on("console", lambda m: m.type == "error" and not (OFFLINE and "ERR_FAILED" in m.text) and issues.append(f"consola: {m.text[:160]}"))
     page.on("pageerror", lambda e: issues.append(f"JS: {e}"))
-    page.on("requestfailed", lambda r: issues.append(f"red: {r.url[:120]}"))
+    page.on("requestfailed", lambda r: (not OFFLINE or r.url.startswith("http://127.0.0.1")) and issues.append(f"red: {r.url[:120]}"))
     page.goto(url, wait_until="networkidle")
     total = page.evaluate("document.documentElement.scrollHeight - innerHeight")
     for p in (0, 25, 50, 75, 100):   # recorre la página: dispara lazy-load y animaciones de scroll
@@ -107,6 +117,8 @@ def check(browser, url, vp, theme, motion):
         page.screenshot(path=str(OUT / f"{tag}-{p:03d}.png"))
     page.wait_for_load_state("networkidle")
     for src in page.evaluate("[...document.images].filter(i => i.complete && !i.naturalWidth).map(i => i.src)"):
+        if OFFLINE and not src.startswith("http://127.0.0.1"):
+            continue
         issues.append(f"imagen rota: {src[:120]}")
     sw = page.evaluate("document.documentElement.scrollWidth")
     if sw > w:

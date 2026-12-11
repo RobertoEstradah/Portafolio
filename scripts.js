@@ -1,4 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // localStorage lanza SecurityError con cookies bloqueadas: sin esto se cae toda la inicialización
+  const ls = {
+    get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento: no se recuerda */ } },
+  };
 
   const themeToggle = document.getElementById("theme-toggle");
   const root = document.documentElement;
@@ -7,10 +12,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const current = root.getAttribute("data-theme");
     const next = current === "dark" ? "light" : "dark";
     root.setAttribute("data-theme", next);
-    localStorage.setItem("theme", next);
+    ls.set("theme", next);
+    themeToggle.setAttribute("aria-pressed", next === "dark");
   }
 
   if (themeToggle) {
+    themeToggle.setAttribute("aria-pressed", root.getAttribute("data-theme") === "dark");
     themeToggle.addEventListener("click", (e) => {
       e.stopPropagation();
       toggleTheme();
@@ -19,12 +26,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const translations = {
     es: {
-      "nav.home": "Inicio", "nav.about": "Sobre mí", "nav.experience": "Experiencia",
+      "lang.aria": "Idioma: {l}. Cambiar idioma", "nav.home": "Inicio", "nav.about": "Sobre mí", "nav.experience": "Experiencia",
       "nav.skills": "Skills", "nav.certs": "Certificaciones", "nav.projects": "Proyectos", "nav.contact": "Contacto",
-      "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Hola, soy",
+      "hero.badge": "Data Engineer | MLOps | Technology Mentor",
       "hero.role": "Ingeniería de datos y machine learning con formación en física: soluciones medibles, confiables y listas para producción.",
       "hero.cv": "Descargar CV", "hero.contact": "Contáctame", "hero.projects": "Ver proyectos", "video.open": "Ver video · 37 s", "video.sound": "Ver con sonido", "cube.video": "Video · 37 s", "video.title": "Video de presentación: mis proyectos en 37 segundos", "video.close": "Cerrar video", "cube.aria": "Proyectos en un cubo 3D: arrastra para girar", "cube.scoring": "Scoring crediticio", "cube.flights": "Vuelos con PySpark", "cube.records": "registros procesados", "cube.l2": "error L2 relativo medio", "cube.hiper": "Hipertensión · ENSANUT", "cube.churn": "Rotación de personal", "cube.sims": "simulaciones por persona", "stack.pause": "Pausar la cinta de tecnologías",
-      "about.label": "Conoce más", "about.title.pre": "Sobre", "about.title.em": "mí",
+      "about.title.pre": "Sobre", "about.title.em": "mí",
       "about.hello": "Hola, soy Roberto.", "about.lead": "Soy físico de formación y me dedico a la ingeniería de datos y MLOps. Construyo pipelines con PySpark y SQL, y llevo modelos a producción con FastAPI, Docker y CI. Del laboratorio traigo un hábito: medir antes de afirmar.",
       "about.body": "También enseño programación y matemáticas en Algonova, de Scratch y Python a Lua en Roblox Studio. Si no puedo explicarle una decisión técnica a alguien que apenas empieza, es que todavía no la entiendo.",
       "about.edu.title": "Educación e idiomas", "about.edu.degrees": "Títulos", "about.edu.msc": "Maestría en Ciencias Computacionales", "about.edu.mscMeta": "2025 – en curso", "about.edu.mscNote": "Deep learning y visión artificial · tesis sobre PINNs para simular speckle óptico", "about.edu.bscNote": "Cartel como autor en el Congreso Nacional de Física 2023", "about.edu.bsc": "Licenciatura en Física", "about.edu.langs": "Idiomas", "about.edu.es": "Español", "about.edu.esLvl": "Nativo", "about.edu.en": "Inglés",
@@ -37,23 +44,17 @@ document.addEventListener("DOMContentLoaded", () => {
       "about.log2.desc": "Probé el modelo desde mi propia interfaz, como lo haría un usuario, y apareció un error que ningún test había cubierto: la API recibía None donde pandas esperaba NaN.",
       "about.log3.title": "SQL no es pandas",
       "about.log3.desc": "Reescribí las agregaciones en DuckDB con un test de equivalencia, y el test expuso una diferencia real: SUM() sobre un grupo de puros nulos da 0 en pandas y NULL en SQL.",
-      "skills.label": "Habilidades obtenidas", "skills.title.pre": "Stack",
+      "skills.title.pre": "Stack",
       "skills.cat.languages": "Lenguajes de Programación",
       "skills.cat.ml": "Machine Learning & IA",
       "skills.cat.data": "Análisis de Datos",
       "skills.cat.cloud": "Cloud & Big Data",
       "skills.cat.tools": "MLOps & Dev",
-      "skills.soft.title": "Soft Skills",
-      "skills.soft.s1": "Responsabilidad", "skills.soft.s2": "Pragmatismo",
-      "skills.soft.s3": "Comunicación efectiva", "skills.soft.s4": "Trabajo en equipo",
-      "skills.soft.s5": "Resolución de problemas", "skills.soft.s6": "Adaptabilidad",
-      "skills.soft.s7": "Aprendizaje continuo", "skills.soft.s8": "Pensamiento crítico",
-      "skills.soft.s9": "Pensamiento analítico",
-      "exp.label": "Trayectoria profesional", "exp.title.pre": "Experiencia", "exp.title.em": "profesional",
-      "certs.label": "En continuo progreso", "certs.title.pre": "Formación y", "certs.title.em": "certificaciones",
-      "projects.label": "Trabajo selecto", "projects.title.pre": "Proyectos", "projects.title.em": "destacados",
+      "exp.title.pre": "Experiencia", "exp.title.em": "profesional",
+      "certs.title.pre": "Formación y", "certs.title.em": "certificaciones",
+      "projects.title.pre": "Proyectos", "projects.title.em": "destacados",
       "projects.lead": "Pipelines de datos, modelos en producción y física computacional aplicada a problemas reales.",
-      "contact.label": "¿Hablamos?", "contact.title.pre": "Ponte en", "contact.title.em": "contacto",
+      "contact.title.pre": "Ponte en", "contact.title.em": "contacto",
       "contact.lead": "¿Tienes un proyecto o una vacante en mente? Hablemos. Escríbeme aquí o por cualquiera de estos medios.",
       "contact.place": "Cunduacán, Tabasco, México", "contact.map": "Mapa de Cunduacán, Tabasco",
       "contact.form.name": "Nombre", "contact.form.namePh": "Tu nombre",
@@ -140,12 +141,12 @@ document.addEventListener("DOMContentLoaded", () => {
       "intro.avail": "Disponible · remoto / híbrido / presencial"
     },
     en: {
-      "nav.home": "Home", "nav.about": "About", "nav.experience": "Experience",
+      "lang.aria": "Language: {l}. Change language", "nav.home": "Home", "nav.about": "About", "nav.experience": "Experience",
       "nav.skills": "Skills", "nav.certs": "Certifications", "nav.projects": "Projects", "nav.contact": "Contact",
-      "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Hi, I'm",
+      "hero.badge": "Data Engineer | MLOps | Technology Mentor",
       "hero.role": "Data engineering and machine learning with a physics background: measurable, reliable, production-ready solutions.",
       "hero.cv": "Download CV", "hero.contact": "Contact me", "hero.projects": "View projects", "video.open": "Watch video · 37 s", "video.sound": "Watch with sound", "cube.video": "Video · 37 s", "video.title": "Intro video: my projects in 37 seconds", "video.close": "Close video", "cube.aria": "Projects on a 3D cube: drag to spin", "cube.scoring": "Credit scoring", "cube.flights": "Flights with PySpark", "cube.records": "records processed", "cube.l2": "mean relative L2 error", "cube.hiper": "Hypertension · ENSANUT", "cube.churn": "Employee attrition", "cube.sims": "simulations per person", "stack.pause": "Pause the tech strip",
-      "about.label": "Get to know me", "about.title.pre": "About", "about.title.em": "me",
+      "about.title.pre": "About", "about.title.em": "me",
       "about.hello": "Hi, I'm Roberto.", "about.lead": "I'm a physicist by training and I focus on data engineering and MLOps. I build pipelines with PySpark and SQL, and take models to production with FastAPI, Docker and CI. From the lab I kept one habit: measure before you claim.",
       "about.body": "I also teach programming and math at Algonova, from Scratch and Python to Lua in Roblox Studio. If I can't explain a technical decision to someone who's just starting, I don't understand it yet.",
       "about.edu.title": "Education and languages", "about.edu.degrees": "Degrees", "about.edu.msc": "M.Sc. in Computer Science", "about.edu.mscMeta": "2025 – present", "about.edu.mscNote": "Deep learning and computer vision · thesis on PINNs to simulate optical speckle", "about.edu.bscNote": "Poster author at the 2023 Mexican National Physics Congress", "about.edu.bsc": "B.Sc. in Physics", "about.edu.langs": "Languages", "about.edu.es": "Spanish", "about.edu.esLvl": "Native", "about.edu.en": "English",
@@ -158,23 +159,17 @@ document.addEventListener("DOMContentLoaded", () => {
       "about.log2.desc": "I tried the model from my own interface, the way a user would, and a bug showed up that no test had covered: the API received None where pandas expected NaN.",
       "about.log3.title": "SQL is not pandas",
       "about.log3.desc": "I rewrote the aggregations in DuckDB with an equivalence test, and it exposed a real difference: SUM() over an all-null group returns 0 in pandas and NULL in SQL.",
-      "skills.label": "Acquired skills", "skills.title.pre": "Stack",
+      "skills.title.pre": "Stack",
       "skills.cat.languages": "Programming Languages",
       "skills.cat.ml": "Machine Learning & AI",
       "skills.cat.data": "Data Analysis",
       "skills.cat.cloud": "Cloud & Big Data",
       "skills.cat.tools": "MLOps & Dev",
-      "skills.soft.title": "Soft Skills",
-      "skills.soft.s1": "Responsibility", "skills.soft.s2": "Pragmatism",
-      "skills.soft.s3": "Effective communication", "skills.soft.s4": "Teamwork",
-      "skills.soft.s5": "Problem solving", "skills.soft.s6": "Adaptability",
-      "skills.soft.s7": "Continuous learning", "skills.soft.s8": "Critical thinking",
-      "skills.soft.s9": "Analytical thinking",
-      "exp.label": "Professional journey", "exp.title.pre": "Professional", "exp.title.em": "Experience",
-      "certs.label": "Continuous progress", "certs.title.pre": "Education &", "certs.title.em": "certifications",
-      "projects.label": "Selected work", "projects.title.pre": "Featured", "projects.title.em": "projects",
+      "exp.title.pre": "Professional", "exp.title.em": "Experience",
+      "certs.title.pre": "Education &", "certs.title.em": "certifications",
+      "projects.title.pre": "Featured", "projects.title.em": "projects",
       "projects.lead": "Data pipelines, production models and computational physics applied to real problems.",
-      "contact.label": "Let's talk?", "contact.title.pre": "Get in", "contact.title.em": "touch",
+      "contact.title.pre": "Get in", "contact.title.em": "touch",
       "contact.lead": "Have a project or a role in mind? Let's talk. Write to me here or through any of these channels.",
       "contact.place": "Cunduacán, Tabasco, Mexico", "contact.map": "Map of Cunduacán, Tabasco",
       "contact.form.name": "Name", "contact.form.namePh": "Your name",
@@ -194,7 +189,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "pipe.raw": "Raw flights",
       "pipe.quality": "Quality",
       "pipe.dups": "−5,561 dups",
-      "bars.cap": "On the test set (539,176 rows): base model (grey) → with cross-validation (colour)",
+      "bars.cap": "On the test set (539,176 rows): base model (gray) → with cross-validation (color)",
       "speckle.cap": "Live speckle: interference of 24 waves with random phase, computed in your browser with WebGL.",
       "proj.carousel": "Projects",
       "proj.prev": "Previous project",
@@ -261,12 +256,12 @@ document.addEventListener("DOMContentLoaded", () => {
       "intro.avail": "Available · remote / hybrid / on-site"
     },
     de: {
-      "nav.home": "Start", "nav.about": "Über mich", "nav.experience": "Erfahrung",
+      "lang.aria": "Sprache: {l}. Sprache ändern", "nav.home": "Start", "nav.about": "Über mich", "nav.experience": "Erfahrung",
       "nav.skills": "Skills", "nav.certs": "Zertifikate", "nav.projects": "Projekte", "nav.contact": "Kontakt",
-      "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Hallo, ich bin",
+      "hero.badge": "Data Engineer | MLOps | Technology Mentor",
       "hero.role": "Data Engineering und Machine Learning mit physikalischem Hintergrund: messbare, zuverlässige und produktionsreife Lösungen.",
       "hero.cv": "Lebenslauf herunterladen", "hero.contact": "Kontakt aufnehmen", "hero.projects": "Projekte ansehen", "video.open": "Video auf Englisch · 37 s", "video.sound": "Mit Ton ansehen", "cube.video": "Video auf Englisch · 37 s", "video.title": "Vorstellungsvideo: meine Projekte in 37 Sekunden (auf Englisch)", "video.close": "Video schließen", "cube.aria": "Projekte auf einem 3D-Würfel: zum Drehen ziehen", "cube.scoring": "Kredit-Scoring", "cube.flights": "Flüge mit PySpark", "cube.records": "verarbeitete Datensätze", "cube.l2": "mittlerer relativer L2-Fehler", "cube.hiper": "Bluthochdruck · ENSANUT", "cube.churn": "Mitarbeiterfluktuation", "cube.sims": "Simulationen pro Person", "stack.pause": "Technologie-Laufband anhalten",
-      "about.label": "Lerne mich kennen", "about.title.pre": "Über", "about.title.em": "mich",
+      "about.title.pre": "Über", "about.title.em": "mich",
       "about.hello": "Hallo, ich bin Roberto.", "about.lead": "Ich bin Physiker von Haus aus und widme mich Data Engineering und MLOps. Ich baue Pipelines mit PySpark und SQL und bringe Modelle mit FastAPI, Docker und CI in Produktion. Aus dem Labor habe ich eine Gewohnheit mitgenommen: erst messen, dann behaupten.",
       "about.body": "Außerdem unterrichte ich Programmieren und Mathematik bei Algonova, von Scratch und Python bis Lua in Roblox Studio. Wenn ich eine technische Entscheidung jemandem, der gerade anfängt, nicht erklären kann, habe ich sie selbst noch nicht verstanden.",
       "about.edu.title": "Ausbildung und Sprachen", "about.edu.degrees": "Abschlüsse", "about.edu.msc": "M.Sc. Informatik", "about.edu.mscMeta": "2025 – heute", "about.edu.mscNote": "Deep Learning und Computer Vision · Abschlussarbeit über PINNs zur Simulation optischer Speckle-Muster", "about.edu.bscNote": "Poster als Autor auf dem Nationalen Physikkongress Mexikos 2023", "about.edu.bsc": "B.Sc. Physik", "about.edu.langs": "Sprachen", "about.edu.es": "Spanisch", "about.edu.esLvl": "Muttersprache", "about.edu.en": "Englisch",
@@ -279,28 +274,22 @@ document.addEventListener("DOMContentLoaded", () => {
       "about.log2.desc": "Ich habe das Modell über meine eigene Benutzeroberfläche getestet, wie es ein Nutzer tun würde, und dabei kam ein Fehler zum Vorschein, den kein Test abgedeckt hatte: Die API erhielt None, wo pandas NaN erwartete.",
       "about.log3.title": "SQL ist nicht pandas",
       "about.log3.desc": "Ich habe die Aggregationen in DuckDB neu geschrieben und mit einem Äquivalenztest abgesichert. Der Test zeigte einen echten Unterschied: SUM() über eine Gruppe, die nur NULL-Werte enthält, ergibt in pandas 0 und in SQL NULL.",
-      "skills.label": "Erworbene Fähigkeiten", "skills.title.pre": "Stack",
+      "skills.title.pre": "Stack",
       "skills.cat.languages": "Programmiersprachen",
-      "skills.cat.ml": "Maschinelles Lernen & KI",
+      "skills.cat.ml": "Machine Learning & KI",
       "skills.cat.data": "Datenanalyse",
       "skills.cat.cloud": "Cloud & Big Data",
       "skills.cat.tools": "MLOps & Dev",
-      "skills.soft.title": "Soft Skills",
-      "skills.soft.s1": "Verantwortung", "skills.soft.s2": "Pragmatismus",
-      "skills.soft.s3": "Effektive Kommunikation", "skills.soft.s4": "Teamarbeit",
-      "skills.soft.s5": "Problemlösung", "skills.soft.s6": "Anpassungsfähigkeit",
-      "skills.soft.s7": "Kontinuierliches Lernen", "skills.soft.s8": "Kritisches Denken",
-      "skills.soft.s9": "Analytisches Denken",
-      "exp.label": "Beruflicher Werdegang", "exp.title.pre": "Berufliche", "exp.title.em": "Erfahrung",
-      "certs.label": "Kontinuierlicher Fortschritt", "certs.title.pre": "Ausbildung &", "certs.title.em": "Zertifikate",
-      "projects.label": "Ausgewählte Arbeit", "projects.title.pre": "Ausgewählte", "projects.title.em": "Projekte",
+      "exp.title.pre": "Berufliche", "exp.title.em": "Erfahrung",
+      "certs.title.pre": "Ausbildung &", "certs.title.em": "Zertifikate",
+      "projects.title.pre": "Ausgewählte", "projects.title.em": "Projekte",
       "projects.lead": "Datenpipelines, Modelle in Produktion und Computerphysik für reale Probleme.",
-      "contact.label": "Reden wir?", "contact.title.pre": "Kontakt", "contact.title.em": "aufnehmen",
+      "contact.title.pre": "Kontakt", "contact.title.em": "aufnehmen",
       "contact.lead": "Haben Sie ein Projekt oder eine Stelle im Sinn? Lassen Sie uns sprechen. Schreiben Sie mir hier oder über einen dieser Kanäle.",
       "contact.place": "Cunduacán, Tabasco, Mexiko", "contact.map": "Karte von Cunduacán, Tabasco",
       "contact.form.name": "Name", "contact.form.namePh": "Ihr Name",
       "contact.form.email": "E-Mail", "contact.form.emailPh": "sie@email.de",
-      "contact.form.message": "Nachricht", "contact.form.messagePh": "An welche Rolle oder Stelle denkst du?",
+      "contact.form.message": "Nachricht", "contact.form.messagePh": "An welche Rolle oder Stelle denken Sie?",
       "contact.form.send": "Nachricht senden", "contact.find": "Finden Sie mich auf", "contact.email": "E-Mail",
       "contact.cvAsk": "Bevorzugen Sie den Lebenslauf direkt?",
       "proj.live": "Live-Demo →",
@@ -316,7 +305,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "pipe.quality": "Qualität",
       "pipe.dups": "−5.561 Dupl.",
       "bars.cap": "Im Testdatensatz (539.176 Zeilen): Basismodell (grau) → mit Kreuzvalidierung (farbig)",
-      "speckle.cap": "Live-Speckle: Interferenz von 24 Wellen mit zufälliger Phase, in deinem Browser mit WebGL berechnet.",
+      "speckle.cap": "Live-Speckle: Interferenz von 24 Wellen mit zufälliger Phase, in Ihrem Browser mit WebGL berechnet.",
       "proj.carousel": "Projekte",
       "proj.prev": "Vorheriges Projekt",
       "proj.next": "Nächstes Projekt",
@@ -374,20 +363,20 @@ document.addEventListener("DOMContentLoaded", () => {
       "proj.m.auc": "Holdout-AUC",
       "proj.m.threshold": "Kostenbasierte Schwelle",
       "proj.m.rows": "Anträge",
-      "proj.coldstart": "Die Demo läuft auf Render: der erste Aufruf dauert etwa eine Minute.",
+      "proj.coldstart": "Die Demo läuft auf Render: Der erste Aufruf dauert etwa eine Minute.",
       "contact.form.sending": "Wird gesendet…",
       "contact.form.ok": "Nachricht gesendet. Ich melde mich bald.",
-      "contact.form.error": "Senden fehlgeschlagen. Schreib mir auf LinkedIn oder versuch es erneut.",
+      "contact.form.error": "Senden fehlgeschlagen. Schreiben Sie mir auf LinkedIn oder versuchen Sie es erneut.",
       "intro.skip": "Intro überspringen",
       "intro.avail": "Verfügbar · remote / hybrid / vor Ort"
     },
     fr: {
-      "nav.home": "Accueil", "nav.about": "À propos", "nav.experience": "Expérience",
+      "lang.aria": "Langue : {l}. Changer de langue", "nav.home": "Accueil", "nav.about": "À propos", "nav.experience": "Expérience",
       "nav.skills": "Compétences", "nav.certs": "Certifications", "nav.projects": "Projets", "nav.contact": "Contact",
-      "hero.badge": "Data Engineer | MLOps | Technology Mentor", "hero.greeting": "Bonjour, je suis",
+      "hero.badge": "Data Engineer | MLOps | Technology Mentor",
       "hero.role": "Ingénierie des données et machine learning, avec une formation en physique : des solutions mesurables, fiables et prêtes pour la production.",
-      "hero.cv": "Télécharger CV", "hero.contact": "Me contacter", "hero.projects": "Voir les projets", "video.open": "Vidéo en anglais · 37 s", "video.sound": "Voir avec le son", "cube.video": "Vidéo en anglais · 37 s", "video.title": "Vidéo de présentation : mes projets en 37 secondes (en anglais)", "video.close": "Fermer la vidéo", "cube.aria": "Projets sur un cube 3D : glisser pour tourner", "cube.scoring": "Scoring de crédit", "cube.flights": "Vols avec PySpark", "cube.records": "enregistrements traités", "cube.l2": "erreur L2 relative moyenne", "cube.hiper": "Hypertension · ENSANUT", "cube.churn": "Rotation du personnel", "cube.sims": "simulations par personne", "stack.pause": "Mettre en pause le bandeau technologique",
-      "about.label": "Apprenez à me connaître", "about.title.pre": "À propos de", "about.title.em": "moi",
+      "hero.cv": "Télécharger le CV", "hero.contact": "Me contacter", "hero.projects": "Voir les projets", "video.open": "Vidéo en anglais · 37 s", "video.sound": "Voir avec le son", "cube.video": "Vidéo en anglais · 37 s", "video.title": "Vidéo de présentation : mes projets en 37 secondes (en anglais)", "video.close": "Fermer la vidéo", "cube.aria": "Projets sur un cube 3D : glisser pour tourner", "cube.scoring": "Scoring de crédit", "cube.flights": "Vols avec PySpark", "cube.records": "enregistrements traités", "cube.l2": "erreur L2 relative moyenne", "cube.hiper": "Hypertension · ENSANUT", "cube.churn": "Rotation du personnel", "cube.sims": "simulations par personne", "stack.pause": "Mettre en pause le bandeau technologique",
+      "about.title.pre": "À propos de", "about.title.em": "moi",
       "about.hello": "Bonjour, je suis Roberto.", "about.lead": "Je suis physicien de formation et je me consacre au data engineering et au MLOps. Je construis des pipelines avec PySpark et SQL, et je mets des modèles en production avec FastAPI, Docker et CI. Du labo, j'ai gardé une habitude : mesurer avant d'affirmer.",
       "about.body": "J'enseigne aussi la programmation et les maths chez Algonova, de Scratch et Python jusqu'à Lua dans Roblox Studio. Si je ne peux pas expliquer une décision technique à quelqu'un qui débute, c'est que je ne la comprends pas encore.",
       "about.edu.title": "Formation et langues", "about.edu.degrees": "Diplômes", "about.edu.msc": "Master en informatique", "about.edu.mscMeta": "2025 – en cours", "about.edu.mscNote": "Deep learning et vision par ordinateur · mémoire sur les PINNs pour simuler le speckle optique", "about.edu.bscNote": "Poster en tant qu'auteur au Congrès national de physique du Mexique 2023", "about.edu.bsc": "Licence de physique", "about.edu.langs": "Langues", "about.edu.es": "Espagnol", "about.edu.esLvl": "Natif", "about.edu.en": "Anglais",
@@ -400,30 +389,24 @@ document.addEventListener("DOMContentLoaded", () => {
       "about.log2.desc": "J'ai testé le modèle depuis ma propre interface, comme le ferait un utilisateur, et un bug qu'aucun test ne couvrait est apparu : l'API recevait None là où pandas attendait NaN.",
       "about.log3.title": "SQL n'est pas pandas",
       "about.log3.desc": "J'ai réécrit les agrégations dans DuckDB avec un test d'équivalence, qui a révélé une vraie différence : SUM() sur un groupe composé uniquement de valeurs NULL renvoie 0 dans pandas et NULL en SQL.",
-      "skills.label": "Compétences acquises", "skills.title.pre": "Stack",
-      "skills.cat.languages": "Langages de Programmation",
-      "skills.cat.ml": "Apprentissage Automatique & IA",
-      "skills.cat.data": "Analyse de Données",
+      "skills.title.pre": "Stack",
+      "skills.cat.languages": "Langages de programmation",
+      "skills.cat.ml": "Machine learning & IA",
+      "skills.cat.data": "Analyse de données",
       "skills.cat.cloud": "Cloud & Big Data",
       "skills.cat.tools": "MLOps & Dev",
-      "skills.soft.title": "Compétences humaines",
-      "skills.soft.s1": "Responsabilité", "skills.soft.s2": "Pragmatisme",
-      "skills.soft.s3": "Communication efficace", "skills.soft.s4": "Travail en équipe",
-      "skills.soft.s5": "Résolution de problèmes", "skills.soft.s6": "Adaptabilité",
-      "skills.soft.s7": "Apprentissage continu", "skills.soft.s8": "Pensée critique",
-      "skills.soft.s9": "Pensée analytique",
-      "exp.label": "Parcours professionnel", "exp.title.pre": "Expérience", "exp.title.em": "professionnelle",
-      "certs.label": "Progrès continu", "certs.title.pre": "Formation et", "certs.title.em": "certifications",
-      "projects.label": "Travaux sélectionnés", "projects.title.pre": "Projets", "projects.title.em": "en vedette",
+      "exp.title.pre": "Expérience", "exp.title.em": "professionnelle",
+      "certs.title.pre": "Formation et", "certs.title.em": "certifications",
+      "projects.title.pre": "Projets", "projects.title.em": "en vedette",
       "projects.lead": "Pipelines de données, modèles en production et physique computationnelle appliqués à des problèmes réels.",
-      "contact.label": "On discute?", "contact.title.pre": "Prendre", "contact.title.em": "contact",
+      "contact.title.pre": "Prendre", "contact.title.em": "contact",
       "contact.lead": "Vous avez un projet ou un poste en tête ? Parlons-en. Écrivez-moi ici ou par l'un de ces moyens.",
       "contact.place": "Cunduacán, Tabasco, Mexique", "contact.map": "Carte de Cunduacán, Tabasco",
       "contact.form.name": "Nom", "contact.form.namePh": "Votre nom",
       "contact.form.email": "E-mail", "contact.form.emailPh": "vous@email.fr",
       "contact.form.message": "Message", "contact.form.messagePh": "À quel poste pensez-vous ?",
       "contact.form.send": "Envoyer le message", "contact.find": "Retrouvez-moi sur", "contact.email": "E-mail",
-      "contact.cvAsk": "Préférez-vous le CV directement?",
+      "contact.cvAsk": "Préférez-vous le CV directement ?",
       "proj.live": "Démo en ligne →",
       "proj.gh": "Voir sur GitHub →",
       "proj.view": "Voir le projet",
@@ -449,7 +432,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "proj.hiper.title": "Risque d'hypertension à partir de l'ENSANUT",
       "proj.hiper.desc": "Projet de statistique computationnelle (master) sur 4 363 personnes de l'ENSANUT, l'enquête nationale de santé du Mexique : nettoyage, bootstrap, ACP et sélection de variables par cinq méthodes. Compare quatre modèles en validation croisée à 5 plis ; la forêt aléatoire atteint une ROC AUC de 0,909 avec seulement l'IMC, le poids et le tour de taille.",
       "proj.mundial.title": "Moteur prédictif et API de la Coupe du monde",
-      "proj.mundial.desc": "Prédit les matchs de la Coupe du monde 2026 avec XGBoost de Poisson, ELO et valeur de l'effectif, plus des simulations Monte Carlo. Service FastAPI avec Docker.",
+      "proj.mundial.desc": "Prédit les matchs de la Coupe du monde 2026 avec XGBoost avec objectif de Poisson, ELO et valeur de l'effectif, plus des simulations de Monte-Carlo. Service FastAPI avec Docker.",
       "proj.diabetes.title": "Prédiction du diabète",
       "proj.diabetes.desc": "Classification avec plusieurs algorithmes de machine learning pour prédire le diabète.",
       "proj.vivienda.title": "Prix immobiliers avec un réseau de neurones",
@@ -507,7 +490,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const langLabels = { es: "ES", en: "EN", de: "DE", fr: "FR" };
 
   function applyLang(lang) {
-    const t = translations[lang] || translations.es;
+    if (!translations[lang]) lang = "es";
+    const t = translations[lang];
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const key = el.getAttribute("data-i18n");
       if (t[key] !== undefined) el.textContent = t[key];
@@ -538,13 +522,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     // CV en el idioma de la página (Roberto, 2026-12-10)
     document.querySelectorAll("a.cv-dl").forEach(a => {
-      a.href = `documents/Roberto Hernandez Estrada - CV General ${(translations[lang] ? lang : "es").toUpperCase()}.pdf`;
+      a.href = `documents/Roberto Hernandez Estrada - CV General ${lang.toUpperCase()}.pdf`;
     });
-    localStorage.setItem("lang", lang);
+    ls.set("lang", lang);
     // Actualiza aria-label del botón de idioma para lectores de pantalla
     const langBtn = document.getElementById("lang-btn");
     if (langBtn) {
-      langBtn.setAttribute("aria-label", `Idioma: ${langLabels[lang] || lang.toUpperCase()}. Cambiar idioma`);
+      langBtn.setAttribute("aria-label", t["lang.aria"].replace("{l}", langLabels[lang] || lang.toUpperCase()));
     }
   }
 
@@ -583,7 +567,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Apply saved or default language
-  const savedLang = localStorage.getItem("lang") || "es";
+  const savedLang = ls.get("lang") || "es";
   applyLang(savedLang);
 
 
@@ -635,7 +619,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    // Close on click outside (exclude theme toggle)
+    // Close on click outside
     document.addEventListener("click", e => {
       if (
         !nav.contains(e.target) &&
@@ -676,8 +660,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const copyBtn = document.querySelector(".copy-config");
   if (copyBtn) {
     copyBtn.addEventListener("click", async () => {
-      const lang = localStorage.getItem("lang") || "es";
-      const t = translations[lang] || translations.es;
+      const t = translations[document.documentElement.lang] || translations.es;
       try {
         await navigator.clipboard.writeText(document.querySelector(".profile-config code").textContent);
         const swap = (txt, done) => {
@@ -686,7 +669,7 @@ document.addEventListener("DOMContentLoaded", () => {
         };
         swap("✓ " + t["skills.copied"], true);
         clearTimeout(copyBtn._t);
-        copyBtn._t = setTimeout(() => swap(t["skills.copy"], false), 1600);
+        copyBtn._t = setTimeout(() => swap((translations[document.documentElement.lang] || translations.es)["skills.copy"], false), 1600);   // idioma actual, por si cambió
       } catch (e) { /* sin permiso de portapapeles: el texto sigue seleccionable */ }
     });
   }
@@ -752,7 +735,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // el video de la cara se mueve (sin sonido) solo mientras el cubo está detenido en ella o la tiene enfocada, en pantalla
     // y sin el video grande abierto; cada parada sigue donde se quedó la anterior. Con reduced-motion no se mueve.
     const prev = cubo3d.querySelector(".c-prev");
-    if (!lento) prev.preload = "auto";                                              // listo para la primera parada, que llega enseguida
+    if (!lento) addEventListener("load", () => { prev.preload = "auto"; }, { once: true });   // tras la carga: no compite con CSS ni fuentes
     const mueve = () => { if ((parada || porFoco) && visible && !lento && !(vd && vd.open)) prev.play().catch(() => {}); else prev.pause(); };
     cubo.addEventListener("click", mueve);                                         // el clic ya abrió el video grande en la cara
     if (vd) vd.addEventListener("close", mueve);
@@ -825,7 +808,7 @@ document.addEventListener("DOMContentLoaded", () => {
     try { sessionStorage.setItem("introSeen", "1"); } catch (e) {}
     const cv = intro.querySelector("canvas"), c = cv.getContext("2d");
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const T = translations[localStorage.getItem("lang") || "es"] || translations.es;
+    const T = translations[ls.get("lang") || "es"] || translations.es;
     // la intro usa la paleta del tema guardado, así no hay salto de oscuro a claro al terminar (comité, 2026-12-10)
     const claro = document.documentElement.getAttribute("data-theme") === "light";
     const [BG, FG, MU, AC, LN] = claro
@@ -1064,7 +1047,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const scenes = [senal, formar];
     const done = () => {
-      document.documentElement.classList.remove("intro"); intro.remove();
+      document.documentElement.classList.remove("intro"); intro.remove(); removeEventListener("resize", size);
       if (fly) fly.remove();
       if (name) name.style.visibility = "";
     };
@@ -1204,9 +1187,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // Celular: cada tarjeta es un resumen y «Ver más» abre el resto (Roberto, 2026-12-10, para que Proyectos quepa en
     // la pantalla). El botón va en una fila con el enlace; fuera del carrusel a ≤600px la fila es display: contents y el
     // botón no se ve. Se crea antes de las copias para que también lo lleven.
-    const L = translations[localStorage.getItem("lang") || "es"] || translations.es;
+    const L = translations[ls.get("lang") || "es"] || translations.es;
     cards.forEach((c) => {
       const a = c.querySelector(".project-link");
+      if (!a) return;   // tarjeta sin enlace: sin «Ver más», pero no rompe el carrusel
       a.insertAdjacentHTML("beforebegin", `<div class="proj-actions"><button type="button" class="proj-more" aria-expanded="false">` +
         `<span data-i18n="proj.more">${L["proj.more"]}</span><span data-i18n="proj.less">${L["proj.less"]}</span></button></div>`);
       a.previousElementSibling.append(a);
@@ -1321,11 +1305,11 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     viewBtns.forEach((b) => b.addEventListener("click", () => {
       if (!setView(b.dataset.view === "grid")) return;
-      localStorage.setItem("projView", b.dataset.view);
+      ls.set("projView", b.dataset.view);
       track.animate(calm ? { opacity: [0, 1] } : { opacity: [0, 1], translate: ["0 10px", "0 0"] },
         { duration: 280, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
     }));
-    setView(localStorage.getItem("projView") === "grid");
+    setView(ls.get("projView") === "grid");
   }
 
 });
