@@ -41,11 +41,12 @@
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
   </noscript>
-  <link rel="stylesheet" href="style.css?v=e83ae1e0" />
+  <link rel="stylesheet" href="style.css?v=0e01c692" />
   <!-- Aplica tema antes de render para evitar flash -->
   <script>
     (function() {
-      var t = localStorage.getItem("theme") || "light";
+      var t = "light";
+      try { t = localStorage.getItem("theme") || t; } catch (e) {}
       document.documentElement.setAttribute("data-theme", t);
       // Intro: solo la primera visita de la sesión y sin enlace directo a una sección (con reduced-motion corre en modo suave)
       try {
@@ -97,7 +98,7 @@
           </svg>
         </button>
         <div class="lang-selector" id="lang-selector">
-          <button class="lang-btn" id="lang-btn" aria-haspopup="true" aria-controls="lang-dropdown" aria-expanded="false" type="button">
+          <button class="lang-btn" id="lang-btn" aria-controls="lang-dropdown" aria-expanded="false" type="button">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <span id="lang-current">ES</span>
             <svg class="lang-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -1117,7 +1118,7 @@
             <div class="contact-info-block">
               <h3 data-i18n="contact.find">Encuéntrame en</h3>
               <a href="https://www.linkedin.com/in/roberto-estradah/" target="_blank" rel="noopener noreferrer" class="contact-social">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="#0A66C2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#0A66C2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
                 LinkedIn
                 <span>roberto-estradah</span>
               </a>
@@ -1171,7 +1172,7 @@
     </div>
   </footer>
 
-  <script src="scripts.js?v=0e126145" defer></script>
+  <script src="scripts.js?v=3ef9f5f7" defer></script>
   <script data-goatcounter="https://robertoestradah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

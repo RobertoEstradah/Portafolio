@@ -16,7 +16,9 @@ python -m http.server 8080
 
 There are no build steps, compilation, or dependency installation.
 
-**Cache-busting:** `index.html` links `style.css?v=<hash>` and `scripts.js?v=<hash>`. After changing either file run `python tools/bust.py` before committing (GitHub Pages caches assets 10 min; without it browsers mix new HTML with old CSS). `tools/qa.py` fails if the hash is stale.
+**Cache-busting:** `index.html` links `style.css?v=<hash>` and `scripts.js?v=<hash>`. After changing either file run `python tools/bust.py` before committing (GitHub Pages caches assets 10 min; without it browsers mix new HTML with old CSS). `tools/check.py` and `tools/qa.py` fail if the hash is stale.
+
+**Checks:** `python tools/check.py` is the fast static check (<1 s: local paths with exact case, anchors, duplicate ids, nested links, missing alt, i18n keys in all 4 languages, `node --check`, cache hash, untracked assets). Run it after every edit. `python tools/qa.py` is the browser check (~2 min: console, contrast, focus, Proyectos fits); run it when the change is visible.
 
 **Local SVG logos:** never put `loading="lazy"` on an `<img>` that loads a same-origin SVG (`assets/logos/*.svg`). With lazy loading, Playwright never reaches `networkidle` after scrolling and `tools/qa.py` hangs with a 30 s timeout. Visitors are not affected.
 
@@ -35,7 +37,6 @@ Everything lives in three root files:
 - **i18n**: 4 languages (Spanish default, English, German, French) stored as a `translations` object keyed by language code. The active language is saved to `localStorage`. All translatable text uses `data-i18n` attributes; `applyTranslation(lang)` does a single DOM pass to update them.
 - **Theme**: `data-theme` attribute on `<html>` (values: `dark` / `light`). Persisted to `localStorage`.
 - **Scroll/Intersection animations**: Skill bars and cards use `IntersectionObserver`. Do not use CSS `animation` directly on these elements — the observer adds/removes classes that trigger the animation.
-- **Custom cursor**: Only activates for `(pointer: fine)` media query (desktop). Uses `requestAnimationFrame` for the trailing ring.
 
 ### CSS Design System
 
@@ -44,8 +45,8 @@ The full visual system (palette, type, motion, rules) lives in [DESIGN.md](DESIG
 Key variables defined in `:root` (and overridden in `[data-theme="light"]`):
 
 - `--accent` — the action ink, taken from the theme's own scale: graphite-50 (#F8F7F4) in dark, stone-900 (#27241D) in light. No hue in the UI: each theme uses only its palette (Graphite / Stone). Brand logos (Google, Microsoft, LinkedIn, GitHub, skills, certs) and the contact map keep their own colors.
-- `--bg-primary` / `--bg-secondary` / `--bg-tertiary` — layered backgrounds.
-- `--text-primary` / `--text-secondary` / `--text-muted` — text hierarchy.
+- `--bg` / `--bg-2` / `--bg-card` — layered backgrounds.
+- `--text` / `--text-muted` / `--text-faint` — text hierarchy.
 - Spacing via `clamp()` for fluid responsive sizing.
 - Transitions: `0.25s cubic-bezier(0.4, 0, 0.2, 1)` used consistently.
 
@@ -74,5 +75,5 @@ The contact form POSTs to Formspree endpoint `formspree.io/f/xwpbejee`. No backe
 This repo has custom Claude Code automation under `.claude/` (mirrored in `.agents/` for other tools). Prefer these over ad-hoc edits when the task matches:
 
 - **Slash commands** (`.claude/commands/`): `/add-project`, `/remove-project`, `/add-cert`, `/update-cv`, `/update-about`, `/update-social`, `/translate`, `/changelog`, `/deploy`, `/preview`, `/optimize-images`, `/seo-check`, `/a11y-check`, `/add-skill`. These encode the exact conventions for common content edits (e.g. `/add-project` inserts the card in the right structure and reminds about the image asset; `/deploy` handles the commit+push flow).
-- **Subagents** (`.claude/agents/`): `deploy-validator`, `accessibility-auditor`, `seo-optimizer`, `design-consistency`, `performance-analyst`, `translation-qa`, `cv-sync`, `content-writer`, `project-ranker`, `github-scraper`. Run the relevant validator before a deploy or after a content/style change rather than re-deriving these checks manually.
+- **Subagents** (`.claude/agents/`): `accessibility-auditor`, `seo-optimizer`, `design-consistency`, `performance-analyst`, `translation-qa`, `cv-sync`, `content-writer`, `project-ranker`, `github-scraper`. Mechanical checks live in `tools/check.py` / `tools/qa.py`, not in agents; use the agents for judgment (a11y, design, translation quality, performance), in parallel.
 - **Design/taste skills** (`.claude/skills/`): a set of overlapping UI-polish skills (`emil-design-eng`, `design-taste-frontend`, `high-end-visual-design`, `minimalist-ui`, `industrial-brutalist-ui`, `redesign-existing-projects`, `animation-vocabulary`, etc.) installed via the `skills` CLI (`npx skills add <repo>`, tracked in `skills-lock.json`). Reach for one when doing visual/animation work instead of guessing at conventions from scratch — `emil-design-eng` is the default for animation/motion decisions on this project.
