@@ -25,7 +25,7 @@ errors, warnings = [], []
 class Scan(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.ids, self.refs, self.anchors, self.keys, self.a_depth = {}, [], [], set(), 0
+        self.ids, self.refs, self.anchors, self.keys, self.a_depth, self.idrefs = {}, [], [], set(), 0, []
 
     def handle_starttag(self, tag, attrs):
         a, line = dict(attrs), self.getpos()[0]
@@ -42,6 +42,8 @@ class Scan(HTMLParser):
             elif not urlparse(v).scheme and not v.startswith(("//", "#")):
                 self.refs.append((line, v))
         self.keys |= {v for k, v in a.items() if k.startswith("data-i18n") and v}
+        for attr in ("aria-labelledby", "aria-describedby", "aria-controls", "for"):
+            self.idrefs += [(line, attr, i) for i in (a.get(attr) or "").split()]
         if tag == "a":
             if self.a_depth:
                 errors.append(f"index.html:{line} <a> dentro de otro <a>")
@@ -80,6 +82,9 @@ for line, ref in scan.refs:
 for line, anchor in scan.anchors:
     if anchor not in scan.ids:
         errors.append(f"index.html:{line} ancla #{anchor} sin elemento con ese id")
+for line, attr, ref in scan.idrefs:
+    if ref not in scan.ids:
+        errors.append(f"index.html:{line} {attr}=\"{ref}\" apunta a un id que no existe")
 
 # Traducciones: un bloque por idioma dentro de `translations` (varias claves por línea).
 blocks = {}
