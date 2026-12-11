@@ -237,7 +237,7 @@
         <div class="proj-bar">
           <div class="carousel-nav">
             <button type="button" class="carousel-btn" aria-label="Proyecto anterior" data-i18n-aria="proj.prev">←</button>
-            <span class="carousel-count"><span class="carousel-i">1</span> / <span class="carousel-n">5</span></span>
+            <span class="carousel-count"><span class="carousel-i">1</span> / <span class="carousel-n">10</span></span>
             <button type="button" class="carousel-btn" aria-label="Proyecto siguiente" data-i18n-aria="proj.next">→</button>
           </div>
           <div class="proj-view" role="group" aria-label="Vista de proyectos" data-i18n-aria="proj.viewLabel">
@@ -354,6 +354,97 @@
               <div class="project-slide">
                 <p data-i18n="proj.hiper.desc">Proyecto de Estadística Computacional (maestría) con 4,363 personas de la ENSANUT: limpieza, bootstrapping, PCA y selección de variables con cinco métodos. Compara cuatro modelos con validación cruzada de 5 folds; Random Forest llega a un ROC AUC de 0.909 con solo IMC, peso y cintura.</p>
                 <a href="https://github.com/RobertoEstradah/hipertension_mcc" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span data-i18n="proj.view">Ver proyecto</span> <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card">
+            <a href="https://wc-predictive-api.onrender.com/" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-label="Mundial: motor predictivo y API (abre en nueva pestaña)">
+              <img class="img-top" src="assets/Proyects/mundial-demo.jpg" alt="Demo del motor predictivo del Mundial 2026: selección de equipos, ausencias y árbitro antes de simular el partido" loading="lazy"/>
+              <div class="project-overlay">
+                <span data-i18n="proj.live">Ver en vivo →</span>
+              </div>
+            </a>
+            <div class="project-body">
+              <div class="project-tags"><span>XGBoost</span><span>Monte Carlo</span><span>FastAPI</span><span>Docker</span></div>
+              <h3 data-i18n="proj.mundial.title">Mundial: motor predictivo y API</h3>
+              <div class="project-slide">
+                <p data-i18n="proj.mundial.desc">Predice partidos del Mundial 2026 con XGBoost tipo Poisson, ELO y valor de plantilla, más simulaciones Monte Carlo. API en FastAPI con Docker.</p>
+                <p class="proj-note" data-i18n="proj.coldstart">El demo corre en Render: la primera carga tarda cerca de un minuto.</p>
+                <a href="https://github.com/RobertoEstradah/worldcup-predictive-engine-api" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span data-i18n="proj.code">Ver código</span> <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card">
+            <a href="https://github.com/RobertoEstradah/diabetes-ml-prediction" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-label="Predicción de diabetes (abre en nueva pestaña)">
+              <img class="img-top" src="assets/Proyects/diabetes-roc.jpg" alt="Curva ROC de la red neuronal para predecir diabetes en el conjunto de prueba" loading="lazy"/>
+              <div class="project-overlay">
+                <span data-i18n="proj.gh">Ver en GitHub →</span>
+              </div>
+            </a>
+            <div class="project-body">
+              <div class="project-tags"><span>Keras</span><span>scikit-learn</span><span>Jupyter</span></div>
+              <h3 data-i18n="proj.diabetes.title">Predicción de diabetes</h3>
+              <div class="project-slide">
+                <p data-i18n="proj.diabetes.desc">Clasificación con varios algoritmos de machine learning para predecir diabetes.</p>
+                <a href="https://github.com/RobertoEstradah/diabetes-ml-prediction" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span data-i18n="proj.view">Ver proyecto</span> <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card">
+            <a href="https://github.com/RobertoEstradah/neural-network-prediction-housing" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-label="Precio de vivienda con red neuronal (abre en nueva pestaña)">
+              <img src="assets/Proyects/vivienda-ames.jpg" alt="Precio de venta contra superficie habitable de las 2,930 casas del dataset Ames Housing, coloreado por calidad general" loading="lazy"/>
+              <div class="project-overlay">
+                <span data-i18n="proj.gh">Ver en GitHub →</span>
+              </div>
+            </a>
+            <div class="project-body">
+              <div class="project-tags"><span>Keras</span><span>Ames Housing</span></div>
+              <h3 data-i18n="proj.vivienda.title">Precio de vivienda con red neuronal</h3>
+              <div class="project-slide">
+                <p data-i18n="proj.vivienda.desc">Red neuronal que estima el precio de una casa a partir de ubicación, tamaño y número de cuartos.</p>
+                <a href="https://github.com/RobertoEstradah/neural-network-prediction-housing" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span data-i18n="proj.view">Ver proyecto</span> <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card">
+            <a href="https://github.com/RobertoEstradah/Customer-credit-evaluation-using-k-nn-classification" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-label="Evaluación de crédito con k-NN (abre en nueva pestaña)">
+              <img src="assets/Proyects/knn-credito.jpg" alt="Regiones de decisión del clasificador k-NN con k = 14 sobre edad y monto del crédito de 200 clientes" loading="lazy"/>
+              <div class="project-overlay">
+                <span data-i18n="proj.gh">Ver en GitHub →</span>
+              </div>
+            </a>
+            <div class="project-body">
+              <div class="project-tags"><span>scikit-learn</span><span>k-NN</span></div>
+              <h3 data-i18n="proj.knn.title">Evaluación de crédito con k-NN</h3>
+              <div class="project-slide">
+                <p data-i18n="proj.knn.desc">Clasificador k-NN que predice si un cliente pagará su préstamo según su edad y el monto del crédito.</p>
+                <a href="https://github.com/RobertoEstradah/Customer-credit-evaluation-using-k-nn-classification" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span data-i18n="proj.view">Ver proyecto</span> <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card">
+            <a href="https://github.com/RobertoEstradah/Calculadora-de-funciones" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-label="Calculadora de funciones (abre en nueva pestaña)">
+              <img src="assets/Proyects/calculadora-3d.jpg" alt="Superficie 3D de sin(√(x² + y²)) generada por la calculadora de funciones" loading="lazy"/>
+              <div class="project-overlay">
+                <span data-i18n="proj.gh">Ver en GitHub →</span>
+              </div>
+            </a>
+            <div class="project-body">
+              <div class="project-tags"><span>NumPy</span><span>Matplotlib</span></div>
+              <h3 data-i18n="proj.calc.title">Calculadora de funciones</h3>
+              <div class="project-slide">
+                <p data-i18n="proj.calc.desc">Calculadora interactiva que evalúa funciones matemáticas y las grafica.</p>
+                <a href="https://github.com/RobertoEstradah/Calculadora-de-funciones" target="_blank" rel="noopener noreferrer" class="project-link">
                   <span data-i18n="proj.view">Ver proyecto</span> <span class="arrow" aria-hidden="true">→</span>
                 </a>
               </div>
@@ -1080,7 +1171,7 @@
     </div>
   </footer>
 
-  <script src="scripts.js?v=da97ba8f" defer></script>
+  <script src="scripts.js?v=0e126145" defer></script>
   <script data-goatcounter="https://robertoestradah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
