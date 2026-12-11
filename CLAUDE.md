@@ -67,7 +67,7 @@ The contact form POSTs to Formspree endpoint `formspree.io/f/xwpbejee`. No backe
 
 **New translation key**: Add the key to all four language blocks (`es`, `en`, `de`, `fr`) in the `translations` object in `scripts.js`, then add `data-i18n="your-key"` to the HTML element.
 
-**Updating the CV**: Replace `documents/CV - ROBERTO HERNANDEZ ESTRADA.pdf` in place (the filename is referenced directly twice in index.html — hero section and elsewhere — so keep the exact name if you rename it).
+**Updating the CV**: one PDF per language, `documents/Roberto Hernandez Estrada - CV General {ES,EN,DE,FR}.pdf` (LaTeX sources in `C:\roberto\proyectos\perfil_roberto\cv-general\`). `index.html` links the ES one; `applyLang()` in scripts.js swaps the `a.cv-dl` href to the active language. Replace them in place keeping the exact names.
 
 ## Claude Code Tooling
 
