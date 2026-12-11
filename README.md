@@ -48,7 +48,7 @@ Abre el sitio en escritorio y móvil, tema oscuro y claro, y con movimiento redu
 
 - **Proyecto nuevo:** agrega un `<article class="project-card">` en `#proyectos` y sus traducciones en `scripts.js`.
 - **Texto traducible:** agrega la clave a los 4 idiomas en el objeto `translations` de `scripts.js` y usa `data-i18n="clave"` en el HTML.
-- **CV:** reemplaza `documents/CV - ROBERTO HERNANDEZ ESTRADA.pdf` con el mismo nombre de archivo.
+- **CV:** hay uno por idioma, `documents/Roberto Hernandez Estrada - CV General {ES,EN,DE,FR}.pdf` (fuente LaTeX en `perfil_roberto/cv-general/`); el botón descarga el del idioma activo. Reemplázalos con el mismo nombre.
 
 ## Contacto
 

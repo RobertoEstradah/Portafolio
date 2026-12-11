@@ -492,6 +492,10 @@ document.addEventListener("DOMContentLoaded", () => {
       v.src = src; v.poster = `assets/video/portafolio-poster${sfx}.jpg`;
       if (sigue) v.play().catch(() => {});
     });
+    // CV en el idioma de la página (Roberto, 2026-12-10)
+    document.querySelectorAll("a.cv-dl").forEach(a => {
+      a.href = `documents/Roberto Hernandez Estrada - CV General ${(translations[lang] ? lang : "es").toUpperCase()}.pdf`;
+    });
     localStorage.setItem("lang", lang);
     // Actualiza aria-label del botón de idioma para lectores de pantalla
     const langBtn = document.getElementById("lang-btn");
