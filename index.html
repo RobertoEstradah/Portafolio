@@ -246,17 +246,18 @@
             <button type="button" data-view="grid" aria-pressed="false" aria-label="Cuadrícula" title="Cuadrícula" data-i18n-aria="proj.viewGrid"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
           </div>
         </div>
+        <span id="a11y-newtab" hidden data-i18n="a11y.newtab">(abre en nueva pestaña)</span>
         <div class="projects-grid" role="region" aria-label="Proyectos" data-i18n-aria="proj.carousel">
           <article class="project-card project-card--featured">
-            <a href="https://credit-risk-scoring-58zh.onrender.com/demo" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-label="Sistema de Scoring Crediticio con Explicabilidad (abre en nueva pestaña)">
-              <img src="assets/Proyects/credit-risk-demo.jpg" alt="Interfaz del demo: solicitud de crédito con probabilidad de impago de 0.7% y decisión de aprobar" loading="lazy"/>
+            <a href="https://credit-risk-scoring-58zh.onrender.com/demo" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-labelledby="pt-scoring a11y-newtab">
+              <img src="assets/Proyects/credit-risk-demo.jpg" alt="Interfaz del demo: solicitud de crédito con probabilidad de impago de 0.7% y decisión de aprobar" data-i18n-alt="proj.scoring.alt" loading="lazy"/>
               <div class="project-overlay">
                 <span data-i18n="proj.live">Ver en vivo →</span>
               </div>
             </a>
             <div class="project-body">
               <div class="project-tags"><span>LightGBM</span><span>FastAPI</span><span>Docker</span><span>SHAP</span></div>
-              <h3 data-i18n="proj.scoring.title">Sistema de Scoring Crediticio con Explicabilidad</h3>
+              <h3 id="pt-scoring" data-i18n="proj.scoring.title">Sistema de Scoring Crediticio con Explicabilidad</h3>
               <div class="project-slide">
                 <p data-i18n="proj.scoring.desc">Sistema end-to-end de riesgo crediticio (Kaggle Home Credit, 307K solicitudes) con LightGBM, calibración de probabilidades y explicabilidad SHAP; decisión de negocio optimizada por matriz de costos FN/FP. Servido con FastAPI, Docker y CI en GitHub Actions.</p>
                 <dl class="proj-metrics">
@@ -273,7 +274,7 @@
             </div>
           </article>
           <article class="project-card">
-            <a href="https://github.com/RobertoEstradah/pyspark-flight-delay-prediction" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-label="Pipeline de 2.7 M de vuelos con PySpark (abre en nueva pestaña)">
+            <a href="https://github.com/RobertoEstradah/pyspark-flight-delay-prediction" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-labelledby="pt-flights a11y-newtab">
               <svg class="pipe" viewBox="0 0 476 200" aria-hidden="true" focusable="false">
                 <text class="pipe-eyebrow" x="14" y="36">PIPELINE · PYSPARK · 2,702,218</text>
                 <path class="pipe-edge" d="M142 104 H168" pathLength="1"/>
@@ -288,7 +289,7 @@
             </a>
             <div class="project-body">
               <div class="project-tags"><span>PySpark</span><span>Spark SQL</span><span>Data Quality</span><span>Spark ML</span></div>
-              <h3 data-i18n="proj.flights.title">Pipeline de 2.7 M de vuelos con PySpark</h3>
+              <h3 id="pt-flights" data-i18n="proj.flights.title">Pipeline de 2.7 M de vuelos con PySpark</h3>
               <div class="project-slide">
                 <p data-i18n="proj.flights.desc">Procesamiento con Spark de 2,702,218 registros de vuelos: auditoría de esquema, nulos y duplicados (5,561 filas eliminadas). Datos por etapas (crudo → limpio y etiquetado). Un pipeline de Spark ML entrena con 2.16 M de filas para predecir retrasos de más de 15 minutos.</p>
                 <figure class="proj-bars">
@@ -303,15 +304,15 @@
             </div>
           </article>
           <article class="project-card">
-            <a href="https://github.com/RobertoEstradah/pinn_speckle" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-label="PINNs para la ecuación de Helmholtz (abre en nueva pestaña)">
-              <img src="assets/Proyects/pinn-helmholtz-error.jpg" alt="Mapa del error de intensidad de la PINN frente a la solución analítica en 2D (semilla 42, escala logarítmica)" loading="lazy"/>
+            <a href="https://github.com/RobertoEstradah/pinn_speckle" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-labelledby="pt-pinn a11y-newtab">
+              <img src="assets/Proyects/pinn-helmholtz-error.jpg" alt="Mapa del error de intensidad de la PINN frente a la solución analítica en 2D (semilla 42, escala logarítmica)" data-i18n-alt="proj.pinn.alt" loading="lazy"/>
               <div class="project-overlay">
                 <span data-i18n="proj.gh">Ver en GitHub →</span>
               </div>
             </a>
             <div class="project-body">
               <div class="project-tags"><span>PINNs</span><span>PyTorch</span><span>Física</span></div>
-              <h3 data-i18n="proj.pinn.title">PINNs para la ecuación de Helmholtz</h3>
+              <h3 id="pt-pinn" data-i18n="proj.pinn.title">PINNs para la ecuación de Helmholtz</h3>
               <div class="project-slide">
                 <p data-i18n="proj.pinn.desc">Tesis de maestría (en curso): PINN tipo SIREN en PyTorch que resuelve la ecuación de Helmholtz en 1D y 2D. Error L2 relativo medio de 0.0009% a 0.02% frente a la solución analítica (criterio: &lt; 5%), con cinco semillas por caso y 370 corridas de ablación. La propagación de speckle se publicará después.</p>
                 <figure class="speckle" hidden>
@@ -325,15 +326,15 @@
             </div>
           </article>
           <article class="project-card">
-            <a href="https://hr-churn-predictor.onrender.com/" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-label="Predictor de Rotación de Personal (abre en nueva pestaña)">
-              <img src="assets/Proyects/hr-churn-demo.jpg" alt="Pantalla de inicio del demo Churn Predictor: XGBoost con simulación Monte Carlo" loading="lazy"/>
+            <a href="https://hr-churn-predictor.onrender.com/" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-labelledby="pt-churn a11y-newtab">
+              <img src="assets/Proyects/hr-churn-demo.jpg" alt="Pantalla de inicio del demo Churn Predictor: XGBoost con simulación Monte Carlo" data-i18n-alt="proj.churn.alt" loading="lazy"/>
               <div class="project-overlay">
                 <span data-i18n="proj.live">Ver en vivo →</span>
               </div>
             </a>
             <div class="project-body">
               <div class="project-tags"><span>XGBoost</span><span>Monte Carlo</span><span>FastAPI</span></div>
-              <h3 data-i18n="proj.churn.title">Predictor de Rotación de Personal</h3>
+              <h3 id="pt-churn" data-i18n="proj.churn.title">Predictor de Rotación de Personal</h3>
               <div class="project-slide">
                 <p data-i18n="proj.churn.desc">App web que estima el riesgo de renuncia de cada empleado en los próximos 90 días con XGBoost y 10,000 simulaciones Monte Carlo por persona. Panel multiempresa con importación desde CSV.</p>
                 <a href="https://hr-churn-predictor.onrender.com/" target="_blank" rel="noopener noreferrer" class="project-link">
@@ -343,15 +344,15 @@
             </div>
           </article>
           <article class="project-card">
-            <a href="https://github.com/RobertoEstradah/hipertension_mcc" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-label="Riesgo de hipertensión con datos de la ENSANUT (abre en nueva pestaña)">
-              <img class="img-top" src="assets/Proyects/hipertension-roc.jpg" alt="Curvas ROC de los cuatro modelos en el conjunto de prueba; Random Forest y árbol de decisión llegan a un ROC AUC de 0.909" loading="lazy"/>
+            <a href="https://github.com/RobertoEstradah/hipertension_mcc" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-labelledby="pt-hiper a11y-newtab">
+              <img class="img-top" src="assets/Proyects/hipertension-roc.jpg" alt="Curvas ROC de los cuatro modelos en el conjunto de prueba; Random Forest y árbol de decisión llegan a un ROC AUC de 0.909" data-i18n-alt="proj.hiper.alt" loading="lazy"/>
               <div class="project-overlay">
                 <span data-i18n="proj.gh">Ver en GitHub →</span>
               </div>
             </a>
             <div class="project-body">
               <div class="project-tags"><span>scikit-learn</span><span>SciPy</span><span>Estadística</span></div>
-              <h3 data-i18n="proj.hiper.title">Riesgo de hipertensión con datos de la ENSANUT</h3>
+              <h3 id="pt-hiper" data-i18n="proj.hiper.title">Riesgo de hipertensión con datos de la ENSANUT</h3>
               <div class="project-slide">
                 <p data-i18n="proj.hiper.desc">Proyecto de Estadística Computacional (maestría) con 4,363 personas de la ENSANUT: limpieza, bootstrapping, PCA y selección de variables con cinco métodos. Compara cuatro modelos con validación cruzada de 5 folds; Random Forest llega a un ROC AUC de 0.909 con solo IMC, peso y cintura.</p>
                 <a href="https://github.com/RobertoEstradah/hipertension_mcc" target="_blank" rel="noopener noreferrer" class="project-link">
@@ -361,15 +362,15 @@
             </div>
           </article>
           <article class="project-card">
-            <a href="https://wc-predictive-api.onrender.com/" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-label="Mundial: motor predictivo y API (abre en nueva pestaña)">
-              <img class="img-top" src="assets/Proyects/mundial-demo.jpg" alt="Demo del motor predictivo del Mundial 2026: selección de equipos, ausencias y árbitro antes de simular el partido" loading="lazy"/>
+            <a href="https://wc-predictive-api.onrender.com/" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-labelledby="pt-mundial a11y-newtab">
+              <img class="img-top" src="assets/Proyects/mundial-demo.jpg" alt="Demo del motor predictivo del Mundial 2026: selección de equipos, ausencias y árbitro antes de simular el partido" data-i18n-alt="proj.mundial.alt" loading="lazy"/>
               <div class="project-overlay">
                 <span data-i18n="proj.live">Ver en vivo →</span>
               </div>
             </a>
             <div class="project-body">
               <div class="project-tags"><span>XGBoost</span><span>Monte Carlo</span><span>FastAPI</span><span>Docker</span></div>
-              <h3 data-i18n="proj.mundial.title">Mundial: motor predictivo y API</h3>
+              <h3 id="pt-mundial" data-i18n="proj.mundial.title">Mundial: motor predictivo y API</h3>
               <div class="project-slide">
                 <p data-i18n="proj.mundial.desc">Predice partidos del Mundial 2026 con XGBoost tipo Poisson, ELO y valor de plantilla, más simulaciones Monte Carlo. API en FastAPI con Docker.</p>
                 <p class="proj-note" data-i18n="proj.coldstart">El demo corre en Render: la primera carga tarda cerca de un minuto.</p>
@@ -380,15 +381,15 @@
             </div>
           </article>
           <article class="project-card">
-            <a href="https://github.com/RobertoEstradah/diabetes-ml-prediction" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-label="Predicción de diabetes (abre en nueva pestaña)">
-              <img class="img-top" src="assets/Proyects/diabetes-roc.jpg" alt="Curva ROC de la red neuronal para predecir diabetes en el conjunto de prueba" loading="lazy"/>
+            <a href="https://github.com/RobertoEstradah/diabetes-ml-prediction" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-labelledby="pt-diabetes a11y-newtab">
+              <img class="img-top" src="assets/Proyects/diabetes-roc.jpg" alt="Curva ROC de la red neuronal para predecir diabetes en el conjunto de prueba" data-i18n-alt="proj.diabetes.alt" loading="lazy"/>
               <div class="project-overlay">
                 <span data-i18n="proj.gh">Ver en GitHub →</span>
               </div>
             </a>
             <div class="project-body">
               <div class="project-tags"><span>Keras</span><span>scikit-learn</span><span>Jupyter</span></div>
-              <h3 data-i18n="proj.diabetes.title">Predicción de diabetes</h3>
+              <h3 id="pt-diabetes" data-i18n="proj.diabetes.title">Predicción de diabetes</h3>
               <div class="project-slide">
                 <p data-i18n="proj.diabetes.desc">Clasificación con varios algoritmos de machine learning para predecir diabetes.</p>
                 <a href="https://github.com/RobertoEstradah/diabetes-ml-prediction" target="_blank" rel="noopener noreferrer" class="project-link">
@@ -398,15 +399,15 @@
             </div>
           </article>
           <article class="project-card">
-            <a href="https://github.com/RobertoEstradah/neural-network-prediction-housing" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-label="Precio de vivienda con red neuronal (abre en nueva pestaña)">
-              <img src="assets/Proyects/vivienda-ames.jpg" alt="Precio de venta contra superficie habitable de las 2,930 casas del dataset Ames Housing, coloreado por calidad general" loading="lazy"/>
+            <a href="https://github.com/RobertoEstradah/neural-network-prediction-housing" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-labelledby="pt-vivienda a11y-newtab">
+              <img src="assets/Proyects/vivienda-ames.jpg" alt="Precio de venta contra superficie habitable de las 2,930 casas del dataset Ames Housing, coloreado por calidad general" data-i18n-alt="proj.vivienda.alt" loading="lazy"/>
               <div class="project-overlay">
                 <span data-i18n="proj.gh">Ver en GitHub →</span>
               </div>
             </a>
             <div class="project-body">
               <div class="project-tags"><span>Keras</span><span>Ames Housing</span></div>
-              <h3 data-i18n="proj.vivienda.title">Precio de vivienda con red neuronal</h3>
+              <h3 id="pt-vivienda" data-i18n="proj.vivienda.title">Precio de vivienda con red neuronal</h3>
               <div class="project-slide">
                 <p data-i18n="proj.vivienda.desc">Red neuronal que estima el precio de una casa a partir de ubicación, tamaño y número de cuartos.</p>
                 <a href="https://github.com/RobertoEstradah/neural-network-prediction-housing" target="_blank" rel="noopener noreferrer" class="project-link">
@@ -416,15 +417,15 @@
             </div>
           </article>
           <article class="project-card">
-            <a href="https://github.com/RobertoEstradah/Customer-credit-evaluation-using-k-nn-classification" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-label="Evaluación de crédito con k-NN (abre en nueva pestaña)">
-              <img src="assets/Proyects/knn-credito.jpg" alt="Regiones de decisión del clasificador k-NN con k = 14 sobre edad y monto del crédito de 200 clientes" loading="lazy"/>
+            <a href="https://github.com/RobertoEstradah/Customer-credit-evaluation-using-k-nn-classification" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-labelledby="pt-knn a11y-newtab">
+              <img src="assets/Proyects/knn-credito.jpg" alt="Regiones de decisión del clasificador k-NN con k = 14 sobre edad y monto del crédito de 200 clientes" data-i18n-alt="proj.knn.alt" loading="lazy"/>
               <div class="project-overlay">
                 <span data-i18n="proj.gh">Ver en GitHub →</span>
               </div>
             </a>
             <div class="project-body">
               <div class="project-tags"><span>scikit-learn</span><span>k-NN</span></div>
-              <h3 data-i18n="proj.knn.title">Evaluación de crédito con k-NN</h3>
+              <h3 id="pt-knn" data-i18n="proj.knn.title">Evaluación de crédito con k-NN</h3>
               <div class="project-slide">
                 <p data-i18n="proj.knn.desc">Clasificador k-NN que predice si un cliente pagará su préstamo según su edad y el monto del crédito.</p>
                 <a href="https://github.com/RobertoEstradah/Customer-credit-evaluation-using-k-nn-classification" target="_blank" rel="noopener noreferrer" class="project-link">
@@ -434,15 +435,15 @@
             </div>
           </article>
           <article class="project-card">
-            <a href="https://github.com/RobertoEstradah/Calculadora-de-funciones" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-label="Calculadora de funciones (abre en nueva pestaña)">
-              <img src="assets/Proyects/calculadora-3d.jpg" alt="Superficie 3D de sin(√(x² + y²)) generada por la calculadora de funciones" loading="lazy"/>
+            <a href="https://github.com/RobertoEstradah/Calculadora-de-funciones" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-labelledby="pt-calc a11y-newtab">
+              <img src="assets/Proyects/calculadora-3d.jpg" alt="Superficie 3D de sin(√(x² + y²)) generada por la calculadora de funciones" data-i18n-alt="proj.calc.alt" loading="lazy"/>
               <div class="project-overlay">
                 <span data-i18n="proj.gh">Ver en GitHub →</span>
               </div>
             </a>
             <div class="project-body">
               <div class="project-tags"><span>NumPy</span><span>Matplotlib</span></div>
-              <h3 data-i18n="proj.calc.title">Calculadora de funciones</h3>
+              <h3 id="pt-calc" data-i18n="proj.calc.title">Calculadora de funciones</h3>
               <div class="project-slide">
                 <p data-i18n="proj.calc.desc">Calculadora interactiva que evalúa funciones matemáticas y las grafica.</p>
                 <a href="https://github.com/RobertoEstradah/Calculadora-de-funciones" target="_blank" rel="noopener noreferrer" class="project-link">
@@ -1172,7 +1173,7 @@
     </div>
   </footer>
 
-  <script src="scripts.js?v=3ef9f5f7" defer></script>
+  <script src="scripts.js?v=281c002d" defer></script>
   <script data-goatcounter="https://robertoestradah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
