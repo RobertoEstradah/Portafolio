@@ -65,6 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "proj.gh": "Ver en GitHub →",
       "proj.view": "Ver proyecto",
       "proj.code": "Ver código",
+      "proj.more": "Ver más", "proj.less": "Ver menos",
       "proj.scoring.title": "Sistema de Scoring Crediticio con Explicabilidad",
       "proj.scoring.desc": "Sistema end-to-end de riesgo crediticio (Kaggle Home Credit, 307K solicitudes) con LightGBM, calibración de probabilidades y explicabilidad SHAP; decisión de negocio optimizada por matriz de costos FN/FP. Servido con FastAPI, Docker y CI en GitHub Actions.",
       "proj.flights.title": "Pipeline de 2.7 M de vuelos con PySpark",
@@ -175,6 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "proj.gh": "View on GitHub →",
       "proj.view": "View project",
       "proj.code": "View code",
+      "proj.more": "Read more", "proj.less": "Show less",
       "proj.scoring.title": "Credit Scoring System with Explainability",
       "proj.scoring.desc": "End-to-end credit risk system (Kaggle Home Credit, 307K applications) with LightGBM, probability calibration and SHAP explainability; the business decision is optimized with an FN/FP cost matrix. Served with FastAPI, Docker and CI on GitHub Actions.",
       "proj.flights.title": "2.7M-flight pipeline with PySpark",
@@ -285,6 +287,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "proj.gh": "Auf GitHub ansehen →",
       "proj.view": "Projekt ansehen",
       "proj.code": "Code ansehen",
+      "proj.more": "Mehr lesen", "proj.less": "Weniger",
       "proj.scoring.title": "Kredit-Scoring-System mit Erklärbarkeit",
       "proj.scoring.desc": "End-to-End-Kreditrisikosystem (Kaggle Home Credit, 307K Anträge) mit LightGBM, Wahrscheinlichkeitskalibrierung und SHAP-Erklärbarkeit; die Geschäftsentscheidung wird über eine FN/FP-Kostenmatrix optimiert. Bereitgestellt mit FastAPI, Docker und CI in GitHub Actions.",
       "proj.flights.title": "Pipeline für 2,7 Mio. Flüge mit PySpark",
@@ -395,6 +398,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "proj.gh": "Voir sur GitHub →",
       "proj.view": "Voir le projet",
       "proj.code": "Voir le code",
+      "proj.more": "Lire la suite", "proj.less": "Réduire",
       "proj.scoring.title": "Système de scoring de crédit explicable",
       "proj.scoring.desc": "Système de risque de crédit de bout en bout (Kaggle Home Credit, 307K demandes) avec LightGBM, calibration des probabilités et explicabilité SHAP ; décision métier optimisée par une matrice de coûts FN/FP. Servi avec FastAPI, Docker et CI sur GitHub Actions.",
       "proj.flights.title": "Pipeline de 2,7 M de vols avec PySpark",
@@ -1157,6 +1161,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const cards = [...track.children], n = cards.length, idx = cnav.querySelector(".carousel-i");
     const [prev, next] = cnav.querySelectorAll(".carousel-btn");
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Celular: cada tarjeta es un resumen y «Ver más» abre el resto (Roberto, 2026-12-10, para que Proyectos quepa en
+    // la pantalla). El botón va en una fila con el enlace; fuera del carrusel a ≤600px la fila es display: contents y el
+    // botón no se ve. Se crea antes de las copias para que también lo lleven.
+    const L = translations[localStorage.getItem("lang") || "es"] || translations.es;
+    cards.forEach((c) => {
+      const a = c.querySelector(".project-link");
+      a.insertAdjacentHTML("beforebegin", `<div class="proj-actions"><button type="button" class="proj-more" aria-expanded="false">` +
+        `<span data-i18n="proj.more">${L["proj.more"]}</span><span data-i18n="proj.less">${L["proj.less"]}</span></button></div>`);
+      a.previousElementSibling.append(a);
+    });
     const ghost = (c) => {
       const g = c.cloneNode(true);
       g.classList.add("is-ghost");
@@ -1200,7 +1214,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const left = c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2;
       if (how === "instant") { stopGlide(); track.scrollTo({ left, behavior: "instant" }); } else glide(left);
     };
-    const settle = () => { if (gliding) return; const i = current(); if (i === 0 || i === all.length - 1) go(real(i) + 1, "instant"); };
+    // Al cambiar de proyecto se cierra la tarjeta abierta: si no, todas quedarían del alto de ella
+    const fold = (c) => { c.classList.remove("is-open"); c.querySelector(".proj-more").setAttribute("aria-expanded", "false"); };
+    const settle = () => {
+      if (gliding) return;
+      const i = current();
+      if (i === 0 || i === all.length - 1) go(real(i) + 1, "instant");
+      all.forEach((c, k) => { if (k !== i) fold(c); });
+    };
     const sync = () => { idx.textContent = real(current()) + 1; };
     // Clics seguidos: cada uno avanza una tarjeta desde el destino, no desde donde va la animación. Si el destino
     // es una copia, primero se pasa a la tarjeta real equivalente (misma imagen, no se nota) para poder seguir.
@@ -1226,6 +1247,14 @@ document.addEventListener("DOMContentLoaded", () => {
       if (isGrid()) return;
       const i = all.indexOf(e.target.closest(".project-card"));
       if (i >= 0 && i !== current()) { e.preventDefault(); go(i); }
+    });
+    // «Ver más»: en una lateral el clic de arriba solo la centra. Al cerrar, el botón vuelve a quedar en pantalla.
+    track.addEventListener("click", (e) => {
+      const b = e.target.closest(".proj-more");
+      if (!b || e.defaultPrevented) return;
+      const open = b.closest(".project-card").classList.toggle("is-open");
+      b.setAttribute("aria-expanded", String(open));
+      if (!open) b.scrollIntoView({ block: "nearest" });
     });
     // Teclado: la tarjeta que recibe el foco pasa al centro
     track.addEventListener("focusin", (e) => {

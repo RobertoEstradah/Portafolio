@@ -3,8 +3,8 @@
 Sirve la carpeta en local, abre el sitio con Edge (Playwright) en escritorio y móvil,
 tema oscuro y claro, y con movimiento reducido. Revisa errores de consola, imágenes rotas,
 scroll lateral, contraste WCAG del texto y foco visible con teclado. Guarda capturas al
-0/25/50/75/100 % del scroll. Revisa además que Proyectos quepa en una laptop de 1366×720 al
-llegar desde el menú, en los cuatro idiomas.
+0/25/50/75/100 % del scroll. Revisa además que Proyectos quepa al llegar desde el menú, en los
+cuatro idiomas, en una laptop de 1366×720 y en un celular de 390×664 (iPhone con Safari).
 
 Uso:  python tools/qa.py            (sale con código 1 si hay problemas)
 Requiere: pip install playwright  (usa el Edge instalado, no descarga Chromium)
@@ -55,7 +55,8 @@ FOCUS_JS = """() => { const e = document.activeElement; if (!e || e === document
 
 
 # Proyectos cabe en la pantalla al llegar desde el menú (Roberto, 2026-12-10): la tarjeta central no se corta abajo.
-# Si falla, sube los 615px de --card-img en style.css (bloque de escritorio).
+# Si falla, sube en style.css los px de --card-img: 615 en escritorio (bloque del 90 %) o 547 en celular (bloque de «Ver más»).
+FIT_SIZES = [(1366, 720, False), (390, 664, True)]
 FIT_JS = """() => { const sec = document.querySelector('#proyectos'), bad = [];
   for (const l of ['es', 'en', 'de', 'fr']) {
     document.querySelector(`[data-lang="${l}"]`).click(); sec.scrollIntoView({behavior: 'instant'});
@@ -67,8 +68,8 @@ FIT_JS = """() => { const sec = document.querySelector('#proyectos'), bad = [];
   return bad; }"""
 
 
-def fits(browser, url):
-    ctx = browser.new_context(viewport={"width": 1366, "height": 720})
+def fits(browser, url, w=1366, h=720, mobile=False):
+    ctx = browser.new_context(viewport={"width": w, "height": h}, is_mobile=mobile, has_touch=mobile)
     ctx.add_init_script("sessionStorage.setItem('introSeen','1');")
     page = ctx.new_page()
     page.goto(url + "#proyectos", wait_until="networkidle")
@@ -137,11 +138,12 @@ def main():
             print(f"{'OK ' if not issues else 'ERR'} {tag}")
             for i in issues:
                 print("    " + i)
-        bad = fits(browser, url)
-        failed |= bool(bad)
-        print(f"{'OK ' if not bad else 'ERR'} proyectos-cabe-1366x720")
-        for i in bad:
-            print("    " + i)
+        for w, h, mobile in FIT_SIZES:
+            bad = fits(browser, url, w, h, mobile)
+            failed |= bool(bad)
+            print(f"{'OK ' if not bad else 'ERR'} proyectos-cabe-{w}x{h}")
+            for i in bad:
+                print("    " + i)
         browser.close()
     srv.shutdown()
     from bust import stale
