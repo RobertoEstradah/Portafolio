@@ -3,7 +3,8 @@
 Sirve la carpeta en local, abre el sitio con Edge (Playwright) en escritorio y móvil,
 tema oscuro y claro, y con movimiento reducido. Revisa errores de consola, imágenes rotas,
 scroll lateral, contraste WCAG del texto y foco visible con teclado. Guarda capturas al
-0/25/50/75/100 % del scroll.
+0/25/50/75/100 % del scroll. Revisa además que Proyectos quepa en una laptop de 1366×720 al
+llegar desde el menú, en los cuatro idiomas.
 
 Uso:  python tools/qa.py            (sale con código 1 si hay problemas)
 Requiere: pip install playwright  (usa el Edge instalado, no descarga Chromium)
@@ -51,6 +52,29 @@ CONTRAST_JS = """() => {
 FOCUS_JS = """() => { const e = document.activeElement; if (!e || e === document.body) return null;
   const cs = getComputedStyle(e), ok = (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) || cs.boxShadow !== 'none';
   return ok ? '' : (e.getAttribute('aria-label') || e.textContent.trim().slice(0, 40) || e.tagName); }"""
+
+
+# Proyectos cabe en la pantalla al llegar desde el menú (Roberto, 2026-12-10): la tarjeta central no se corta abajo.
+# Si falla, sube los 615px de --card-img en style.css (bloque de escritorio).
+FIT_JS = """() => { const sec = document.querySelector('#proyectos'), bad = [];
+  for (const l of ['es', 'en', 'de', 'fr']) {
+    document.querySelector(`[data-lang="${l}"]`).click(); sec.scrollIntoView({behavior: 'instant'});
+    const b = document.querySelector('.projects-grid > .project-card:not(.is-ghost)').getBoundingClientRect().bottom;
+    if (b > innerHeight) bad.push(`Proyectos no cabe (${l}): la tarjeta llega a ${Math.round(b)}px de ${innerHeight}`);
+    const t = sec.querySelector('.section-title').getBoundingClientRect().top, h = document.querySelector('#site-header').getBoundingClientRect().bottom;
+    if (t < h) bad.push(`Proyectos (${l}): el título queda bajo la cabecera (${Math.round(t)}px < ${Math.round(h)}px)`);
+  }
+  return bad; }"""
+
+
+def fits(browser, url):
+    ctx = browser.new_context(viewport={"width": 1366, "height": 720})
+    ctx.add_init_script("sessionStorage.setItem('introSeen','1');")
+    page = ctx.new_page()
+    page.goto(url + "#proyectos", wait_until="networkidle")
+    bad = page.evaluate(FIT_JS)
+    ctx.close()
+    return bad
 
 
 def serve():
@@ -113,6 +137,11 @@ def main():
             print(f"{'OK ' if not issues else 'ERR'} {tag}")
             for i in issues:
                 print("    " + i)
+        bad = fits(browser, url)
+        failed |= bool(bad)
+        print(f"{'OK ' if not bad else 'ERR'} proyectos-cabe-1366x720")
+        for i in bad:
+            print("    " + i)
         browser.close()
     srv.shutdown()
     from bust import stale
