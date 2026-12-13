@@ -238,7 +238,7 @@
         <div class="proj-bar">
           <div class="carousel-nav">
             <button type="button" class="carousel-btn" aria-label="Proyecto anterior" data-i18n-aria="proj.prev">←</button>
-            <span class="carousel-count"><span class="carousel-i">1</span> / <span class="carousel-n">10</span></span>
+            <span class="carousel-count"><span class="carousel-i">1</span> / <span class="carousel-n">12</span></span>
             <button type="button" class="carousel-btn" aria-label="Proyecto siguiente" data-i18n-aria="proj.next">→</button>
           </div>
           <div class="proj-view" role="group" aria-label="Vista de proyectos" data-i18n-aria="proj.viewLabel">
@@ -356,6 +356,42 @@
               <div class="project-slide">
                 <p data-i18n="proj.hiper.desc">Proyecto de Estadística Computacional (maestría) con 4,363 personas de la ENSANUT: limpieza, bootstrapping, PCA y selección de variables con cinco métodos. Compara cuatro modelos con validación cruzada de 5 folds; Random Forest llega a un ROC AUC de 0.909 con solo IMC, peso y cintura.</p>
                 <a href="https://github.com/RobertoEstradah/hipertension_mcc" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span data-i18n="proj.view">Ver proyecto</span> <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card">
+            <a href="https://github.com/RobertoEstradah/mexico-housing-prices-analysis" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-labelledby="pt-mxhousing a11y-newtab">
+              <img src="assets/Proyects/vivienda-mexico.jpg" alt="Índices 2008–2024 en México: la vivienda sube 207 % nominal y 47 % real, frente a 109 % de inflación y 29 % del PIB real" data-i18n-alt="proj.mxhousing.alt" loading="lazy"/>
+              <div class="project-overlay">
+                <span data-i18n="proj.gh">Ver en GitHub →</span>
+              </div>
+            </a>
+            <div class="project-body">
+              <div class="project-tags"><span>DuckDB</span><span>GitHub Actions</span><span>statsmodels</span></div>
+              <h3 id="pt-mxhousing" data-i18n="proj.mxhousing.title">Vivienda en México: pipeline y análisis macro</h3>
+              <div class="project-slide">
+                <p data-i18n="proj.mxhousing.desc">Pipeline mensual en GitHub Actions que baja INPC, PIB y TIIE de la API de Banxico y el índice de vivienda del BIS, en capas bronze, silver y gold con DuckDB, carga incremental y pruebas de calidad. El análisis muestra que la vivienda subió 47 % por encima de la inflación entre 2008 y 2024; el PIB creció 29 %.</p>
+                <a href="https://github.com/RobertoEstradah/mexico-housing-prices-analysis" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span data-i18n="proj.view">Ver proyecto</span> <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card">
+            <a href="https://personal-budget-tracker-amber.vercel.app/?demo" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-labelledby="pt-fintrack a11y-newtab">
+              <img class="img-top" src="assets/Proyects/presupuesto-fintrack.jpg" alt="Resumen mensual de FinTrack: ingreso, gastado y disponible, barras de presupuesto contra gasto real por categoría y dona de distribución" data-i18n-alt="proj.fintrack.alt" loading="lazy"/>
+              <div class="project-overlay">
+                <span data-i18n="proj.live">Ver en vivo →</span>
+              </div>
+            </a>
+            <div class="project-body">
+              <div class="project-tags"><span>JavaScript</span><span>Chart.js</span><span>Vercel</span></div>
+              <h3 id="pt-fintrack" data-i18n="proj.fintrack.title">FinTrack: presupuesto personal</h3>
+              <div class="project-slide">
+                <p data-i18n="proj.fintrack.desc">App web que compara el gasto real contra un presupuesto mensual por categoría y muestra la tendencia mes a mes. Sin servidor: los datos se quedan en el navegador y se exportan o importan en CSV, con validación por fila y protección contra fórmulas de Excel. El demo abre con cuatro meses de datos de ejemplo.</p>
+                <a href="https://github.com/RobertoEstradah/personal-budget-tracker" target="_blank" rel="noopener noreferrer" class="project-link">
                   <span data-i18n="proj.view">Ver proyecto</span> <span class="arrow" aria-hidden="true">→</span>
                 </a>
               </div>
@@ -1173,7 +1209,7 @@
     </div>
   </footer>
 
-  <script src="scripts.js?v=281c002d" defer></script>
+  <script src="scripts.js?v=d6cd46f0" defer></script>
   <script data-goatcounter="https://robertoestradah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
