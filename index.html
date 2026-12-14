@@ -238,7 +238,7 @@
         <div class="proj-bar">
           <div class="carousel-nav">
             <button type="button" class="carousel-btn" aria-label="Proyecto anterior" data-i18n-aria="proj.prev">←</button>
-            <span class="carousel-count"><span class="carousel-i">1</span> / <span class="carousel-n">11</span></span>
+            <span class="carousel-count"><span class="carousel-i">1</span> / <span class="carousel-n">12</span></span>
             <button type="button" class="carousel-btn" aria-label="Proyecto siguiente" data-i18n-aria="proj.next">→</button>
           </div>
           <div class="proj-view" role="group" aria-label="Vista de proyectos" data-i18n-aria="proj.viewLabel">
@@ -374,6 +374,24 @@
               <div class="project-slide">
                 <p data-i18n="proj.mxhousing.desc">Pipeline mensual en GitHub Actions que baja INPC, PIB y TIIE de la API de Banxico y el índice de vivienda del BIS, en capas bronze, silver y gold con DuckDB, carga incremental y pruebas de calidad. El análisis muestra que la vivienda subió 47 % por encima de la inflación entre 2008 y 2024; el PIB creció 29 %.</p>
                 <a href="https://github.com/RobertoEstradah/mexico-housing-prices-analysis" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span data-i18n="proj.view">Ver proyecto</span> <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card">
+            <a href="https://liga-mx-match-predictor-web.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-img-link" aria-labelledby="pt-ligamx a11y-newtab">
+              <img class="img-top" src="assets/Proyects/liga-mx.jpg" alt="Demo del predictor de la Liga MX: Cruz Azul contra Toluca, 48 % local, 24 % empate y 28 % visita, con 1.86 y 1.37 goles esperados" data-i18n-alt="proj.ligamx.alt" loading="lazy"/>
+              <div class="project-overlay">
+                <span data-i18n="proj.live">Ver en vivo →</span>
+              </div>
+            </a>
+            <div class="project-body">
+              <div class="project-tags"><span>Kalman</span><span>DuckDB</span><span>GitHub Actions</span></div>
+              <h3 id="pt-ligamx" data-i18n="proj.ligamx.title">Liga MX: predictor de partidos</h3>
+              <div class="project-slide">
+                <p data-i18n="proj.ligamx.desc">Pipeline semanal que baja 4,800 partidos de la Liga MX en capas bronze, silver y gold con DuckDB, y un modelo bayesiano dinámico (filtro de Kalman) que sigue la fuerza de cada equipo partido a partido. Probado con 3,472 partidos sin ver el resultado: RPS 0.211 frente a 0.213 de Dixon-Coles, 0.226 de la base y 0.207 de las casas de apuestas.</p>
+                <a href="https://github.com/RobertoEstradah/liga-mx-match-predictor" target="_blank" rel="noopener noreferrer" class="project-link">
                   <span data-i18n="proj.view">Ver proyecto</span> <span class="arrow" aria-hidden="true">→</span>
                 </a>
               </div>
@@ -1190,7 +1208,7 @@
     </div>
   </footer>
 
-  <script src="scripts.js?v=9ed308d9" defer></script>
+  <script src="scripts.js?v=38cf0462" defer></script>
   <script data-goatcounter="https://robertoestradah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
