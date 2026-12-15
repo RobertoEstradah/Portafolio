@@ -1480,7 +1480,7 @@ p, li { text-wrap: pretty; }
 .skills-all > summary:hover, .certs-more > summary:hover { color: var(--text); border-color: var(--border-hover); }
 .skills-all > summary:focus-visible, .certs-more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .skills-all[open] .skills-categories, .certs-more[open] .certs-grid { margin-top: 1.5rem; }
-/* Skills: el botón es una fila de logos y «+15 más»; ese + ya avisa que se abre */
+/* Skills: el botón es una fila de logos y «+31 más»; ese + ya avisa que se abre */
 .skills-all > summary { flex-wrap: wrap; gap: 0.5rem 0.85rem; }
 .skills-all > summary .skill-icon { width: 24px; height: 24px; }
 .skills-all:not([open]) > summary::after { content: none; }
