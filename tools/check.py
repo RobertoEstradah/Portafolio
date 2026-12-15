@@ -3,7 +3,7 @@
 Revisa: rutas locales (con mayúsculas exactas, como GitHub Pages), anclas #id, ids duplicados,
 <a> dentro de <a>, <img> sin alt, loading="lazy" en SVG locales (cuelga tools/qa.py), claves
 data-i18n que faltan en algún idioma o sobran, sintaxis de scripts.js (node --check), hash de
-cache-busting, archivos de más de 1 MB, assets sin usar y archivos que usa la página pero no están en git.
+cache-busting, guiones largos, archivos de más de 1 MB, assets sin usar y archivos que usa la página pero no están en git.
 
 Uso:  python tools/check.py      (sale con código 1 si hay errores; los avisos no fallan)
 """
@@ -138,6 +138,12 @@ for stub in ROOT.glob("*/index.html"):
         errors.append(f"{d}/index.html redirige a #{sid}, que no existe en index.html")
     if f'{sid}: "{d}"' not in JS:
         errors.append(f'{d}/index.html: falta {sid}: "{d}" en RUTAS de scripts.js')
+
+# Sin guiones largos (Roberto, 2026-12-15): en fechas y rangos va «-»; en frases, coma, dos puntos o punto
+for f in ("index.html", "scripts.js", "style.css", "README.md"):
+    for n, line in enumerate((ROOT / f).read_text(encoding="utf-8").splitlines(), 1):
+        if re.search(r"[\u2012-\u2015]|&[mn]dash;", line):
+            errors.append(f"{f}:{n} guion largo; usa «-», coma o dos puntos")
 
 tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split("\n")
 SRC = HTML + JS + CSS

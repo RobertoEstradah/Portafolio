@@ -1,4 +1,4 @@
-# Portafolio — Roberto Estrada
+# Portafolio de Roberto Estrada
 
 Sitio personal de Roberto Estrada, Data Engineer & MLOps con formación en física. Es un sitio estático hecho solo con HTML, CSS y JavaScript, sin framework ni build.
 

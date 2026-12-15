@@ -18,7 +18,6 @@
   --text-muted:    #A3A19F;  /* graphite-400 */
   --text-faint:    #959391;
   --color-success: #F8F7F4;
-  --success-rgb:   248,247,244;
 
   --font-display: 'Schibsted Grotesk', system-ui, sans-serif;
   --font-body:    'Schibsted Grotesk', system-ui, sans-serif;
@@ -64,7 +63,6 @@
   --text-muted:    #56524B;  /* stone-700 */
   --text-faint:    #615D56;
   --color-success: #27241D;
-  --success-rgb:   39,36,29;
 
   --shadow-card:    0 1px 3px rgba(39,36,29,0.08), 0 4px 20px rgba(39,36,29,0.07);
   --shadow-glow:    0 10px 30px rgba(39,36,29,0.10);
@@ -582,7 +580,7 @@ nav#main-nav ul {
 }
 
 /* Logos de marca y mapa conservan sus colores; la paleta es solo para la interfaz (Roberto, 2026-12-09).
-   Power BI — convierte SVG negro a #F2C811 (amarillo oficial) */
+   Power BI: convierte SVG negro a #F2C811 (amarillo oficial) */
 .skill-icon-powerbi {
   filter: brightness(0) saturate(100%) invert(85%) sepia(80%) saturate(600%) hue-rotate(5deg) brightness(105%);
 }
@@ -636,21 +634,6 @@ nav#main-nav ul {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
-}
-
-.exp-badge {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 0.15rem 0.6rem;
-  border-radius: var(--radius-sm);
-}
-
-.exp-badge-current {
-  background: rgba(var(--success-rgb),0.12);
-  color: var(--color-success);
-  border: 1px solid rgba(var(--success-rgb),0.25);
 }
 
 .exp-role {
@@ -1681,7 +1664,7 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
   #proyectos:not(.view-grid) .project-card:not(.is-open) :is(.proj-metrics, .proj-note, .proj-bars, .speckle) { display: none; }
   #proyectos:not(.view-grid) .projects-lead { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-bottom: 1rem; }
   /* ponytail: 547px ≈ lo que queda arriba de las tarjetas al llegar (≈279) + el resumen más alto (≈256) + 12 de aire.
-     svh = la pantalla con las barras del navegador visibles. Cabe desde ~650px (iPhone 12–16 en Safari: ~660). */
+     svh = la pantalla con las barras del navegador visibles. Cabe desde ~650px (iPhone 12-16 en Safari: ~660). */
   #proyectos:not(.view-grid) { --card-img: clamp(100px, 100svh - 547px, 200px); }
   #proyectos:not(.view-grid) .pipe { height: var(--card-img); }
 }
@@ -1791,6 +1774,7 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
 @keyframes exp-in { from { opacity: 0.4; translate: 0 14px; } }
 @keyframes exp-in-calm { from { opacity: 0.4; } }
 @media (max-width: 760px) { .exp-timeline { --rail: 1.75rem; } }
+.exp-link { margin-top: 0.9rem; }
 
 /* Cinta de tecnologías entre el hero y Proyectos. Logos en gris (una sola tinta), nombres en mono.
    ponytail: con pantallas de más de ~1900px la lista no llena el ancho; duplicar los <li> si hace falta. */
@@ -1827,7 +1811,7 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
   position: relative; overflow: hidden; height: clamp(240px, 32vw, 340px);
   border: 1px solid var(--border); border-radius: var(--radius-md);
 }
-/* ponytail: la barra de OSM (1–2 líneas) se recorta dejando el iframe 44px más alto que el marco */
+/* ponytail: la barra de OSM (1-2 líneas) se recorta dejando el iframe 44px más alto que el marco */
 .contact-map iframe { display: block; width: 100%; height: calc(100% + 44px); border: 0; }
 .map-credit {
   position: absolute; right: 0.4rem; bottom: 0.4rem; padding: 0.1rem 0.4rem; border-radius: 4px;
@@ -1920,7 +1904,7 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
   .hero-actions > * { justify-content: center; }
   .hero-actions > :first-child { grid-column: 1 / -1; }
   .cubo3d { --l: min(215px, 55vw); }
-  .skill-cat-label, .exp-period, .exp-badge, .project-tags span, .proj-metrics dt { font-size: 0.78rem; }
+  .skill-cat-label, .exp-period, .project-tags span, .proj-metrics dt { font-size: 0.78rem; }
   .project-link { min-height: 44px; }
   .proj-view button { min-width: 44px; min-height: 44px; }
   .profile-config pre { white-space: pre-wrap; overflow-wrap: anywhere; padding-top: 3.2rem; }
