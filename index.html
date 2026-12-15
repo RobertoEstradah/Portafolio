@@ -41,7 +41,7 @@
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
   </noscript>
-  <link rel="stylesheet" href="style.css?v=6fc7092b" />
+  <link rel="stylesheet" href="style.css?v=7732bce0" />
   <!-- Aplica tema antes de render para evitar flash -->
   <script>
     (function() {
@@ -509,41 +509,25 @@
         </div>
 
         <div class="about-log">
-          <div class="about-log-head">
-            <div>
-              <h3 class="about-log-title" data-i18n="about.log.title">Bitácora: tres errores que encontré midiendo</h3>
-              <p class="about-log-sub" data-i18n="about.log.sub">Sistema de scoring crediticio, 307,511 solicitudes</p>
-            </div>
-            <a href="https://github.com/RobertoEstradah/credit-risk-scoring" target="_blank" rel="noopener noreferrer" class="project-link">
-              <span data-i18n="about.log.link">Ver el repositorio</span> <span class="arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
-          <ol class="log-list">
-            <li class="log-entry">
-              <span class="log-id" aria-hidden="true">#01</span>
-              <div class="log-text">
-                <h4 data-i18n="about.log1.title">Un AUC alto no garantiza probabilidades confiables</h4>
-                <p data-i18n="about.log1.desc">Con class_weight="balanced", el Brier score era peor que predecir siempre la tasa base (0.0742). Lo quité y el error de calibración (ECE) quedó en 0.0028, sin perder poder predictivo.</p>
-              </div>
-              <p class="log-data">Brier 0.1797 → 0.0667<br>ECE 0.0028</p>
+          <h3 class="about-log-title" data-i18n="about.work.title">Cómo trabajo</h3>
+          <p class="about-work-sub" data-i18n="about.work.sub">Tres hábitos, cada uno con un error real que me ayudó a encontrar.</p>
+          <ul class="work-list">
+            <li>
+              <h4 data-i18n="about.work.1t">Compruebo el resultado de dos formas</h4>
+              <p data-i18n="about.work.1d">Mi calculadora de funciones daba la mitad del resultado correcto en algunos casos. Lo noté porque resuelve cada problema por dos caminos distintos y compara las respuestas.</p>
+              <div class="work-tech"><span>dblquad → nquad<br>0.667 → 1.333</span><a href="https://calculadora-de-funciones.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">Escorzo <span class="arrow" aria-hidden="true">→</span></a></div>
             </li>
-            <li class="log-entry">
-              <span class="log-id" aria-hidden="true">#02</span>
-              <div class="log-text">
-                <h4 data-i18n="about.log2.title">17 tests en verde no bastaban</h4>
-                <p data-i18n="about.log2.desc">Probé el modelo desde mi propia interfaz, como lo haría un usuario, y apareció un error que ningún test había cubierto: la API recibía None donde pandas esperaba NaN.</p>
-              </div>
-              <p class="log-data">None ≠ NaN</p>
+            <li>
+              <h4 data-i18n="about.work.2t">Lo pruebo como lo haría otra persona</h4>
+              <p data-i18n="about.work.2d">Mi sistema para evaluar solicitudes de crédito pasaba 17 pruebas automáticas, pero fallaba si dejabas un campo vacío. Lo vi al llenar el formulario yo mismo.</p>
+              <div class="work-tech"><span>None → NaN<br>17 → 18 tests</span><a href="https://github.com/RobertoEstradah/credit-risk-scoring" target="_blank" rel="noopener noreferrer" class="project-link"><span data-i18n="cube.scoring">Scoring crediticio</span> <span class="arrow" aria-hidden="true">→</span></a></div>
             </li>
-            <li class="log-entry">
-              <span class="log-id" aria-hidden="true">#03</span>
-              <div class="log-text">
-                <h4 data-i18n="about.log3.title">SQL no es pandas</h4>
-                <p data-i18n="about.log3.desc">Reescribí las agregaciones en DuckDB con un test de equivalencia, y el test expuso una diferencia real: SUM() sobre un grupo de puros nulos da 0 en pandas y NULL en SQL.</p>
-              </div>
-              <p class="log-data">pandas 0<br>SQL NULL</p>
+            <li>
+              <h4 data-i18n="about.work.3t">Reviso que los números digan la verdad</h4>
+              <p data-i18n="about.work.3d">Ese mismo sistema exageraba el riesgo de que alguien no pagara, entre 10 y 30 puntos de más. Lo corregí, y ahora lo que predice se acerca mucho a lo que pasó en realidad.</p>
+              <div class="work-tech"><span>class_weight<br>ECE 0.30 → 0.0028</span><a href="https://github.com/RobertoEstradah/credit-risk-scoring" target="_blank" rel="noopener noreferrer" class="project-link"><span data-i18n="cube.scoring">Scoring crediticio</span> <span class="arrow" aria-hidden="true">→</span></a></div>
             </li>
-          </ol>
+          </ul>
         </div>
       </div>
     </section>
@@ -1218,7 +1202,7 @@
     </div>
   </footer>
 
-  <script src="scripts.js?v=e85f3f45" defer></script>
+  <script src="scripts.js?v=0ae9b90f" defer></script>
   <script data-goatcounter="https://robertoestradah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

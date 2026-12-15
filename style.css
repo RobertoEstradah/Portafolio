@@ -1739,21 +1739,15 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
 .edu-lang { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 .edu-lang .edu-meta { margin-top: 0; }
 .about-log { margin-top: clamp(3rem, 6vw, 4.5rem); }
-.about-log-head {
-  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.5rem;
-  padding-bottom: 1rem; border-bottom: 1px solid var(--border);
-}
 .about-log-title { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
-.about-log-sub { margin-top: 0.3rem; font: 400 0.78rem var(--font-mono); color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.log-list { list-style: none; margin: 0; padding: 0; }
-.log-entry {
-  display: grid; grid-template-columns: 3.25rem minmax(0, 1fr) 11.5rem; gap: 1.5rem; align-items: baseline;
-  padding: 1.5rem 0; border-bottom: 1px solid var(--border);
-}
-.log-id { font: 500 0.8rem var(--font-mono); color: var(--accent); }
-.log-text h4 { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; }
-.log-text p { font-size: 0.92rem; line-height: 1.65; color: var(--text-muted); max-width: 62ch; }
-.log-data { font: 500 0.85rem/1.7 var(--font-mono); color: var(--text); font-variant-numeric: tabular-nums; text-align: right; }
+.about-work-sub { margin-top: 0.3rem; font-size: 0.95rem; color: var(--text-muted); }
+/* Cómo trabajo: se entiende sin saber de datos; lo técnico va chico en .work-tech */
+.work-list { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 2.5rem); }
+.work-list > li { display: flex; flex-direction: column; border-top: 1px solid var(--border); padding-top: 1.25rem; }
+.work-list h4 { font-size: 1.1rem; font-weight: 600; line-height: 1.35; color: var(--text); margin-bottom: 0.6rem; text-wrap: balance; }
+.work-list p { font-size: 0.95rem; line-height: 1.65; color: var(--text-muted); margin-bottom: 1.25rem; }
+.work-tech { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; font: 400 0.78rem/1.6 var(--font-mono); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.work-tech .project-link { font-family: var(--font-body); }
 @media (max-width: 900px) {
   .about-layout { grid-template-columns: 1fr; }
   .about-photo { width: min(200px, 60vw); }
@@ -1762,8 +1756,7 @@ html.intro #intro.fade { opacity: 0; transition: opacity 0.7s ease 0.1s; }
   .edu-col + .edu-col { margin-top: 2rem; }
 }
 @media (max-width: 760px) {
-  .log-entry { grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.4rem 1rem; }
-  .log-data { grid-column: 2; text-align: left; }
+  .work-list { grid-template-columns: 1fr; }
 }
 
 /* Experiencia como línea de tiempo. scripts.js mueve el marcador hacia el centro de la pantalla con un lerp
