@@ -120,12 +120,14 @@ from bust import stale  # noqa: E402
 if stale():
     errors.append("cache-busting: el ?v= no coincide con style.css/scripts.js; corre python tools/bust.py")
 
-# «+21 más» de Skills = herramientas de la lista menos las que ya nombra el perfil.yaml (ingest…cloud)
+# «+15 más» de Skills = herramientas de la lista menos las del perfil.yaml (ingest…cloud) y menos los logos del botón
 pills = len(re.findall(r'class="skill-pill-name"', HTML))
 yaml = sum(len(m.split(",")) for m in re.findall(r'(?:ingest|transform|model|serve|cloud)</span>:\s*\[([^\]]*)\]', HTML))
-n = re.search(r'class="skills-n">(\d+)<', HTML)
-if n and int(n.group(1)) != pills - yaml:
-    errors.append(f"Skills dice +{n.group(1)} más, pero son {pills - yaml} ({pills} herramientas - {yaml} del perfil.yaml)")
+boton = re.search(r'class="skills-all">\s*<summary>(.*?)</summary>', HTML, re.S).group(1)
+logos = boton.count("<img")
+n = int(re.search(r'class="skills-n">\+(\d+)<', boton).group(1))
+if n != pills - yaml - logos:
+    errors.append(f"Skills dice +{n} más, pero son {pills - yaml - logos} ({pills} herramientas - {yaml} del perfil.yaml - {logos} logos)")
 
 # URL por sección: cada carpeta/index.html redirige a ../#id; ese id existe y RUTAS (scripts.js) lo manda a la misma carpeta
 for stub in ROOT.glob("*/index.html"):
