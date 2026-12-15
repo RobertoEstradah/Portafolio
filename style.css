@@ -627,6 +627,7 @@ nav#main-nav ul {
   background: #fff;
   padding: 3px;
 }
+.exp-logo-full { background: none; padding: 0; }   /* el logo ya trae su fondo de color */
 
 .exp-period {
   font-family: var(--font-mono);
