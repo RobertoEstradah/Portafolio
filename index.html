@@ -41,7 +41,7 @@
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
   </noscript>
-  <link rel="stylesheet" href="style.css?v=7c0cb49e" />
+  <link rel="stylesheet" href="style.css?v=a060888e" />
   <!-- Aplica tema antes de render para evitar flash -->
   <script>
     (function() {
@@ -501,8 +501,13 @@
           </figure>
           <div class="about-text-col">
             <p class="about-hello" data-i18n="about.hello">Hola, soy Roberto.</p>
-            <p class="about-lead" data-i18n="about.lead">Soy físico de formación y me dedico a la ingeniería de datos y MLOps. Construyo pipelines con PySpark y SQL, y llevo modelos a producción con FastAPI, Docker y CI. Del laboratorio traigo un hábito: medir antes de afirmar.</p>
-            <p class="about-body" data-i18n="about.body">También enseño programación y matemáticas en Algonova, de Scratch y Python a Lua en Roblox Studio. Si no puedo explicarle una decisión técnica a alguien que apenas empieza, es que todavía no la entiendo.</p>
+            <p class="about-lead" data-i18n="about.lead">Soy físico de formación y me dedico a la ingeniería de datos y MLOps. Construyo pipelines con PySpark y SQL, y publico modelos como API con FastAPI, Docker y CI. Del laboratorio traigo un hábito: medir antes de afirmar.</p>
+            <p class="about-body" data-i18n="about.body">Curso la maestría en Ciencias Computacionales, con una tesis sobre redes neuronales que resuelven ecuaciones de la física (PINNs). También enseño programación y matemáticas en Algonova: si no puedo explicarle una decisión técnica a alguien que apenas empieza, es que todavía no la entiendo.</p>
+            <p class="about-seek" data-i18n="about.seek">Busco un puesto de Data Engineer o MLOps, remoto, híbrido o presencial.</p>
+            <div class="about-actions">
+              <a href="documents/Roberto Hernandez Estrada - CV General ES.pdf" class="btn-secondary cv-dl" download><span data-i18n="hero.cv">Descargar CV</span></a>
+              <a href="#contacto" class="btn-ghost" data-i18n="hero.contact">Contáctame</a>
+            </div>
           </div>
         </div>
 
@@ -521,7 +526,7 @@
               <span class="log-id" aria-hidden="true">#01</span>
               <div class="log-text">
                 <h4 data-i18n="about.log1.title">Un AUC alto no garantiza probabilidades confiables</h4>
-                <p data-i18n="about.log1.desc">Con class_weight="balanced", el Brier score era peor que predecir siempre la tasa base (0.0742). Lo quité y la calibración quedó excelente sin perder poder predictivo.</p>
+                <p data-i18n="about.log1.desc">Con class_weight="balanced", el Brier score era peor que predecir siempre la tasa base (0.0742). Lo quité y el error de calibración (ECE) quedó en 0.0028, sin perder poder predictivo.</p>
               </div>
               <p class="log-data">Brier 0.1797 → 0.0667<br>ECE 0.0028</p>
             </li>
@@ -1216,7 +1221,7 @@
     </div>
   </footer>
 
-  <script src="scripts.js?v=d8997245" defer></script>
+  <script src="scripts.js?v=e85f3f45" defer></script>
   <script data-goatcounter="https://robertoestradah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
