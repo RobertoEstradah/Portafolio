@@ -657,9 +657,22 @@ document.addEventListener("DOMContentLoaded", () => {
       const href = a.getAttribute("href")?.replace("#", "");
       a.classList.toggle("active", href === current);
     });
+    return current;
   }
 
-  window.addEventListener("scroll", onScroll, { passive: true });
+  // URL por sección (/Portafolio/proyectos). Cada carpeta (proyectos/, sobre-mi/…) trae un index.html que redirige a ../#id;
+  // aquí la barra cambia a la ruta de la sección visible. Sin "/" final para que assets/… siga resolviendo igual.
+  const RUTAS = { proyectos: "proyectos", sobreMi: "sobre-mi", experiencia: "experiencia", hardSkills: "habilidades", formacion: "certificaciones", contacto: "contacto" };
+  const BASE = location.pathname.replace(/[^/]*$/, "");
+  let ruta;
+  function marcarRuta() {
+    const id = onScroll();
+    if (location.protocol === "file:" || id === ruta) return;
+    ruta = id;
+    history.replaceState(history.state, "", BASE + (RUTAS[id] || "") + location.search);
+  }
+
+  window.addEventListener("scroll", marcarRuta, { passive: true });   // no al cargar: borraría el #ancla antes de que el navegador salte
   onScroll();
 
   const toggleBtn = document.getElementById("menu-toggle");

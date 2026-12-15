@@ -120,6 +120,17 @@ from bust import stale  # noqa: E402
 if stale():
     errors.append("cache-busting: el ?v= no coincide con style.css/scripts.js; corre python tools/bust.py")
 
+# URL por sección: cada carpeta/index.html redirige a ../#id; ese id existe y RUTAS (scripts.js) lo manda a la misma carpeta
+for stub in ROOT.glob("*/index.html"):
+    m = re.search(r'location\.replace\("\.\./".*#(\w+)"', stub.read_text(encoding="utf-8"))
+    if not m:
+        continue
+    d, sid = stub.parent.name, m.group(1)
+    if sid not in scan.ids:
+        errors.append(f"{d}/index.html redirige a #{sid}, que no existe en index.html")
+    if f'{sid}: "{d}"' not in JS:
+        errors.append(f'{d}/index.html: falta {sid}: "{d}" en RUTAS de scripts.js')
+
 tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split("\n")
 SRC = HTML + JS + CSS
 for f in tracked:
